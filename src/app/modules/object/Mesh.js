@@ -1,4 +1,6 @@
 import {ObjectNode} from "../core/ObjectNode";
+import {BufferGeometry} from "../geometry/BufferGeometry";
+import {ShaderMaterial} from "../material/ShaderMaterial";
 export class Mesh extends ObjectNode {
     /**
      * Geometry of the mesh

@@ -1,3 +1,4 @@
+import { WebGLType } from '../core/Type.js'
 export class Texture {
     /**
      * Image of the texture
