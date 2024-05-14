@@ -1,70 +1,75 @@
-import { Matrix4 } from "../math/Matrix4";
-import { Camera } from "./Camera";
-
 /**
- * Camera Class for camera node
- * @class
- * @extends Camera
+ * Definition of Orthographic Camera Class
+ *
+ * @author Ditra Amadia
  */
 
-export class OrthographicCamera extends Camera {
+import Matrix4 from "../maths/Matrix4";
+import Camera from "./Camera";
+
+/**
+ * Orthographic Camera Class for camera node.
+ *
+ * @extends Camera
+ */
+class OrthographicCamera extends Camera {
   /**
-   * Top value of the camera
+   * Top value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _top;
 
   /**
-   * Bottom value of the camera
+   * Bottom value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _bottom;
 
   /**
-   * Left value of the camera
+   * Left value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _left;
 
   /**
-   * Right value of the camera
+   * Right value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _right;
 
   /**
-   * Near value of the camera
+   * Near value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _near;
 
   /**
-   * Far value of the camera
+   * Far value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
-   * @default undefined
    */
   _far;
 
   /**
    * Create an orthographic camera with values.
-   * @constructor
-   * @param {number} top - Top value of the camera
-   * @param {number} bottom - Bottom value of the camera
-   * @param {number} left - Left value of the camera
-   * @param {number} right - Right value of the camera
-   * @param {number} near - Near value of the camera
-   * @param {number} far - Far value of the camera
+   *
+   * @param {number} top - Top value of the camera.
+   * @param {number} bottom - Bottom value of the camera.
+   * @param {number} left - Left value of the camera.
+   * @param {number} right - Right value of the camera.
+   * @param {number} near - Near value of the camera.
+   * @param {number} far - Far value of the camera.
    */
   constructor(top, bottom, left, right, near, far) {
     super();
@@ -78,8 +83,9 @@ export class OrthographicCamera extends Camera {
   }
 
   /**
-   * Compute projection matrix
-   * @method @public @override
+   * Compute orthographic projection matrix of the camera.
+   *
+   * @override
    */
   computeProjectionMatrix() {
     this._projectionMatrix = Matrix4.ortho(
@@ -92,3 +98,5 @@ export class OrthographicCamera extends Camera {
     );
   }
 }
+
+export default OrthographicCamera;

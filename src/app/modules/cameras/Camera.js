@@ -1,31 +1,39 @@
-import { Matrix4 } from "../math/Matrix4";
-import { ObjectNode } from "../core/ObjectNode";
+/**
+ * Definition of Camera Abstract Class
+ *
+ * @author Ditra Amadia
+ */
+
+import Matrix4 from "../maths/Matrix4";
+import ObjectNode from "../core/ObjectNode";
 
 /**
- * Camera Class for a camera node
- * @class @abstract
+ * Camera Class for a camera node.
+ *
+ * @abstract
  * @extends ObjectNode
  */
-export class Camera extends ObjectNode {
+class Camera extends ObjectNode {
   /**
-   * Projection matrix of the camera
-   * @type {Matrix4}
-   * @member @private
-   * @default Identity matrix
+   * Projection matrix of the camera.
+   *
+   * @access protected
+   * @type {Matrix4<number>}
+   * @default Matrix4.identity()
    */
   _projectionMatrix = Matrix4.identity();
 
   /**
-   * Inverse world matrix of the camera
-   * @type {Matrix4}
-   * @member @private
-   * @default Identity matrix
+   * Inverse world matrix of the camera.
+   *
+   * @access protected
+   * @type {Matrix4<number>}
+   * @default Matrix4.identity()
    */
   _invWorldMatrix = Matrix4.identity();
 
   /**
-   * Compute world matrix of the camera
-   * @method @public @override
+   * Compute world matrix of the camera.
    */
   computeWorldMatrix() {
     super.computeWorldMatrix();
@@ -33,20 +41,28 @@ export class Camera extends ObjectNode {
   }
 
   /**
-   * Getter methods
-   * @method @public @readonly
+   * Get the projection matrix of the camera.
+   *
+   * @return {Matrix4<number>} - Projection matrix of the camera.
    */
   get projectionMatrix() {
     return this._projectionMatrix;
   }
+
+  /**
+   * Get the view projection matrix of the camera.
+   *
+   * @return {Matrix4<number>} - View projection matrix of the camera.
+   */
   get viewProjectionMatrix() {
     this.computeWorldMatrix();
     return Matrix4.premul(this._projectionMatrix, this._invWorldMatrix);
   }
 
   /**
-   * Compute projection matrix of the camera
-   * @method @public @abstract
+   * Compute projection matrix of the camera.
+   *
+   * @abstract
    * @throws {Error} - Method must be implemented in derived classes
    */
   computeProjectionMatrix() {
@@ -55,3 +71,5 @@ export class Camera extends ObjectNode {
     );
   }
 }
+
+export default Camera;

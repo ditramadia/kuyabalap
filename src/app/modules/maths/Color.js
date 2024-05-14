@@ -4,9 +4,7 @@
  * @author Ditra Amadia
  */
 
-/**
- * Color class for representing color values.
- */
+/** Color class for representing color values. */
 class Color {
   /**
    * Red color value coded between 0 and 1.
@@ -47,18 +45,34 @@ class Color {
   /**
    * Create a color with red, green, blue, and alpha values.
    *
-   * @param {number} r
-   * @param {number} g
-   * @param {number} b
-   * @param {number?} a
+   * @param {number} r - Red color value.
+   * @param {number} g - Green color value.
+   * @param {number} b - Blue color value.
+   * @param {number?} a - Alpha channel value.
    */
   constructor(r, g, b, a = 1) {
     this.set(r, g, b, a);
   }
 
   /**
+   * Set the color values.
+   *
+   * @param {number} r - Red color value.
+   * @param {number} g - Green color value.
+   * @param {number} b - Blue color value.
+   * @param {number?} a - Alpha channel value.
+   */
+  set(r, g, b, a = 1) {
+    this._r = r;
+    this._g = g;
+    this._b = b;
+    this._a = a;
+  }
+
+  /**
    * Get color value as an array.
-   * @returns {Array<number>} - Color values as an array.
+   *
+   * d@return {Array<number>} - Color values as an array.
    */
   toArray() {
     return [this._r, this._g, this._b, this._a];
@@ -66,7 +80,8 @@ class Color {
 
   /**
    * Get color value as a string.
-   * @returns {string} - Color values as a string.
+   *
+   * d@return {string} - Color values as a string.
    */
   toString() {
     return `rgba(${this._r}, ${this._g}, ${this._b})`;
@@ -74,7 +89,8 @@ class Color {
 
   /**
    * Get color value as hexadecimal.
-   * @returns {string} - Hexadecimal representation of the color.
+   *
+   * d@return {string} - Hexadecimal representation of the color.
    */
   toHex() {
     return (
@@ -86,21 +102,8 @@ class Color {
   }
 
   /**
-   * Set the color values.
-   * @param {number} r
-   * @param {number} g
-   * @param {number} b
-   * @param {number?} a
-   */
-  set(r, g, b, a = 1) {
-    this._r = r;
-    this._g = g;
-    this._b = b;
-    this._a = a;
-  }
-
-  /**
    * Set color value from hex string.
+   *
    * @param {string} hex - Hex string.
    * @param {number} a - Alpha channel value.
    */
@@ -112,8 +115,22 @@ class Color {
   }
 
   /**
+   * Set color value from buffer attribute.
+   *
+   * @param {BufferAttribute} attribute - Buffer attribute.
+   * @param {number} index - Index of the color buffer attribute.
+   */
+  setBufferAttribute(attribute, index) {
+    this.set(
+      ...attr.get(index, attribute.size),
+      ...[0, 0, 0, 0].slice(attribute.size)
+    );
+  }
+
+  /**
    * Get white color value.
-   * @returns {Color} - White color.
+   *
+   * d@return {Color} - White color.
    */
   static get WHITE() {
     return new Color(1, 1, 1);
@@ -121,7 +138,8 @@ class Color {
 
   /**
    * Get black color value.
-   * @returns {Color} - Black color.
+   *
+   * d@return {Color} - Black color.
    */
   static get BLACK() {
     return new Color(0, 0, 0);
@@ -129,7 +147,8 @@ class Color {
 
   /**
    * Get red color value.
-   * @returns {Color} - Red color.
+   *
+   * d@return {Color} - Red color.
    */
   static get RED() {
     return new Color(1, 0, 0);
@@ -137,7 +156,8 @@ class Color {
 
   /**
    * Get green color value.
-   * @returns {Color} - Green color.
+   *
+   * d@return {Color} - Green color.
    */
   static get GREEN() {
     return new Color(0, 1, 0);
@@ -145,7 +165,8 @@ class Color {
 
   /**
    * Get blue color value.
-   * @returns {Color} - Blue color.
+   *
+   * d@return {Color} - Blue color.
    */
   static get BLUE() {
     return new Color(0, 0, 1);

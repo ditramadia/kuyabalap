@@ -1,20 +1,33 @@
 /**
- * WebGL Renderer Class
- * @class
+ * Definition of WenGL Class
+ *
+ * @author Ditra Amadia
  */
-export class WebGL {
+
+/** WebGL class for rendering 3D graphics. */
+class WebGL {
   /**
-   * Canvas element
+   * Canvas element.
+   *
+   * @access private
    * @type {HTMLCanvasElement}
-   * @member @private
    * @default null
    */
   _canvas = null;
 
   /**
+   * WebGL rendering context.
+   *
+   * @access private
+   * @type {WebGLRenderingContext}
+   * @default null
+   */
+  _gl = null;
+
+  /**
    * Create a WebGL utility class with default values.
-   * @constructor
-   * @param {HTMLCanvasElement} canvas - Canvas element
+   *
+   * @param {HTMLCanvasElement} canvas - Canvas element.
    */
   constructor(canvas = null) {
     this._canvas = canvas;
@@ -32,8 +45,7 @@ export class WebGL {
   }
 
   /**
-   * Adjust the canvas size
-   * @method @private
+   * Adjust the canvas size to the client size.
    */
   _adjustCanvas() {
     const canvas = this._canvas;
@@ -47,11 +59,11 @@ export class WebGL {
   }
 
   /**
-   * Create a shader program from the source
-   * @method @private
-   * @param {string} source - Shader source
-   * @param {GLenum} type - Shader type
-   * @returns {WebGLShader} - The shader
+   * Create a shader program from the source.
+   *
+   * @param {shaderSource} source - Shader source.
+   * @param {GLenum} type - Shader type.
+   * @return {WebGLShader} - The shader.
    */
   _createShader(source, type) {
     let gl = this._gl;
@@ -69,11 +81,11 @@ export class WebGL {
   }
 
   /**
-   * Create a program from the vertex and fragment shaders
-   * @method @private
-   * @param {WebGLShader} vertexShader - The vertex shader
-   * @param {WebGLShader} fragmentShader - The fragment shader
-   * @returns {WebGLProgram?} - The program
+   * Create a program from the vertex and fragment shaders.
+   *
+   * @param {WebGLShader} vertexShader - The vertex shader.
+   * @param {WebGLShader} fragmentShader - The fragment shader.
+   * @return {WebGLProgram?} - The program.
    */
   _createProgram(vertexShader, fragmentShader) {
     let gl = this._gl;
@@ -93,10 +105,10 @@ export class WebGL {
   }
 
   /**
-   * Create attribute setters from the program
-   * @method @private
-   * @param {WebGLProgram} program
-   * @returns {Object<string, Function>}
+   * Create attribute setters from the program.
+   *
+   * @param {WebGLProgram} program - The program.
+   * @return {Object<string, Function>} - The attribute setters.
    */
   _createAttribSetters(program) {
     let gl = this._gl;
@@ -144,10 +156,11 @@ export class WebGL {
   }
 
   /**
-   * Set attribute to the program
-   * @param {programInfo} programInfo - The program info
-   * @param {string} attributeName - Attribute name
-   * @param  {attributeDataType} data - Attribute data types
+   * Set attribute to the program.
+   *
+   * @param {programInfo} programInfo - The program info.
+   * @param {string} attributeName - Attribute name.
+   * @param  {attributeDataType} data - Attribute data types.
    */
   _setAttribute(programInfo, attributeName, ...data) {
     const setters = programInfo.attributeSetters;
@@ -158,9 +171,10 @@ export class WebGL {
   }
 
   /**
-   * Set attributes to the program by calling setAttribute
-   * @param {programInfo} programInfo - The program info
-   * @param {Map<string: AttributeSingleDataType>} attributes - Program attributes
+   * Set attributes to the program by calling setAttribute.
+   *
+   * @param {programInfo} programInfo - The program info.
+   * @param {Map<string: AttributeSingleDataType>} attributes - Program attributes.
    */
   setAttributes(programInfo, attributes) {
     for (let attributeName in attributes) {
@@ -168,3 +182,5 @@ export class WebGL {
     }
   }
 }
+
+export default WebGL;

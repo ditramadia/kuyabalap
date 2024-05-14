@@ -1,42 +1,57 @@
-import { Matrix4 } from "../math/Matrix4";
-import { Camera } from "./Camera";
+/**
+ * Definition of Perspective Camera Class
+ *
+ * @author Ditra Amadia
+ */
 
-export class PerspectiveCamera extends Camera {
+import Matrix4 from "../maths/Matrix4";
+import Camera from "./Camera";
+
+/**
+ * Perspective Camera Class for camera node.
+ *
+ * @extends Camera
+ */
+class PerspectiveCamera extends Camera {
   /**
-   * Field of view of the camera
+   * Field of view of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
    */
   _fov;
 
   /**
-   * Aspect ratio of the camera
+   * Aspect ratio of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
    */
   _aspect;
 
   /**
-   * Near value of the camera
+   * Near value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
    */
   _near;
 
   /**
-   * Far value of the camera
+   * Far value of the camera.
+   *
+   * @access private
    * @type {number}
-   * @member @private
    */
   _far;
 
   /**
    * Create a perspective camera with values.
-   * @constructor
-   * @param {*} fov - Field of view
-   * @param {*} aspect - Aspect ratio
-   * @param {*} near - Near value
-   * @param {*} far - Far value
+   *
+   * @param {number} fov - Field of view.
+   * @param {number} aspect - Aspect ratio.
+   * @param {number} near - Near value.
+   * @param {number} far - Far value.
    */
   constructor(fov, aspect, near, far) {
     super();
@@ -48,8 +63,9 @@ export class PerspectiveCamera extends Camera {
   }
 
   /**
-   * Compute projection matrix of the camera
-   * @method @public @override
+   * Compute projection matrix of the camera.
+   *
+   * @override
    */
   updateProjectionMatrix() {
     this._projectionMatrix = Matrix4.pers(
@@ -60,3 +76,5 @@ export class PerspectiveCamera extends Camera {
     );
   }
 }
+
+export default PerspectiveCamera;

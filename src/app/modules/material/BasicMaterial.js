@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { ShaderMaterial } from "./ShaderMaterial";
+import ShaderMaterial from "./ShaderMaterial";
 
 /**
  * Basic material class for rendering objects with a single color.

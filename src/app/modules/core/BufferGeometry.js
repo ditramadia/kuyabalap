@@ -1,50 +1,62 @@
-// Buffer Attribute module
-// Class definition for buffer attribute
-
-import { BufferAttribute } from "./BufferAttribute";
-
 /**
- * Buffer attribute class
- * @class
+ * Definition of Buffer Geometry Class
+ *
+ * @author Ditra Amadia
  */
-export class BufferGeometry {
+
+import BufferAttribute from "./BufferAttribute";
+
+/** Buffer attribute class */
+class BufferGeometry {
   /**
-   * Buffer geometry attributes
+   * Buffer geometry attributes.
+   *
+   * @access private
    * @type {Map<string, BufferAttribute>}
-   * @member @private
    * @default {}
    */
   _attributes = {};
 
   /**
-   * Buffer geometry indices
+   * Buffer geometry indices.
+   *
+   * @access private
    * @type {BufferAttribute}
-   * @member @private
    * @default undefined
    */
   _indices = undefined;
 
+  /**
+   * Create a buffer geometry.
+   */
   constructor() {
     this._attributes = {};
     this._indices = undefined;
   }
 
   /**
-   * Getter methods
-   * @method @public
+   * Get attributes.
+   *
+   * @return {Map<string, BufferAttribute>} - Buffer geometry attributes.
    */
   get attributes() {
     return this._attributes;
   }
+
+  /**
+   * Get indices attribute.
+   *
+   * @return {BufferAttribute} - Buffer geometry indices.
+   */
   get indices() {
     return this._indices;
   }
 
   /**
-   * Set indices
-   * @method @public
-   * @param {BufferAttribute} indices - Buffer attribute for indices to set
-   * @returns {BufferGeometry} - Updated buffer geometry object
+   * Set indices to buffer geometry.
+   *
+   * @param {BufferAttribute} indices - Buffer attribute for indices to set.
+   * @return {BufferGeometry} - Updated buffer geometry object.
    */
   setIndices(indices) {
     this._indices = indices;
@@ -52,9 +64,9 @@ export class BufferGeometry {
   }
 
   /**
-   * Remove indices
-   * @method @public
-   * @returns {BufferGeometry} - Updated buffer geometry object
+   * Remove indices from buffer geometry.
+   *
+   * @return {BufferGeometry} - Updated buffer geometry object.
    */
   removeIndices() {
     this._indices = undefined;
@@ -62,11 +74,11 @@ export class BufferGeometry {
   }
 
   /**
-   * Set attribute
-   * @member @public
-   * @param {string} name - Name of the attribute
-   * @param {BufferAttribute} attribute - Buffer attribute to set
-   * @returns {BufferGeometry} - Updated buffer geometry object
+   * Set attribute to buffer geometry.
+   *
+   * @param {string} name - Name of the attribute.
+   * @param {BufferAttribute} attribute - Buffer attribute to set.
+   * @return {BufferGeometry} - Updated buffer geometry object.
    */
   setAttribute(name, attribute) {
     this._attributes[name] = attribute;
@@ -75,19 +87,19 @@ export class BufferGeometry {
 
   /**
    * Get attribute
-   * @member @public
-   * @param {string} name - Name of the attribute
-   * @returns {BufferAttribute} - Buffer attribute object
+   *
+   * @param {string} name - Name of the attribute.
+   * @return {BufferAttribute} - Buffer attribute object.
    */
   getAttribute(name) {
     return this._attributes[name];
   }
 
   /**
-   * Remove attribute
-   * @member @public
-   * @param {string} name - Name of the attribute
-   * @returns  {BufferGeometry} - Updated buffer geometry object
+   * Remove attribute.
+   *
+   * @param {string} name - Name of the attribute.
+   * @return  {BufferGeometry} - Updated buffer geometry object.
    */
   removeAttribute(name) {
     delete this._attributes[name];
@@ -95,9 +107,9 @@ export class BufferGeometry {
   }
 
   /**
-   * Calculate normals
-   * @member @public
-   * @param {boolean} forceNewAttribute - Force new attribute to calculate normals flag
+   * Calculate normals.
+   *
+   * @param {boolean} forceNewAttribute - Force new attribute to calculate normals flag.
    */
   calculateNormals(forceNewAttribute = false) {
     const position = this.getAttribute("position");
@@ -134,3 +146,5 @@ export class BufferGeometry {
     this.setAttribute("normal", normal);
   }
 }
+
+export default BufferGeometry;

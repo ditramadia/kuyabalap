@@ -1,37 +1,45 @@
-import { Vector3 } from "../math/Vector3";
-import { ObjectNode } from "./ObjectNode";
-
 /**
- * Scene class
- * @class
- * @extends ObjectNode
+ * Definition of Scene Class
+ *
+ * @author Ditra Amadia
  */
-export class Scene extends ObjectNode {
+
+import Color from "../maths/Color";
+import ObjectNode from "./ObjectNode";
+
+/** Scene class */
+class Scene extends ObjectNode {
+  /**
+   * Background color of the scene.
+   *
+   * @access private
+   * @type {Color}
+   * @default Color.BLACK()
+   */
+  _background = Color.BLACK();
+
   constructor() {
     super();
-
-    /**
-     * Background color of the scene
-     * @type {Vector3}
-     * @member @private
-     * @default [1, 1, 1]
-     */
-    this._background = new Vector3([0, 0, 0]);
+    this._background = new Color.BLACK();
   }
 
   /**
-   * Getter methods
-   * @method @public
+   * Get the background color of the scene.
+   *
+   * @return {Color} The background color of the scene.
    */
   get background() {
     return this._background;
   }
 
   /**
-   * Setter methods
-   * @method @public
+   * Set the background color of the scene.
+   *
+   * @param {Color} value - The background color of the scene.
    */
   set background(value) {
     this._background = value;
   }
 }
+
+export default Scene;

@@ -1,21 +1,23 @@
-// Matrix4 module
-
 /**
- * Matrix4 Class
- * @class @public @static
+ * Definition of Matrix4 Class
+ *
+ * @author Ditra Amadia
  */
-export class Matrix4 {
+
+/** Matrix4 Class */
+class Matrix4 {
   /**
-   * 4x4 matrix data
+   * 4x4 matrix data.
+   *
+   * @access private
    * @type {Array<Array<any>>}
-   * @member @private
    */
   _data;
 
   /**
-   * Constructor
-   * @constructor
-   * @param {Array} data - 4x4 matrix data
+   * Create a 4x4 matrix.
+   *
+   * @param {Array<any>} data - 4x4 matrix data as a 2D array.
    */
   constructor(data) {
     if (data.length !== 16) throw new Error("Matrix4 must have 16 elements.");
@@ -30,19 +32,20 @@ export class Matrix4 {
   }
 
   /**
-   * Getter methods
-   * @method @public
+   * Get the 4x4 matrix data.
+   *
+   * @return {Array<Array<any>>} - 4x4 matrix data.
    */
   get data() {
     return this._data;
   }
 
   /**
-   * Identity Matrix
-   * @method @public @static
-   * @returns {Matrix4} - Identity matrix
+   * Get 4x4 identity matrix.
+   *
+   * @return {Matrix4} - Identity matrix.
    */
-  static identityMatrix = () => {
+  static identity = () => {
     return [
       [1, 0, 0, 0],
       [0, 1, 0, 0],
@@ -52,10 +55,10 @@ export class Matrix4 {
   };
 
   /**
-   * Determinant of a 4x4 matrix
-   * @method @public @static
-   * @param {Matrix4} m - 4x4 matrix
-   * @returns {number} - Determinant of 4x4 matrix
+   * Get the determinant of a 4x4 matrix.
+   *
+   * @param {Matrix4} m - 4x4 matrix.
+   * @return {number} - Determinant of 4x4 matrix.
    */
   static det(m) {
     const [mRow0, mRow1, mRow2, mRow3] = m.data;
@@ -92,10 +95,10 @@ export class Matrix4 {
   }
 
   /**
-   * Inverse of a 4x4 matrix
-   * @method @public @static
-   * @param {Matrix4} m - 4x4 matrix
-   * @returns {Matrix4} - Inverse of 4x4 matrix
+   * Get the inverse of a 4x4 matrix.
+   *
+   * @param {Matrix4} m - 4x4 matrix.
+   * @return {Matrix4} - Inverse of 4x4 matrix.
    */
   static inv = (m) => {
     const [mRow0, mRow1, mRow2, mRow3] = m.data;
@@ -222,11 +225,11 @@ export class Matrix4 {
   };
 
   /**
-   * Multiply two 4x4 matrices
-   * @method @public @static
-   * @param {Matrix4} a - 4x4 matrix
-   * @param {Matrix4} b - 4x4 matrix
-   * @returns {Matrix4} - Resultant 4x4 matrix
+   * Multiply two 4x4 matrices.
+   *
+   * @param {Matrix4} a - 4x4 matrix.
+   * @param {Matrix4} b - 4x4 matrix.
+   * @return {Matrix4} - Resultant 4x4 matrix.
    */
   static mul = (a, b) => {
     const a00 = a[0][0];
@@ -292,73 +295,58 @@ export class Matrix4 {
   };
 
   /**
-   * Premultiply 2 4x4 matrices
-   * @method @public @static
-   * @param {Matrix4} a - 4x4 matrix
+   * Premultiply 2 4x4 matrices.
+   *
+   * @param {Matrix4} a - 4x4 matrix.
    * @param {Matrix4} b - 4x4 matrix
-   * @returns {Matrix4} - Resultant 4x4 matrix
+   * @return {Matrix4} - Resultant 4x4 matrix
    */
   static premul = (a, b) => {
     return Matrix4.mul(b, a);
   };
 
   /**
-   * Multiply three 4x4 matrices
-   * @method @public @static
-   * @param {Matrix4} a - 4x4 matrix
-   * @param {Matrix4} b - 4x4 matrix
-   * @param {Matrix4} c - 4x4 matrix
-   * @returns {Matrix4} - Resultant 4x4 matrix
+   * Multiply three 4x4 matrices.
+   *
+   * @param {Matrix4} a - 4x4 matrix.
+   * @param {Matrix4} b - 4x4 matrix.
+   * @param {Matrix4} c - 4x4 matrix.
+   * @return {Matrix4} - Resultant 4x4 matrix.
    */
   static mul = (a, b, c) => {
     return Matrix4.mul(Matrix4.mul(a, b), c);
   };
 
   /**
-   * Premultiply three 4x4 matrices
-   * @method @public @static
-   * @param {Matrix4} a - 4x4 matrix
-   * @param {Matrix4} b - 4x4 matrix
-   * @param {Matrix4} c - 4x4 matrix
-   * @returns {Matrix4} - Resultant 4x4 matrix
+   * Premultiply three 4x4 matrices.
+   *
+   * @param {Matrix4} a - 4x4 matrix.
+   * @param {Matrix4} b - 4x4 matrix.
+   * @param {Matrix4} c - 4x4 matrix.
+   * @return {Matrix4} - Resultant 4x4 matrix.
    */
   static premul = (a, b, c) => {
     return Matrix4.premul(a, Matrix4.premul(b, c));
   };
 
   /**
-   * Transform matrix by multiplying translation, rotation and scaling matrices
-   * @method @public @static
-   * @param {Matrix4} t - Translation matrix
-   * @param {Matrix4} r - Rotation matrix
-   * @param {Matrix4} s - Scaling matrix
-   * @returns {Matrix4} - Transformed matrix
+   * Transform matrix by multiplying translation, rotation and scaling matrices.
+   *
+   * @param {Matrix4} t - Translation matrix.
+   * @param {Matrix4} r - Rotation matrix.
+   * @param {Matrix4} s - Scaling matrix.
+   * @return {Matrix4} - Transformed matrix.
    */
   static transformMatrix = (t, r, s) => {
     return Matrix4.premul(t, r, s);
   };
 
   /**
-   * Rotation matrix
+   * Rotation Matrix about the x-axis.
+   *
    * @method @public @static
-   * @param {xRad} xRad - Rotation about the x-axis in radians
-   * @param {yRad} yRad - Rotation about the y-axis in radians
-   * @param {zRad} zRad - Rotation about the z-axis in radians
-   * @returns {Matrix4} - Rotation matrix
-   */
-  static rotationMatrix3d = (xRad, yRad, zRad) => {
-    const xRotation = Matrix4.rotationMatrixX(xRad);
-    const yRotation = Matrix4.rotationMatrixY(yRad);
-    const zRotation = Matrix4.rotationMatrixZ(zRad);
-
-    return Matrix4.multiply(Matrix4.multiply(xRotation, yRotation), zRotation);
-  };
-
-  /**
-   * Rotation Matrix about the x-axis
-   * @method @public @static
-   * @param {number} angleInRadians - Angle in radians
-   * @returns {Matrix4} - Rotation matrix about the x-axis
+   * @param {number} angleInRadians - Angle in radians.
+   * @return {Matrix4} - Rotation matrix about the x-axis.
    */
   static rotationMatrixX = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -373,10 +361,10 @@ export class Matrix4 {
   };
 
   /**
-   * Rotation Matrix about the y-axis
-   * @method @public @static
-   * @param {number} angleInRadians - Angle in radians
-   * @returns {Matrix4} - Rotation matrix about the y-axis
+   * Rotation Matrix about the y-axis.
+   *
+   * @param {number} angleInRadians - Angle in radians.
+   * @return {Matrix4} - Rotation matrix about the y-axis.
    */
   static rotationMatrixY = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -391,10 +379,10 @@ export class Matrix4 {
   };
 
   /**
-   * Rotation Matrix about the z-axis
-   * @method @public @static
-   * @param {number} angleInRadians - Angle in radians
-   * @returns {Matrix4} - Rotation matrix about the z-axis
+   * Rotation Matrix about the z-axis.
+   *
+   * @param {number} angleInRadians - Angle in radians.
+   * @return {Matrix4} - Rotation matrix about the z-axis.
    */
   static rotationMatrixZ = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -409,12 +397,28 @@ export class Matrix4 {
   };
 
   /**
-   * Translation Matrix
-   * @method @public @static
-   * @param {number} tx - Translation along the x-axis
-   * @param {number} ty - Translation along the y-axis
-   * @param {number} tz - Translation along the z-axis
-   * @returns {Matrix4} - Translation matrix
+   * Rotation matrix.
+   *
+   * @param {xRad} xRad - Rotation about the x-axis in radians.
+   * @param {yRad} yRad - Rotation about the y-axis in radians.
+   * @param {zRad} zRad - Rotation about the z-axis in radians.
+   * @return {Matrix4} - Rotation matrix.
+   */
+  static rotationMatrix3d = (xRad, yRad, zRad) => {
+    const xRotation = Matrix4.rotationMatrixX(xRad);
+    const yRotation = Matrix4.rotationMatrixY(yRad);
+    const zRotation = Matrix4.rotationMatrixZ(zRad);
+
+    return Matrix4.multiply(Matrix4.multiply(xRotation, yRotation), zRotation);
+  };
+
+  /**
+   * Translation Matrix.
+   *
+   * @param {number} tx - Translation along the x-axis.
+   * @param {number} ty - Translation along the y-axis.
+   * @param {number} tz - Translation along the z-axis.
+   * @return {Matrix4} - Translation matrix.
    */
   static translationMatrix3d = (tx, ty, tz) => {
     return [
@@ -426,12 +430,12 @@ export class Matrix4 {
   };
 
   /**
-   * Scaling Matrix
-   * @method @public @static
-   * @param {number} sx - Scaling along the x-axis
-   * @param {number} sy - Scaling along the y-axis
-   * @param {number} sz - Scaling along the z-axis
-   * @returns {Matrix4} - Scaling matrix
+   * Scaling Matrix.
+   *
+   * @param {number} sx - Scaling along the x-axis.
+   * @param {number} sy - Scaling along the y-axis.
+   * @param {number} sz - Scaling along the z-axis.
+   * @return {Matrix4} - Scaling matrix.
    */
   static scalingMatrix = (sx, sy, sz) => {
     return [
@@ -443,15 +447,15 @@ export class Matrix4 {
   };
 
   /**
-   * Orthographic Projection Matrix
-   * @method @public @static
-   * @param {number} top - Top value of the camera
-   * @param {number} bottom - Bottom value of the camera
-   * @param {number} left - Left value of the camera
-   * @param {number} right - Right value of the camera
-   * @param {number} near - Near value of the camera
-   * @param {number} far - Far value of the camera
-   * @returns {Matrix4} - Orthographic projection matrix
+   * Orthographic Projection Matrix.
+   *
+   * @param {number} top - Top value of the camera.
+   * @param {number} bottom - Bottom value of the camera.
+   * @param {number} left - Left value of the camera.
+   * @param {number} right - Right value of the camera.
+   * @param {number} near - Near value of the camera.
+   * @param {number} far - Far value of the camera.
+   * @return {Matrix4} - Orthographic projection matrix.
    */
   static ortho(top, bottom, left, right, near, far) {
     const a = 1 / (right - left);
@@ -466,12 +470,13 @@ export class Matrix4 {
   }
 
   /**
-   * Perspective Projection Matrix
-   * @param {number} fov - Field of view
-   * @param {number} aspect - Aspect ratio
-   * @param {number} near - Near value of the camera
-   * @param {number} far - Far value of the camera
-   * @returns {Matrix4} - Perspective projection matrix
+   * Perspective Projection Matrix.
+   *
+   * @param {number} fov - Field of view.
+   * @param {number} aspect - Aspect ratio.
+   * @param {number} near - Near value of the camera.
+   * @param {number} far - Far value of the camera.
+   * @return {Matrix4} - Perspective projection matrix.
    */
   static pers(fov, aspect, near, far) {
     const f = Math.tan(0.5 * Math.PI * (1 - fov / 180));
