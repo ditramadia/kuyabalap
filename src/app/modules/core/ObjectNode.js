@@ -82,7 +82,7 @@ export class ObjectNode {
 
   /**
    * Getter methods
-   * @method @public
+   * @method @public @readonly
    */
   get position() {
     return this._position;
