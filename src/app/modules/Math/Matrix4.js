@@ -7,7 +7,7 @@
 export class Matrix4 {
   /**
    * 4x4 matrix data
-   * @type {Array}
+   * @type {Array<Array<any>>}
    * @member @private
    */
   _data;
@@ -19,7 +19,14 @@ export class Matrix4 {
    */
   constructor(data) {
     if (data.length !== 16) throw new Error("Matrix4 must have 16 elements.");
-    this._data = data;
+
+    let __temp = [];
+    for (let i = 0; i < 4; i++) {
+      if (data[i].length !== 4)
+        throw new Error("Matrix4 must have 4 elements in each row.");
+      __temp.push([...data[i]]);
+    }
+    this._data = __temp;
   }
 
   /**
@@ -42,6 +49,176 @@ export class Matrix4 {
       [0, 0, 1, 0],
       [0, 0, 0, 1],
     ];
+  };
+
+  /**
+   * Determinant of a 4x4 matrix
+   * @method @public @static
+   * @param {Matrix4} m - 4x4 matrix
+   * @returns {number} - Determinant of 4x4 matrix
+   */
+  static det(m) {
+    const [mRow0, mRow1, mRow2, mRow3] = m.data;
+    const [m00, m01, m02, m03] = mRow0;
+    const [m10, m11, m12, m13] = mRow1;
+    const [m20, m21, m22, m23] = mRow2;
+    const [m30, m31, m32, m33] = mRow3;
+    return (
+      m03 * m12 * m21 * m30 -
+      m02 * m13 * m21 * m30 -
+      m03 * m11 * m22 * m30 +
+      m01 * m13 * m22 * m30 +
+      m02 * m11 * m23 * m30 -
+      m01 * m12 * m23 * m30 -
+      m03 * m12 * m20 * m31 +
+      m02 * m13 * m20 * m31 +
+      m03 * m10 * m22 * m31 -
+      m00 * m13 * m22 * m31 -
+      m02 * m10 * m23 * m31 +
+      m00 * m12 * m23 * m31 +
+      m03 * m11 * m20 * m32 -
+      m01 * m13 * m20 * m32 -
+      m03 * m10 * m21 * m32 +
+      m00 * m13 * m21 * m32 +
+      m01 * m10 * m23 * m32 -
+      m00 * m11 * m23 * m32 -
+      m02 * m11 * m20 * m33 +
+      m01 * m12 * m20 * m33 +
+      m02 * m10 * m21 * m33 -
+      m00 * m12 * m21 * m33 -
+      m01 * m10 * m22 * m33 +
+      m00 * m11 * m22 * m33
+    );
+  }
+
+  /**
+   * Inverse of a 4x4 matrix
+   * @method @public @static
+   * @param {Matrix4} m - 4x4 matrix
+   * @returns {Matrix4} - Inverse of 4x4 matrix
+   */
+  static inv = (m) => {
+    const [mRow0, mRow1, mRow2, mRow3] = m.data;
+    const [m00, m01, m02, m03] = mRow0;
+    const [m10, m11, m12, m13] = mRow1;
+    const [m20, m21, m22, m23] = mRow2;
+    const [m30, m31, m32, m33] = mRow3;
+    const s = 1 / Matrix4.det(m);
+
+    return new Matrix4([
+      (m12 * m23 * m31 -
+        m13 * m22 * m31 +
+        m13 * m21 * m32 -
+        m11 * m23 * m32 -
+        m12 * m21 * m33 +
+        m11 * m22 * m33) *
+        s,
+      (m03 * m22 * m31 -
+        m02 * m23 * m31 -
+        m03 * m21 * m32 +
+        m01 * m23 * m32 +
+        m02 * m21 * m33 -
+        m01 * m22 * m33) *
+        s,
+      (m02 * m13 * m31 -
+        m03 * m12 * m31 +
+        m03 * m11 * m32 -
+        m01 * m13 * m32 -
+        m02 * m11 * m33 +
+        m01 * m12 * m33) *
+        s,
+      (m03 * m12 * m21 -
+        m02 * m13 * m21 -
+        m03 * m11 * m22 +
+        m01 * m13 * m22 +
+        m02 * m11 * m23 -
+        m01 * m12 * m23) *
+        s,
+      (m13 * m22 * m30 -
+        m12 * m23 * m30 -
+        m13 * m20 * m32 +
+        m10 * m23 * m32 +
+        m12 * m20 * m33 -
+        m10 * m22 * m33) *
+        s,
+      (m02 * m23 * m30 -
+        m03 * m22 * m30 +
+        m03 * m20 * m32 -
+        m00 * m23 * m32 -
+        m02 * m20 * m33 +
+        m00 * m22 * m33) *
+        s,
+      (m03 * m12 * m30 -
+        m02 * m13 * m30 -
+        m03 * m10 * m32 +
+        m00 * m13 * m32 +
+        m02 * m10 * m33 -
+        m00 * m12 * m33) *
+        s,
+      (m02 * m13 * m20 -
+        m03 * m12 * m20 +
+        m03 * m10 * m22 -
+        m00 * m13 * m22 -
+        m02 * m10 * m23 +
+        m00 * m12 * m23) *
+        s,
+      (m11 * m23 * m30 -
+        m13 * m21 * m30 +
+        m13 * m20 * m31 -
+        m10 * m23 * m31 -
+        m11 * m20 * m33 +
+        m10 * m21 * m33) *
+        s,
+      (m03 * m21 * m30 -
+        m01 * m23 * m30 -
+        m03 * m20 * m31 +
+        m00 * m23 * m31 +
+        m01 * m20 * m33 -
+        m00 * m21 * m33) *
+        s,
+      (m01 * m13 * m30 -
+        m03 * m11 * m30 +
+        m03 * m10 * m31 -
+        m00 * m13 * m31 -
+        m01 * m10 * m33 +
+        m00 * m11 * m33) *
+        s,
+      (m03 * m11 * m20 -
+        m01 * m13 * m20 -
+        m03 * m10 * m21 +
+        m00 * m13 * m21 +
+        m01 * m10 * m23 -
+        m00 * m11 * m23) *
+        s,
+      (m12 * m21 * m30 -
+        m11 * m22 * m30 -
+        m12 * m20 * m31 +
+        m10 * m22 * m31 +
+        m11 * m20 * m32 -
+        m10 * m21 * m32) *
+        s,
+      (m01 * m22 * m30 -
+        m02 * m21 * m30 +
+        m02 * m20 * m31 -
+        m00 * m22 * m31 -
+        m01 * m20 * m32 +
+        m00 * m21 * m32) *
+        s,
+      (m02 * m11 * m30 -
+        m01 * m12 * m30 -
+        m02 * m10 * m31 +
+        m00 * m12 * m31 +
+        m01 * m10 * m32 -
+        m00 * m11 * m32) *
+        s,
+      (m01 * m12 * m20 -
+        m02 * m11 * m20 +
+        m02 * m10 * m21 -
+        m00 * m12 * m21 -
+        m01 * m10 * m22 +
+        m00 * m11 * m22) *
+        s,
+    ]);
   };
 
   /**
@@ -122,7 +299,7 @@ export class Matrix4 {
    * @returns {Matrix4} - Resultant 4x4 matrix
    */
   static premul = (a, b) => {
-    return m4.mul(b, a);
+    return Matrix4.mul(b, a);
   };
 
   /**
@@ -134,7 +311,7 @@ export class Matrix4 {
    * @returns {Matrix4} - Resultant 4x4 matrix
    */
   static mul = (a, b, c) => {
-    return m4.mul(m4.mul(a, b), c);
+    return Matrix4.mul(Matrix4.mul(a, b), c);
   };
 
   /**
@@ -146,7 +323,7 @@ export class Matrix4 {
    * @returns {Matrix4} - Resultant 4x4 matrix
    */
   static premul = (a, b, c) => {
-    return m4.premul(a, m4.premul(b, c));
+    return Matrix4.premul(a, Matrix4.premul(b, c));
   };
 
   /**
@@ -158,7 +335,7 @@ export class Matrix4 {
    * @returns {Matrix4} - Transformed matrix
    */
   static transformMatrix = (t, r, s) => {
-    return m4.premul(t, r, s);
+    return Matrix4.premul(t, r, s);
   };
 
   /**
@@ -170,11 +347,11 @@ export class Matrix4 {
    * @returns {Matrix4} - Rotation matrix
    */
   static rotationMatrix3d = (xRad, yRad, zRad) => {
-    const xRotation = m4.rotationMatrixX(xRad);
-    const yRotation = m4.rotationMatrixY(yRad);
-    const zRotation = m4.rotationMatrixZ(zRad);
+    const xRotation = Matrix4.rotationMatrixX(xRad);
+    const yRotation = Matrix4.rotationMatrixY(yRad);
+    const zRotation = Matrix4.rotationMatrixZ(zRad);
 
-    return m4.multiply(m4.multiply(xRotation, yRotation), zRotation);
+    return Matrix4.multiply(Matrix4.multiply(xRotation, yRotation), zRotation);
   };
 
   /**
@@ -264,4 +441,47 @@ export class Matrix4 {
       [0, 0, 0, 1],
     ];
   };
+
+  /**
+   * Orthographic Projection Matrix
+   * @method @public @static
+   * @param {number} top - Top value of the camera
+   * @param {number} bottom - Bottom value of the camera
+   * @param {number} left - Left value of the camera
+   * @param {number} right - Right value of the camera
+   * @param {number} near - Near value of the camera
+   * @param {number} far - Far value of the camera
+   * @returns {Matrix4} - Orthographic projection matrix
+   */
+  static ortho(top, bottom, left, right, near, far) {
+    const a = 1 / (right - left);
+    const b = 1 / (top - bottom);
+    const c = 1 / (near - far);
+    return new Matrix4([
+      [2 * a, 0, 0, 0],
+      [0, 2 * b, 0, 0],
+      [0, 0, 2 * c, 0],
+      [(left + right) * -a, (bottom + top) * -b, (near + far) * c, 1],
+    ]);
+  }
+
+  /**
+   * Perspective Projection Matrix
+   * @param {number} fov - Field of view
+   * @param {number} aspect - Aspect ratio
+   * @param {number} near - Near value of the camera
+   * @param {number} far - Far value of the camera
+   * @returns {Matrix4} - Perspective projection matrix
+   */
+  static pers(fov, aspect, near, far) {
+    const f = Math.tan(0.5 * Math.PI * (1 - fov / 180));
+    const nf = 1 / (near - far);
+
+    return new Matrix4([
+      [f / aspect, 0, 0, 0],
+      [0, f, 0, 0],
+      [0, 0, (far + near) * nf, -1],
+      [0, 0, 2 * far * near * nf, 0],
+    ]);
+  }
 }

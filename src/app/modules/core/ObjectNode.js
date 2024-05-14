@@ -123,10 +123,10 @@ export class ObjectNode {
    * @method @public
    */
   computeLocalMatrix() {
-    this._localMatrix = m4.premul(
-      m4.translationMatrix3d(...this.position),
-      m4.rotationMatrix3d(...this.rotation),
-      m4.scalingMatrix3d(...this.scale)
+    this._localMatrix = Matrix4.premul(
+      Matrix4.translationMatrix3d(...this.position),
+      Matrix4.rotationMatrix3d(...this.rotation),
+      Matrix4.scalingMatrix3d(...this.scale)
     );
   }
 
@@ -142,7 +142,10 @@ export class ObjectNode {
     this.computeLocalMatrix();
 
     if (this.parent) {
-      this._worldMatrix = m4.premul(this.parent.worldMatrix, this._localMatrix);
+      this._worldMatrix = Matrix4.premul(
+        this.parent.worldMatrix,
+        this._localMatrix
+      );
     } else {
       this._worldMatrix = this._localMatrix.clone();
     }
