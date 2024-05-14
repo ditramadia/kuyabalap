@@ -1,14 +1,57 @@
-// m4 module
-// 4 x 4 Homogenous matrix operations module
+// Matrix4 module
 
-class m4 {
+/**
+ * Matrix4 Class
+ * @class @public @static
+ */
+export class Matrix4 {
+  /**
+   * 4x4 matrix data
+   * @type {Array}
+   * @member @private
+   */
+  _data;
+
+  /**
+   * Constructor
+   * @constructor
+   * @param {Array} data - 4x4 matrix data
+   */
+  constructor(data) {
+    if (data.length !== 16) throw new Error("Matrix4 must have 16 elements.");
+    this._data = data;
+  }
+
+  /**
+   * Getter methods
+   * @method @public
+   */
+  get data() {
+    return this._data;
+  }
+
+  /**
+   * Identity Matrix
+   * @method @public @static
+   * @returns {Matrix4} - Identity matrix
+   */
+  static identityMatrix = () => {
+    return [
+      [1, 0, 0, 0],
+      [0, 1, 0, 0],
+      [0, 0, 1, 0],
+      [0, 0, 0, 1],
+    ];
+  };
+
   /**
    * Multiply two 4x4 matrices
-   * @param {Array of Arrays} a - 4x4 matrix
-   * @param {Array of Arrays} b - 4x4 matrix
-   * @returns {Array of Arrays} - Resultant 4x4 matrix
+   * @method @public @static
+   * @param {Matrix4} a - 4x4 matrix
+   * @param {Matrix4} b - 4x4 matrix
+   * @returns {Matrix4} - Resultant 4x4 matrix
    */
-  static multiply = (a, b) => {
+  static mul = (a, b) => {
     const a00 = a[0][0];
     const a01 = a[0][1];
     const a02 = a[0][2];
@@ -72,49 +115,73 @@ class m4 {
   };
 
   /**
-   * Identity Matrix
-   * @returns {Array of Arrays} - Identity matrix
+   * Premultiply 2 4x4 matrices
+   * @method @public @static
+   * @param {Matrix4} a - 4x4 matrix
+   * @param {Matrix4} b - 4x4 matrix
+   * @returns {Matrix4} - Resultant 4x4 matrix
    */
-  static identityMatrix = () => {
-    return [
-      [1, 0, 0, 0],
-      [0, 1, 0, 0],
-      [0, 0, 1, 0],
-      [0, 0, 0, 1],
-    ];
+  static premul = (a, b) => {
+    return m4.mul(b, a);
+  };
+
+  /**
+   * Multiply three 4x4 matrices
+   * @method @public @static
+   * @param {Matrix4} a - 4x4 matrix
+   * @param {Matrix4} b - 4x4 matrix
+   * @param {Matrix4} c - 4x4 matrix
+   * @returns {Matrix4} - Resultant 4x4 matrix
+   */
+  static mul = (a, b, c) => {
+    return m4.mul(m4.mul(a, b), c);
+  };
+
+  /**
+   * Premultiply three 4x4 matrices
+   * @method @public @static
+   * @param {Matrix4} a - 4x4 matrix
+   * @param {Matrix4} b - 4x4 matrix
+   * @param {Matrix4} c - 4x4 matrix
+   * @returns {Matrix4} - Resultant 4x4 matrix
+   */
+  static premul = (a, b, c) => {
+    return m4.premul(a, m4.premul(b, c));
   };
 
   /**
    * Transform matrix by multiplying translation, rotation and scaling matrices
-   * @param {Array of Arrays} t - Translation matrix
-   * @param {Array of Arrays} r - Rotation matrix
-   * @param {Array of Arrays} s - Scaling matrix
-   * @returns {Array of Arrays} - Transformed matrix
+   * @method @public @static
+   * @param {Matrix4} t - Translation matrix
+   * @param {Matrix4} r - Rotation matrix
+   * @param {Matrix4} s - Scaling matrix
+   * @returns {Matrix4} - Transformed matrix
    */
   static transformMatrix = (t, r, s) => {
-    return m4.multiply(m4.multiply(t, r), s);
+    return m4.premul(t, r, s);
   };
 
   /**
-   * Translation Matrix
-   * @param {number} tx - Translation along the x-axis
-   * @param {number} ty - Translation along the y-axis
-   * @param {number} tz - Translation along the z-axis
-   * @returns {Array of Arrays} - Translation matrix
+   * Rotation matrix
+   * @method @public @static
+   * @param {xRad} xRad - Rotation about the x-axis in radians
+   * @param {yRad} yRad - Rotation about the y-axis in radians
+   * @param {zRad} zRad - Rotation about the z-axis in radians
+   * @returns {Matrix4} - Rotation matrix
    */
-  static translationMatrix = (tx, ty, tz) => {
-    return [
-      [1, 0, 0, 0],
-      [0, 1, 0, 0],
-      [0, 0, 1, 0],
-      [tx, ty, tz, 1],
-    ];
+  static rotationMatrix3d = (xRad, yRad, zRad) => {
+    const xRotation = m4.rotationMatrixX(xRad);
+    const yRotation = m4.rotationMatrixY(yRad);
+    const zRotation = m4.rotationMatrixZ(zRad);
+
+    return m4.multiply(m4.multiply(xRotation, yRotation), zRotation);
   };
 
   /**
    * Rotation Matrix about the x-axis
+   * @method @public @static
    * @param {number} angleInRadians - Angle in radians
-   * @returns {Array of Arrays} - Rotation matrix about the x-axis
+   * @returns {Matrix4} - Rotation matrix about the x-axis
    */
   static rotationMatrixX = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -130,8 +197,9 @@ class m4 {
 
   /**
    * Rotation Matrix about the y-axis
+   * @method @public @static
    * @param {number} angleInRadians - Angle in radians
-   * @returns {Array of Arrays} - Rotation matrix about the y-axis
+   * @returns {Matrix4} - Rotation matrix about the y-axis
    */
   static rotationMatrixY = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -147,8 +215,9 @@ class m4 {
 
   /**
    * Rotation Matrix about the z-axis
+   * @method @public @static
    * @param {number} angleInRadians - Angle in radians
-   * @returns {Array of Arrays} - Rotation matrix about the z-axis
+   * @returns {Matrix4} - Rotation matrix about the z-axis
    */
   static rotationMatrixZ = (angleInRadians) => {
     const cos = Math.cos(angleInRadians);
@@ -163,11 +232,29 @@ class m4 {
   };
 
   /**
+   * Translation Matrix
+   * @method @public @static
+   * @param {number} tx - Translation along the x-axis
+   * @param {number} ty - Translation along the y-axis
+   * @param {number} tz - Translation along the z-axis
+   * @returns {Matrix4} - Translation matrix
+   */
+  static translationMatrix3d = (tx, ty, tz) => {
+    return [
+      [1, 0, 0, 0],
+      [0, 1, 0, 0],
+      [0, 0, 1, 0],
+      [tx, ty, tz, 1],
+    ];
+  };
+
+  /**
    * Scaling Matrix
+   * @method @public @static
    * @param {number} sx - Scaling along the x-axis
    * @param {number} sy - Scaling along the y-axis
    * @param {number} sz - Scaling along the z-axis
-   * @returns {Array of Arrays} - Scaling matrix
+   * @returns {Matrix4} - Scaling matrix
    */
   static scalingMatrix = (sx, sy, sz) => {
     return [
