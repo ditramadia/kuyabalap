@@ -6,6 +6,24 @@
 
 /** Shader Material Class */
 class ShaderMaterial {
+  static _idCounter = 0;
+
+  /**
+   * Shader material id.
+   *
+   * @access protected
+   * @type {string}
+   */
+  _id = "M" + (ShaderMaterial._idCounter++).toString();
+
+  /**
+   * Shader material name.
+   *
+   * @access protected
+   * @type {string}
+   */
+  _name;
+
   /**
    * Fragment shader source.
    *
@@ -44,11 +62,42 @@ class ShaderMaterial {
    * @param {string} vertexShader - Vertex shader source code.
    * @param {string} fragmentShader - Fragment shader source code.
    * @param {string} uniforms - Uniforms of the shader material.
+   * @param {Color} uniforms.color - Color of the material.
    */
-  constructor(vertexShader, fragmentShader, uniforms) {
-    this.vertexShader = vertexShader;
-    this.fragmentShader = fragmentShader;
-    this.uniforms = uniforms;
+  constructor(name, vertexShader, fragmentShader, uniforms) {
+    this._name = name;
+    this._vertexShader = vertexShader;
+    this._fragmentShader = fragmentShader;
+    this._uniforms = uniforms;
+
+    this._idCounter++;
+  }
+
+  /**
+   * Get the id of the shader material.
+   *
+   * @return {number} - Id of the shader material.
+   */
+  get id() {
+    return this._id;
+  }
+
+  /**
+   * Get the name of the shader material.
+   *
+   * @return {string} - Name of the shader material.
+   */
+  get name() {
+    return this._name;
+  }
+
+  /**
+   * Set the name of the shader material.
+   *
+   * @param {string} name - Name of the shader material.
+   */
+  set name(name) {
+    this._name = name;
   }
 
   /**
@@ -75,7 +124,7 @@ class ShaderMaterial {
    * @return {string} - Uniforms of the shader material.
    */
   get uniforms() {
-    return this.uniforms;
+    return this._uniforms;
   }
 
   /**
@@ -93,7 +142,7 @@ class ShaderMaterial {
    * @return {string} - Fragment shader source code.
    */
   get fragmentShader() {
-    return this.fragmentShader;
+    return this._fragmentShader;
   }
 
   /**
@@ -111,7 +160,7 @@ class ShaderMaterial {
    * @return {string} - Vertex shader source code.
    */
   get vertexShader() {
-    return this.vertexShader;
+    return this._vertexShader;
   }
 
   /**
@@ -120,7 +169,7 @@ class ShaderMaterial {
    * @param {string} vertexShader - Vertex shader source code.
    */
   set vertexShader(vertexShader) {
-    this.vertexShader = vertexShader;
+    this._vertexShader = vertexShader;
   }
 
   /**
@@ -135,4 +184,4 @@ class ShaderMaterial {
   }
 }
 
-export default ShaderMaterial;
+export { ShaderMaterial };

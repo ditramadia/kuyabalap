@@ -32,27 +32,27 @@ class ObjectNode {
    *
    * @access protected
    * @type {Vector3}
-   * @default Vector3([0, 0, 0])
+   * @default Vector3([1, 1, 1])
    */
-  _scale = new Vector3([0, 0, 0]);
+  _scale = new Vector3([1, 1, 1]);
 
   /**
    * Local transformation matrix of the object node.
    *
    * @access protected
    * @type {Matrix4}
-   * @default Matrix4.identityMatrix()
+   * @default Matrix4.IDENTITY()
    */
-  _localMatrix = Matrix4.identityMatrix();
+  _localMatrix = Matrix4.IDENTITY();
 
   /**
    * World transformation matrix of the object node.
    *
    * @access protected
    * @type {Matrix4}
-   * @default Matrix4.identityMatrix()
+   * @default Matrix4.IDENTITY()
    */
-  _worldMatrix = Matrix4.identityMatrix();
+  _worldMatrix = Matrix4.IDENTITY();
 
   /**
    * Parent node of the object node.
@@ -86,9 +86,9 @@ class ObjectNode {
   constructor() {
     this._position = new Vector3([0, 0, 0]);
     this._rotation = new Vector3([0, 0, 0]);
-    this._scale = new Vector3([0, 0, 0]);
-    this._localMatrix = Matrix4.identityMatrix();
-    this._worldMatrix = Matrix4.identityMatrix();
+    this._scale = new Vector3([1, 1, 1]);
+    this._localMatrix = Matrix4.IDENTITY();
+    this._worldMatrix = Matrix4.IDENTITY();
     this._parent = undefined;
     this._children = [];
     this.visible = true;
@@ -97,7 +97,7 @@ class ObjectNode {
   /**
    * Get position of the object node.
    *
-   * @return {Vector3<number>} - Position of the object node.
+   * @return {Vector3} - Position of the object node.
    */
   get position() {
     return this._position;
@@ -106,7 +106,7 @@ class ObjectNode {
   /**
    * Get rotation of the object node.
    *
-   * @return {Vector3<number>} - Rotation of the object node.
+   * @return {Vector3} - Rotation of the object node.
    */
   get rotation() {
     return this._rotation;
@@ -115,7 +115,7 @@ class ObjectNode {
   /**
    * Get Scaling of the object node.
    *
-   * @return {Vector3<number>} - Scaling of the object node.
+   * @return {Vector3} - Scaling of the object node.
    */
   get scale() {
     return this._scale;
@@ -124,7 +124,7 @@ class ObjectNode {
   /**
    * Get local matrix of the object node.
    *
-   * @return {Matrix4<number>} - Local matrix of the object node.
+   * @return {Matrix4 - Local matrix of the object node.
    */
   get localMatrix() {
     return this._localMatrix;
@@ -133,10 +133,18 @@ class ObjectNode {
   /**
    * Get world matrix of the object node.
    *
-   * @return {Matrix4<number>} - World matrix of the object node.
+   * @return {Matrix4} - World matrix of the object node.
    */
   get worldMatrix() {
     return this._worldMatrix;
+  }
+
+  /**
+   *
+   */
+  get worldPosition() {
+    this.computeWorldMatrix(true, false);
+    return Matrix4.getTranslation(this._worldMatrix);
   }
 
   /**
@@ -173,11 +181,11 @@ class ObjectNode {
    * Compute local matrix of the object node.
    */
   computeLocalMatrix() {
-    this._localMatrix = Matrix4.premul(
-      Matrix4.translationMatrix3d(...this.position),
-      Matrix4.rotationMatrix3d(...this.rotation),
-      Matrix4.scalingMatrix3d(...this.scale)
-    );
+    const _translate = Matrix4.translationMatrix3d(...this.position.toArray());
+    const _rotate = Matrix4.rotationMatrix3d(...this.rotation.toArray());
+    const _scale = Matrix4.scalingMatrix3d(...this.scale.toArray());
+
+    this._localMatrix = Matrix4.mul(_translate, Matrix4.mul(_rotate, _scale));
   }
 
   /**
@@ -185,7 +193,7 @@ class ObjectNode {
    */
   computeWorldMatrix(updateParent = true, updateChildren = true) {
     if (updateParent && this.parent) {
-      this.parent.computeWorldMatrix();
+      this.parent.computeWorldMatrix(true, false);
     }
 
     this.computeLocalMatrix();
@@ -196,7 +204,7 @@ class ObjectNode {
         this._localMatrix
       );
     } else {
-      this._worldMatrix = this._localMatrix.clone();
+      this._worldMatrix = this._localMatrix.copy();
     }
 
     if (updateChildren) {
@@ -212,12 +220,12 @@ class ObjectNode {
    * @param {ObjectNode} objectNode - Child object node.
    * @return {ObjectNode} - Object node with child added.
    */
-  addChild(objectNode) {
+  add(objectNode) {
     if (objectNode.parent !== this) {
       objectNode.removeFromParent();
     }
     objectNode.parent = this;
-    this._children.push(child);
+    this._children.push(objectNode);
     return this;
   }
 
@@ -227,7 +235,7 @@ class ObjectNode {
    * @param {ObjectNode} objectNode - Child object node.
    * @return {ObjectNode} - Object node with child removed.
    */
-  removeChild(objectNode) {
+  remove(objectNode) {
     this.children.forEach((child, index) => {
       if (child === objectNode) {
         objectNode.parent = undefined;
@@ -244,10 +252,10 @@ class ObjectNode {
    */
   removeFromParent() {
     if (this.parent) {
-      this.parent.removeChild(this);
+      this.parent.remove(this);
     }
     return this;
   }
 }
 
-export default ObjectNode;
+export { ObjectNode };

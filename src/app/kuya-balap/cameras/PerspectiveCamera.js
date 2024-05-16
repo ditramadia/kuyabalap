@@ -4,8 +4,8 @@
  * @author Ditra Amadia
  */
 
-import Matrix4 from "../maths/Matrix4";
-import Camera from "./Camera";
+import { Matrix4 } from "../maths/Matrix4.js";
+import { Camera } from "./Camera.js";
 
 /**
  * Perspective Camera Class for camera node.
@@ -67,7 +67,7 @@ class PerspectiveCamera extends Camera {
    *
    * @override
    */
-  updateProjectionMatrix() {
+  computeProjectionMatrix() {
     this._projectionMatrix = Matrix4.pers(
       this._fov,
       this._aspect,
@@ -77,4 +77,4 @@ class PerspectiveCamera extends Camera {
   }
 }
 
-export default PerspectiveCamera;
+export { PerspectiveCamera };

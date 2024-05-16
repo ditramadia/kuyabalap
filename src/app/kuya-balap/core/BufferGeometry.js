@@ -4,7 +4,8 @@
  * @author Ditra Amadia
  */
 
-import BufferAttribute from "./BufferAttribute";
+import { Vector3 } from "../maths/Vector3.js";
+import { BufferAttribute } from "./BufferAttribute.js";
 
 /** Buffer attribute class */
 class BufferGeometry {
@@ -18,20 +19,18 @@ class BufferGeometry {
   _attributes = {};
 
   /**
-   * Buffer geometry indices.
+   * Use vertex colors flag.
    *
-   * @access private
-   * @type {BufferAttribute}
-   * @default undefined
+   * @type {boolean}
+   * @default false
    */
-  _indices = undefined;
+  useVertexColors = false;
 
   /**
    * Create a buffer geometry.
    */
   constructor() {
     this._attributes = {};
-    this._indices = undefined;
   }
 
   /**
@@ -44,33 +43,13 @@ class BufferGeometry {
   }
 
   /**
-   * Get indices attribute.
+   * Get attribute
    *
-   * @return {BufferAttribute} - Buffer geometry indices.
+   * @param {string} name - Name of the attribute.
+   * @return {BufferAttribute} - Buffer attribute object.
    */
-  get indices() {
-    return this._indices;
-  }
-
-  /**
-   * Set indices to buffer geometry.
-   *
-   * @param {BufferAttribute} indices - Buffer attribute for indices to set.
-   * @return {BufferGeometry} - Updated buffer geometry object.
-   */
-  setIndices(indices) {
-    this._indices = indices;
-    return this;
-  }
-
-  /**
-   * Remove indices from buffer geometry.
-   *
-   * @return {BufferGeometry} - Updated buffer geometry object.
-   */
-  removeIndices() {
-    this._indices = undefined;
-    return this;
+  getAttribute(name) {
+    return this._attributes[name];
   }
 
   /**
@@ -83,16 +62,6 @@ class BufferGeometry {
   setAttribute(name, attribute) {
     this._attributes[name] = attribute;
     return this;
-  }
-
-  /**
-   * Get attribute
-   *
-   * @param {string} name - Name of the attribute.
-   * @return {BufferAttribute} - Buffer attribute object.
-   */
-  getAttribute(name) {
-    return this._attributes[name];
   }
 
   /**
@@ -130,9 +99,9 @@ class BufferGeometry {
     const pB = new Vector3();
     const pC = new Vector3();
     for (let i = 0; i < position.length; i += 9) {
-      pA.fromBufferAttribute(position, i);
-      pB.fromBufferAttribute(position, i + 1);
-      pC.fromBufferAttribute(position, i + 2);
+      pA.setBufferAttribute(position, i);
+      pB.setBufferAttribute(position, i + 1);
+      pC.setBufferAttribute(position, i + 2);
 
       pC.sub(pB);
       pB.sub(pA);
@@ -147,4 +116,4 @@ class BufferGeometry {
   }
 }
 
-export default BufferGeometry;
+export { BufferGeometry };

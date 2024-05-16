@@ -4,7 +4,10 @@
  * @author Ditra Amadia
  */
 
-import ShaderMaterial from "./ShaderMaterial";
+import { Color } from "../maths/Color.js";
+import { ShaderMaterial } from "./ShaderMaterial.js";
+import basicVertShaderSrc from "../renderers/shaders/basicVert.glsl.js";
+import basicFragShaderSrc from "../renderers/shaders/basicFrag.glsl.js";
 
 /**
  * Basic material class for rendering objects with a single color.
@@ -25,28 +28,20 @@ class BasicMaterial extends ShaderMaterial {
    *
    * @access private
    * @type {Array<number}
-   * @default [1, 1, 1]
+   * @default Color.WHITE()
    */
-  _color;
+  _color = Color.WHITE();
 
   /**
    * Create a basic material with a single color.
    * @param {Object} options - Options for the basic material.
    * @param {string} options.name - Name of the material.
-   * @param {vertexShader} options.vertexShader - Vertex shader of the material.
-   * @param {fragmentShader} options.fragmentShader - Fragment shader of the material.
-   * @param {uniforms} options.uniforms - Uniforms of the material.
-   * @param {color} options.uniforms.color - Color of the material.
+   * @param {Color} options.color - Uniforms of the material.
    */
   constructor(options) {
     const { name, color } = options;
-    super({
-      name: name,
-      vertexShader: basicVertexShader,
-      fragmentShader: basicFragmentShader,
-      uniforms: {
-        color: color || [1, 1, 1],
-      },
+    super(name, basicVertShaderSrc, basicFragShaderSrc, {
+      color: color || Color.WHITE(),
     });
     this._color = this.uniforms["color"];
   }
@@ -68,4 +63,4 @@ class BasicMaterial extends ShaderMaterial {
   }
 }
 
-export default BasicMaterial;
+export { BasicMaterial };

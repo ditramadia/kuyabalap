@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import BufferAttribute from "../core/BufferAttribute";
+import { BufferAttribute } from "../core/BufferAttribute.js";
 
 /** Vector3 class */
 class Vector3 {
@@ -38,67 +38,13 @@ class Vector3 {
   /**
    * Create a vector with x, y, and z values.
    *
-   * @param {Array<any>} data - 3D vector data
+   * @param {number[]?} data - 3D vector data
    */
-  constructor(data) {
+  constructor(data = [0, 0, 0]) {
     if (data.length !== 3) throw new Error("Vector3 must have 3 elements.");
     this._x = data[0];
     this._y = data[1];
     this._z = data[2];
-  }
-
-  /**
-   * Get the x component of the vector.
-   *
-   * @return {number} - X component of the vector.
-   */
-  get x() {
-    return this._x;
-  }
-
-  /**
-   * Get the y component of the vector.
-   *
-   * @return {number} - Y component of the vector.
-   */
-  get y() {
-    return this._y;
-  }
-
-  /**
-   * Get the z component of the vector.
-   *
-   * @return {number} - Z component of the vector.
-   */
-  get z() {
-    return this._z;
-  }
-
-  /**
-   * Set x component of the vector.
-   *
-   * @param {number} value - X component of the vector.
-   */
-  set x(value) {
-    this._x = value;
-  }
-
-  /**
-   * Set y component of the vector.
-   *
-   * @param {number} value - Y component of the vector.
-   */
-  set y(value) {
-    this._y = value;
-  }
-
-  /**
-   * Set z component of the vector.
-   *
-   * @param {number} value - Z component of the vector.
-   */
-  set z(value) {
-    this._z = value;
   }
 
   /**
@@ -114,6 +60,69 @@ class Vector3 {
     this._y = y;
     this._z = z;
     return this;
+  }
+
+  /**
+   * Get the vector as array.
+   *
+   * @returns {number[]} - Array of vector components.
+   */
+  toArray() {
+    return [this._x, this._y, this._z];
+  }
+
+  /**
+   * Get the x component of the vector.
+   *
+   * @return {number} - X component of the vector.
+   */
+  get x() {
+    return this._x;
+  }
+
+  /**
+   * Set x component of the vector.
+   *
+   * @param {number} value - X component of the vector.
+   */
+  set x(value) {
+    this._x = value;
+  }
+
+  /**
+   * Get the y component of the vector.
+   *
+   * @return {number} - Y component of the vector.
+   */
+  get y() {
+    return this._y;
+  }
+
+  /**
+   * Set y component of the vector.
+   *
+   * @param {number} value - Y component of the vector.
+   */
+  set y(value) {
+    this._y = value;
+  }
+
+  /**
+   * Get the z component of the vector.
+   *
+   * @return {number} - Z component of the vector.
+   */
+  get z() {
+    return this._z;
+  }
+
+  /**
+   * Set z component of the vector.
+   *
+   * @param {number} value - Z component of the vector.
+   */
+  set z(value) {
+    this._z = value;
   }
 
   /**
@@ -202,4 +211,4 @@ class Vector3 {
   }
 }
 
-export default Vector3;
+export { Vector3 };

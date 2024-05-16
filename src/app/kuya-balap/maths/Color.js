@@ -130,47 +130,47 @@ class Color {
   /**
    * Get white color value.
    *
-   * d@return {Color} - White color.
+   * @return {Color} - White color.
    */
-  static get WHITE() {
+  static WHITE() {
     return new Color(1, 1, 1);
   }
 
   /**
    * Get black color value.
    *
-   * d@return {Color} - Black color.
+   * @return {Color} - Black color.
    */
-  static get BLACK() {
+  static BLACK() {
     return new Color(0, 0, 0);
   }
 
   /**
    * Get red color value.
    *
-   * d@return {Color} - Red color.
+   * @return {Color} - Red color.
    */
-  static get RED() {
+  static RED() {
     return new Color(1, 0, 0);
   }
 
   /**
    * Get green color value.
    *
-   * d@return {Color} - Green color.
+   * @return {Color} - Green color.
    */
-  static get GREEN() {
+  static GREEN() {
     return new Color(0, 1, 0);
   }
 
   /**
    * Get blue color value.
    *
-   * d@return {Color} - Blue color.
+   * @return {Color} - Blue color.
    */
-  static get BLUE() {
+  static BLUE() {
     return new Color(0, 0, 1);
   }
 }
 
-export default Color;
+export { Color };

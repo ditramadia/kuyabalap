@@ -4,8 +4,8 @@
  * @author Eunice Siregar
  */
 
-import BufferGeometry from "../core/BufferGeometry.js";
-import BufferAttribute from "../core/BufferAttribute.js";
+import { BufferGeometry } from "../core/BufferGeometry.js";
+import { BufferAttribute } from "../core/BufferAttribute.js";
 
 /** Buffer geometry class */
 class BoxGeometry extends BufferGeometry {
@@ -171,4 +171,4 @@ class BoxGeometry extends BufferGeometry {
   }
 }
 
-export default BoxGeometry;
+export { BoxGeometry };

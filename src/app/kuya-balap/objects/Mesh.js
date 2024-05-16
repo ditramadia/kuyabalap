@@ -4,9 +4,9 @@
  * @author Eunice Siregar
  */
 
-import ObjectNode from "../core/ObjectNode";
-import BufferGeometry from "../core/BufferGeometry";
-import ShaderMaterial from "../material/ShaderMaterial";
+import { ObjectNode } from "../core/ObjectNode.js";
+import { BufferGeometry } from "../core/BufferGeometry.js";
+import { ShaderMaterial } from "../materials/ShaderMaterial.js";
 
 /**
  * Mesh class for representing 3D objects.
@@ -78,4 +78,4 @@ class Mesh extends ObjectNode {
   }
 }
 
-export default Mesh;
+export { Mesh };

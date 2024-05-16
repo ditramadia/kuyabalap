@@ -4,8 +4,8 @@
  * @author Ditra Amadia
  */
 
-import Matrix4 from "../maths/Matrix4";
-import Camera from "./Camera";
+import { Matrix4 } from "../maths/Matrix4.js";
+import { Camera } from "./Camera.js";
 
 /**
  * Orthographic Camera Class for camera node.
@@ -99,4 +99,4 @@ class OrthographicCamera extends Camera {
   }
 }
 
-export default OrthographicCamera;
+export { OrthographicCamera };

@@ -4,8 +4,8 @@
  * @author Ditra Amadia
  */
 
-import Color from "../maths/Color";
-import ObjectNode from "./ObjectNode";
+import { Color } from "../maths/Color.js";
+import { ObjectNode } from "./ObjectNode.js";
 
 /** Scene class */
 class Scene extends ObjectNode {
@@ -14,13 +14,13 @@ class Scene extends ObjectNode {
    *
    * @access private
    * @type {Color}
-   * @default Color.BLACK()
+   * @default Color(0.133, 0.133, 0.133, 1)
    */
-  _background = Color.BLACK();
+  _background = new Color(0.133, 0.133, 0.133, 1);
 
   constructor() {
     super();
-    this._background = new Color.BLACK();
+    this._background = new Color(0.133, 0.133, 0.133, 1);
   }
 
   /**
@@ -42,4 +42,4 @@ class Scene extends ObjectNode {
   }
 }
 
-export default Scene;
+export { Scene };

@@ -4,8 +4,8 @@
  * @author Eunice Siregar
  */
 
-import BufferGeometry from "../core/BufferGeometry.js";
-import BufferAttribute from "../core/BufferAttribute.js";
+import { BufferGeometry } from "../core/BufferGeometry.js";
+import { BufferAttribute } from "../core/BufferAttribute.js";
 
 /** Plane Geometry Class */
 class PlaneGeometry extends BufferGeometry {
@@ -60,4 +60,4 @@ class PlaneGeometry extends BufferGeometry {
   }
 }
 
-export default PlaneGeometry;
+export { PlaneGeometry };

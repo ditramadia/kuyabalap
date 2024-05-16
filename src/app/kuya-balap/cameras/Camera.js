@@ -4,8 +4,8 @@
  * @author Ditra Amadia
  */
 
-import Matrix4 from "../maths/Matrix4";
-import ObjectNode from "../core/ObjectNode";
+import { Matrix4 } from "../maths/Matrix4.js";
+import { ObjectNode } from "../core/ObjectNode.js";
 
 /**
  * Camera Class for a camera node.
@@ -18,19 +18,19 @@ class Camera extends ObjectNode {
    * Projection matrix of the camera.
    *
    * @access protected
-   * @type {Matrix4<number>}
-   * @default Matrix4.identity()
+   * @type {Matrix4}
+   * @default Matrix4.IDENTITY()
    */
-  _projectionMatrix = Matrix4.identity();
+  _projectionMatrix = Matrix4.IDENTITY();
 
   /**
    * Inverse world matrix of the camera.
    *
    * @access protected
-   * @type {Matrix4<number>}
-   * @default Matrix4.identity()
+   * @type {Matrix4}
+   * @default Matrix4.IDENTITY()
    */
-  _invWorldMatrix = Matrix4.identity();
+  _invWorldMatrix = Matrix4.IDENTITY();
 
   /**
    * Compute world matrix of the camera.
@@ -43,7 +43,7 @@ class Camera extends ObjectNode {
   /**
    * Get the projection matrix of the camera.
    *
-   * @return {Matrix4<number>} - Projection matrix of the camera.
+   * @return {Matrix4} - Projection matrix of the camera.
    */
   get projectionMatrix() {
     return this._projectionMatrix;
@@ -52,10 +52,10 @@ class Camera extends ObjectNode {
   /**
    * Get the view projection matrix of the camera.
    *
-   * @return {Matrix4<number>} - View projection matrix of the camera.
+   * @return {Matrix4} - View projection matrix of the camera.
    */
   get viewProjectionMatrix() {
-    this.computeWorldMatrix();
+    this.computeLocalMatrix();
     return Matrix4.premul(this._projectionMatrix, this._invWorldMatrix);
   }
 
@@ -72,4 +72,4 @@ class Camera extends ObjectNode {
   }
 }
 
-export default Camera;
+export { Camera };

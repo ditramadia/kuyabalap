@@ -27,8 +27,9 @@ class BufferAttribute {
    *
    * @access private
    * @type {number}
+   * @default WebGLRenderingContext.FLOAT
    */
-  _dtype;
+  _dtype = WebGLRenderingContext.FLOAT;
 
   /**
    * Buffer normalization flag.
@@ -72,18 +73,19 @@ class BufferAttribute {
    * @param {ArrayBuffer} data - Data of buffer attribute.
    * @param {number} size - Size of buffer attribute.
    * @param {Object} options - Options of buffer attribute.
-   * @param {number} options.dtype - Type of buffer attribute.
-   * @param {boolean} options.normalize - Normalize flag of buffer attribute.
-   * @param {number} options.stride - Stride of buffer attribute.
-   * @param {number} options.offset - Offset of buffer attribute.
+   * @param {number?} options.dtype - Type of buffer attribute.
+   * @param {boolean?} options.normalize - Normalize flag of buffer attribute.
+   * @param {number?} options.stride - Stride of buffer attribute.
+   * @param {number?} options.offset - Offset of buffer attribute.
    */
-  constructor(data, size, options) {
+  constructor(data, size, options = undefined) {
     this._data = data;
     this._size = size;
-    this._dtype = options.dtype || WebGLRenderingContext.FLOAT;
-    this._normalize = options.normalize || false;
-    this._stride = options.stride || 0;
-    this._offset = options.offset || 0;
+    if (!options) return;
+    this._dtype = options.dtype || this._dtype;
+    this._normalize = options.normalize || this._normalize;
+    this._stride = options.stride || this._stride;
+    this._offset = options.offset || this._offset;
   }
 
   /**
@@ -267,4 +269,4 @@ class BufferAttribute {
   }
 }
 
-export default BufferAttribute;
+export { BufferAttribute };
