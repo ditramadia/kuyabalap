@@ -1,0 +1,6 @@
+#animations {
+  height: 300px;
+
+  display: flex;
+  flex-direction: row;
+}

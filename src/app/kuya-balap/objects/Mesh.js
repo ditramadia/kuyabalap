@@ -15,6 +15,15 @@ import { ShaderMaterial } from "../materials/ShaderMaterial.js";
  */
 class Mesh extends ObjectNode {
   /**
+   * Mesh counter.
+   *
+   * @static
+   * @access private
+   * @type {number}
+   */
+  static _meshCounter = 1;
+
+  /**
    * Geometry of the mesh.
    *
    * @access private
@@ -37,8 +46,11 @@ class Mesh extends ObjectNode {
    */
   constructor(geometry, material) {
     super();
+
+    this._name = `Object${Mesh._meshCounter}`;
     this._geometry = geometry;
     this._material = material;
+    Mesh._meshCounter++;
   }
 
   /**

@@ -1,0 +1,41 @@
+#transforms {
+  width: 252px;
+}
+
+#transforms .property {
+  padding: 4px 12px;
+  margin: 4px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid var(--surface-container-light);
+}
+
+#transforms .property .property-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+#transforms .property .attributes {
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+#transforms .property .attributes .attribute-keys,
+#transforms .property .attributes .attribute-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#transforms .property .attributes .attribute-keys > *,
+#transforms .property .attributes .attribute-values > * {
+  display: block;
+  height: 24px;
+}
+
+#transforms .property .attributes .attribute-values .attribute-input {
+  width: 50px;
+}

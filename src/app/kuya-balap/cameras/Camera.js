@@ -15,6 +15,15 @@ import { ObjectNode } from "../core/ObjectNode.js";
  */
 class Camera extends ObjectNode {
   /**
+   * Camera counter.
+   *
+   * @static
+   * @access private
+   * @type {number}
+   */
+  static _cameraCounter = 1;
+
+  /**
    * Projection matrix of the camera.
    *
    * @access protected
@@ -31,6 +40,15 @@ class Camera extends ObjectNode {
    * @default Matrix4.IDENTITY()
    */
   _invWorldMatrix = Matrix4.IDENTITY();
+
+  /**
+   * Create a camera.
+   */
+  constructor() {
+    super();
+    this._name = `Camera${Camera._cameraCounter}`;
+    Camera._cameraCounter++;
+  }
 
   /**
    * Compute world matrix of the camera.

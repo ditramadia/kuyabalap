@@ -10,6 +10,31 @@ import { Matrix4 } from "../maths/Matrix4.js";
 /** Object Node Class for an object node */
 class ObjectNode {
   /**
+   * ObjectNode counter.
+   *
+   * @static
+   * @access private
+   * @type {number}
+   */
+  static _counter = 0;
+
+  /**
+   * Id of the object.
+   *
+   * @access private
+   * @type {number}
+   */
+  _id = ObjectNode._counter + 1;
+
+  /**
+   * Name of the object.
+   *
+   * @access private
+   * @type {string}
+   */
+  _name = `ObjectNode${this._id}`;
+
+  /**
    * Position of the object node in 3D space.
    *
    * @access protected
@@ -92,6 +117,35 @@ class ObjectNode {
     this._parent = undefined;
     this._children = [];
     this.visible = true;
+
+    ObjectNode._counter++;
+  }
+
+  /**
+   * Get the id of the scene.
+   *
+   * @return {number} - The id of the scene.
+   */
+  get id() {
+    return this._id;
+  }
+
+  /**
+   * Get the name of the scene.
+   *
+   * @return {string} - The name of the scene.
+   */
+  get name() {
+    return this._name;
+  }
+
+  /**
+   * Set the name of the scene.
+   *
+   * @param {string} - New name of the string.
+   */
+  set name(newName) {
+    this._name = newName;
   }
 
   /**

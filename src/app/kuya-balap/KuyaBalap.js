@@ -3,6 +3,7 @@ export { OrthographicCamera } from "./cameras/OrthographicCamera.js";
 export { PerspectiveCamera } from "./cameras/PerspectiveCamera.js";
 
 // Core
+export { ObjectNode } from "./core/ObjectNode.js";
 export { Scene } from "./core/Scene.js";
 
 // Geomtery

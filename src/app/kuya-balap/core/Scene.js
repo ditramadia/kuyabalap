@@ -10,6 +10,15 @@ import { ObjectNode } from "./ObjectNode.js";
 /** Scene class */
 class Scene extends ObjectNode {
   /**
+   * Scene counter.
+   *
+   * @static
+   * @access private
+   * @type {number}
+   */
+  static _sceneCounter = 1;
+
+  /**
    * Background color of the scene.
    *
    * @access private
@@ -18,9 +27,14 @@ class Scene extends ObjectNode {
    */
   _background = new Color(0.133, 0.133, 0.133, 1);
 
+  /**
+   * Create a scene.
+   */
   constructor() {
     super();
+    this.name = `Scene${Scene._sceneCounter}`;
     this._background = new Color(0.133, 0.133, 0.133, 1);
+    Scene._sceneCounter++;
   }
 
   /**

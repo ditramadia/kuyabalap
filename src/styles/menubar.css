@@ -1,0 +1,29 @@
+#menubar {
+  width: 100%;
+  height: 28px;
+}
+
+#menubar ul {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: row;
+
+  list-style-type: none;
+}
+
+#menubar ul .menubar-button {
+  padding: 8px 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+#menubar ul .menubar-button:hover {
+  background-color: var(--text);
+  color: var(--surface-container);
+}

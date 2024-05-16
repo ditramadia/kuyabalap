@@ -1,0 +1,16 @@
+#object-list {
+  width: 252px;
+}
+
+#object-list .object-item {
+  padding: 4px 12px;
+  margin: 4px;
+
+  cursor: pointer;
+}
+
+#object-list .object-item:hover,
+#object-list .object-item.selected {
+  background-color: var(--text);
+  color: var(--surface-container);
+}
