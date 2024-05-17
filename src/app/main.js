@@ -1,5 +1,8 @@
-import { ObjectListController } from "./controllers/index.js";
-import { ObjectView, SceneView } from "./views/index.js";
+import {
+  ObjectListController,
+  ControlController,
+} from "./controllers/index.js";
+import { ObjectView, SceneView, ControlView } from "./views/index.js";
 import { ObjectModel } from "./models/index.js";
 import {
   PerspectiveCamera,
@@ -14,7 +17,6 @@ import {
 
 // Setup Scene
 const scene = new Scene();
-ObjectModel.add(scene);
 
 // Setup camera
 const camera = new PerspectiveCamera(
@@ -25,6 +27,7 @@ const camera = new PerspectiveCamera(
 );
 camera.position.set(0, 0, 1500);
 scene.add(camera);
+ObjectModel.add(camera);
 
 // Add plane mesh to scene
 const plane = new Mesh(
@@ -37,6 +40,7 @@ const plane = new Mesh(
 plane.position.set(0, -400, 0);
 plane.scale.z = -1;
 scene.add(plane);
+ObjectModel.add(plane);
 
 const box = new Mesh(
   new BoxGeometry(50, 50, 50),
@@ -47,15 +51,27 @@ const box = new Mesh(
 );
 box.position.set(0, 0, 0);
 scene.add(box);
+ObjectModel.add(box);
+
+const box2 = new Mesh(
+  new BoxGeometry(20, 50, 20),
+  new BasicMaterial({
+    name: "Box2",
+    color: Color.WHITE(),
+  })
+);
+box2.position.set(50, 0, 0);
+box.add(box2);
 
 // Render loop
 function render() {
   const webgl = new WebGL(SceneView.sceneSec);
-  webgl.clearColor.set(1, 0.133, 0.133);
+  webgl.clearColor.set(0.133, 0.133, 0.133);
   webgl.render(scene, camera);
 
-  ObjectListController.renderObjectList();
-  // requestAnimationFrame(render);
+  ObjectListController.render();
+  ControlController.render();
+  requestAnimationFrame(render);
 }
 
 render();

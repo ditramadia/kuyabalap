@@ -4,29 +4,31 @@
  * @author Ditra Amadia
  */
 
+import { ControlController } from "./index.js";
 import { ObjectModel } from "../models/index.js";
 import { ObjectView } from "../views/index.js";
+import { Vector3 } from "../kuya-balap/KuyaBalap.js";
 
 /** Object list controller class. */
 class ObjectListController {
   /**
-   * Render object list into the object list.
+   * Flag to check if object list need to be updated.
    *
-   * @param {ObjectView}
-   * @param {ObjectModel}
+   * @type {boolean}
+   * @default true
    */
-  static renderObjectList() {
-    ObjectView.updateObjectList(ObjectModel.data);
-  }
+  static isUpdate = true;
 
   /**
    * Select object from object list.
    *
    * Id of the selected object
    */
-  static selectObject(objectId) {
+  static select(objectId) {
     ObjectModel.select(ObjectModel.data, objectId);
-    ObjectView.updateSelectedObject(ObjectModel.selectedData);
+
+    ObjectListController.isUpdate = true;
+    ControlController.isUpdate = true;
   }
 
   /**
@@ -36,7 +38,22 @@ class ObjectListController {
    */
   static deselectObject(objectId) {
     ObjectModel.deselect(ObjectModel.selectedData, objectId);
-    ObjectView.updateSelectedObject(ObjectModel.selectedData);
+    ObjectListController.isUpdate = true;
+    ControlController.isUpdate = true;
+  }
+
+  /**
+   * Render object list into the object list.
+   *
+   * @param {ObjectView}
+   * @param {ObjectModel}
+   */
+  static render() {
+    if (!ObjectListController.isUpdate) return;
+
+    ObjectView.update(ObjectModel.data, ObjectModel.selectedData);
+
+    ObjectListController.isUpdate = false;
   }
 }
 

@@ -95,7 +95,7 @@ class WebGL {
   /**
    * Create a WebGL utility class with default values.
    *
-   * @param {HTMLCanvasElement} canvas - Canvas element.
+   * @param {HTMLSectionElement} section - Section element.
    */
   constructor(sceneSec = null) {
     this._sceneSec = sceneSec;
@@ -115,16 +115,17 @@ class WebGL {
     );
     this._adjustCanvas();
 
-    // const ro = new ResizeObserver(this._adjustCanvas.bind(this));
-    // ro.observe(this._canvas, { box: "content-box" });
+    const ro = new ResizeObserver(this._adjustCanvas.bind(this));
+    ro.observe(this._canvas, { box: "content-box" });
   }
 
+  /**
+   * Adjust canvas size to match with scene section.
+   *  */
   _adjustCanvas() {
     const canvas = this._canvas;
     const displayWidth = this._sceneSec.clientWidth;
     const displayHeight = this._sceneSec.clientHeight;
-    console.log(displayWidth);
-    console.log(displayHeight);
 
     const needResize =
       canvas.width !== displayWidth || canvas.height !== displayHeight;

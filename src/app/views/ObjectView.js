@@ -15,7 +15,7 @@ class ObjectView {
    * @access private
    * @type {HTMLObjectElement}
    */
-  static _objectListSec;
+  static _section_objectList;
 
   /**
    * Initialize object view.
@@ -23,7 +23,7 @@ class ObjectView {
    * @param {HTMLObjectElement} - Object list DOM.
    */
   static init(dom) {
-    ObjectView._objectListSec = dom;
+    ObjectView._section_objectList = dom;
   }
 
   /**
@@ -32,16 +32,20 @@ class ObjectView {
    * @param {ObjectNode} item - The object.
    * @param {number} i - Object level in the tree.
    */
-  static _renderObjectItem(item, i) {
-    const newItem = document.createElement("div");
-    newItem.className = "object-item text-body";
-    newItem.setAttribute("key", item._id.toString());
-    newItem.style.paddingLeft = `${(i * 12 + 4).toString()}px`;
-    newItem.innerHTML = item.name;
-    ObjectView._objectListSec.appendChild(newItem);
+  static _renderItem(parentDiv, item, i) {
+    const div_newItemContainer = document.createElement("div");
+    div_newItemContainer.className = "object-item-container";
+    parentDiv.appendChild(div_newItemContainer);
+
+    const div_newItem = document.createElement("div");
+    div_newItem.className = "object-item text-body";
+    div_newItem.setAttribute("key", item._id.toString());
+    div_newItem.style.paddingLeft = `${(i * 12 + 4).toString()}px`;
+    div_newItem.innerHTML = item.name;
+    div_newItemContainer.appendChild(div_newItem);
 
     item.children.forEach((child) => {
-      ObjectView._renderObjectItem(child, i + 1);
+      ObjectView._renderItem(div_newItemContainer, child, i + 1);
     });
   }
 
@@ -50,9 +54,9 @@ class ObjectView {
    *
    * @param {ObjectNode[]} data - The objects.
    */
-  static _renderObjectList(data) {
+  static _render(data) {
     data.forEach((item) => {
-      ObjectView._renderObjectItem(item, 0);
+      ObjectView._renderItem(this._section_objectList, item, 0);
     });
   }
 
@@ -61,12 +65,12 @@ class ObjectView {
    *
    * @param {HTMLObjectElement} dom - Object item DOM.
    */
-  static _createObjectItemListener(dom) {
+  static _createItemListener(dom) {
     dom.addEventListener("click", () => {
       if (dom.classList.contains("selected")) {
         ObjectListController.deselectObject(dom.getAttribute("key"));
       } else {
-        ObjectListController.selectObject(dom.getAttribute("key"));
+        ObjectListController.select(dom.getAttribute("key"));
       }
     });
   }
@@ -74,11 +78,11 @@ class ObjectView {
   /**
    * Create listener for all objects.
    */
-  static _createObjectsListener() {
+  static _createListeners() {
     const objectItemsDiv =
-      ObjectView._objectListSec.querySelectorAll(".object-item");
+      ObjectView._section_objectList.querySelectorAll(".object-item");
     objectItemsDiv.forEach((objectItemDiv) => {
-      ObjectView._createObjectItemListener(objectItemDiv);
+      ObjectView._createItemListener(objectItemDiv);
     });
   }
 
@@ -86,7 +90,7 @@ class ObjectView {
    * Reset all selected object in the object list.
    */
   static resetSelectedObject() {
-    const objectItemsDiv = ObjectView._objectListSec.querySelectorAll(
+    const objectItemsDiv = ObjectView._section_objectList.querySelectorAll(
       ".object-item.selected"
     );
     objectItemsDiv.forEach((objectItemDiv) => {
@@ -101,7 +105,7 @@ class ObjectView {
    */
   static _updateSelectedObject(selectedData) {
     selectedData.forEach((object) => {
-      const objectItemDiv = ObjectView._objectListSec.querySelector(
+      const objectItemDiv = ObjectView._section_objectList.querySelector(
         `.object-item[key='${object.id}']`
       );
       if (objectItemDiv) {
@@ -118,9 +122,15 @@ class ObjectView {
    *
    * @param {ObjectNode[]} selectedData - Selected list of objects.
    */
-  static updateSelectedObject(selectedData) {
-    ObjectView.resetSelectedObject();
+  static _updateObject(selectedData) {
     ObjectView._updateSelectedObject(selectedData);
+  }
+
+  /**
+   * Reset object list section.
+   */
+  static _reset() {
+    ObjectView._section_objectList.innerHTML = "";
   }
 
   /**
@@ -128,9 +138,11 @@ class ObjectView {
    *
    * @param {ObjectNode[]} data
    */
-  static updateObjectList(data) {
-    ObjectView._renderObjectList(data);
-    ObjectView._createObjectsListener();
+  static update(data, selectedData) {
+    ObjectView._reset();
+    ObjectView._render(data);
+    ObjectView._updateObject(selectedData);
+    ObjectView._createListeners();
   }
 }
 

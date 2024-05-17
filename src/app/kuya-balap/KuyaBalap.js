@@ -15,6 +15,7 @@ export { BasicMaterial } from "./materials/BasicMaterial.js";
 
 // Maths
 export { Color } from "./maths/Color.js";
+export { Vector3 } from "./maths/Vector3.js";
 
 // Renderers
 export { WebGL } from "./renderers/WebGL.js";
