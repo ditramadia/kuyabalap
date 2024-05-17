@@ -9,7 +9,7 @@ import { Matrix4 } from "../maths/Matrix4.js";
 import { EventListener } from "./EventListener.js";
 
 /** Object Node Class for an object node */
-class ObjectNode extends EventListener{
+class ObjectNode extends EventListener {
   /**
    * ObjectNode counter.
    *
@@ -277,10 +277,10 @@ class ObjectNode extends EventListener{
    * @return {ObjectNode} - Object node with child added.
    */
   add(objectNode) {
-    if (objectNode.parent !== this) {
-      objectNode.removeFromParent();
+    if (this.parent !== this) {
+      this.remove();
     }
-    objectNode.parent = this;
+    this._parent = this;
     this._children.push(objectNode);
     return this;
   }
@@ -294,7 +294,7 @@ class ObjectNode extends EventListener{
   remove(objectNode) {
     this.children.forEach((child, index) => {
       if (child === objectNode) {
-        objectNode.parent = undefined;
+        this._parent = undefined;
         this._children.splice(index, 1);
       }
     });

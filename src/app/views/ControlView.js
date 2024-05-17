@@ -5,6 +5,11 @@
  */
 
 import { ControlController, ModalController } from "../controllers/index.js";
+import {
+  PerspectiveCamera,
+  OrthographicCamera,
+  ObliqueCamera,
+} from "../kuya-balap/KuyaBalap.js";
 
 /** Control view class */
 class ControlView {
@@ -220,6 +225,45 @@ class ControlView {
 
     newDiv.querySelector("#add-material-btn").addEventListener("click", () => {
       ModalController.openCreateMaterial();
+    });
+
+    this._section_control.appendChild(newDiv);
+  }
+
+  /**
+   * Render camera control.
+   *
+   * @param {Camera} camera - Camera.
+   */
+  static renderCamera(camera) {
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("property");
+    newDiv.innerHTML = `
+      <label class="property-label text-body">Camera</label>
+      <div class="attributes">
+        <div class="attribute-keys">
+          <label class="attribute-label text-body">Type</label>
+        </div>
+        <div class="attribute-values">
+          <div class="attribute-select">
+            <select id="type-input">
+              <option value="perspective" ${
+                camera instanceof PerspectiveCamera && "selected"
+              }>Perspective</option>
+              <option value="orthographic" ${
+                camera instanceof OrthographicCamera && "selected"
+              }>Orthographic</option>
+              <option value="oblique" ${
+                camera instanceof ObliqueCamera && "selected"
+              }>Oblique</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    `;
+
+    newDiv.querySelector("#type-input").addEventListener("change", (e) => {
+      ControlController.changeCamera(e.target.value);
     });
 
     this._section_control.appendChild(newDiv);
