@@ -27,15 +27,6 @@ class ObjectModel {
   static _selectedData = [];
 
   /**
-   * Create an object model.
-   *
-   * @param {ObjectNode[]} data - List of objects.
-   */
-  constructor(data = []) {
-    ObjectModel.data = data;
-  }
-
-  /**
    * Get the list of objects.
    *
    * @return {ObjectNode[]} - The list of objects

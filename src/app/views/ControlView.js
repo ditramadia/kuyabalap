@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { ControlController } from "../controllers/index.js";
+import { ControlController, ModalController } from "../controllers/index.js";
 
 /** Control view class */
 class ControlView {
@@ -37,7 +37,7 @@ class ControlView {
    *
    * @param {number[]} position - Position of the control.
    */
-  static _renderPosition(position) {
+  static renderPosition(position) {
     const newDiv = document.createElement("div");
     newDiv.classList.add("property");
     newDiv.innerHTML = `
@@ -88,7 +88,7 @@ class ControlView {
    *
    * @param {number[]} rotation - Rotation of the control.
    */
-  static _renderRotation(rotation) {
+  static renderRotation(rotation) {
     const newDiv = document.createElement("div");
     newDiv.classList.add("property");
     newDiv.innerHTML = `
@@ -139,7 +139,7 @@ class ControlView {
    *
    * @param {number[]} scale - Scale of the control.
    */
-  static _renderScale(scale) {
+  static renderScale(scale) {
     const newDiv = document.createElement("div");
     newDiv.classList.add("property");
     newDiv.innerHTML = `
@@ -186,17 +186,43 @@ class ControlView {
   }
 
   /**
-   * Render controls.
+   * Render material control.
    *
-   * @param {Object} options - Options of the control.
-   * @param {number[]} options.position - Position of the control.
-   * @param {number[]} options.rotation - Rotation of the control.
-   * @param {number[]} options.scale - Scale of the control.
+   * @param {BasicMaterial} selectedMaterial - Selected material.
+   * @param {BasicMaterial[]} materials - Materials.
    */
-  static render(options) {
-    ControlView._renderPosition(options.position);
-    ControlView._renderRotation(options.rotation);
-    ControlView._renderScale(options.scale);
+  static renderMaterial(selectedMaterial, materials) {
+    const newDiv = document.createElement("div");
+    newDiv.classList.add("property");
+    newDiv.innerHTML = `
+      <label class="property-label text-body">Materials</label>
+      <div class="attributes">
+        <div class="attribute-values">
+          <div class="attribute-select">
+            <select id="type-input">
+              ${materials.map((material) => {
+                return `<option value="${material.id}" ${
+                  material.id === selectedMaterial.id && "selected"
+                }>${material.name}</option>`;
+              })}
+            </select>
+          </div>
+          <div class="attribute-values">
+            <button id="add-material-btn" class="button text-body">+ New material</button>
+          </div>
+        </div>
+      </div>
+      `;
+
+    newDiv.querySelector("#type-input").addEventListener("change", (e) => {
+      ControlController.changeMaterial(e.target.value);
+    });
+
+    newDiv.querySelector("#add-material-btn").addEventListener("click", () => {
+      ModalController.openCreateMaterial();
+    });
+
+    this._section_control.appendChild(newDiv);
   }
 }
 

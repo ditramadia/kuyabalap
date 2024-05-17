@@ -70,6 +70,21 @@ class Color {
   }
 
   /**
+   * Hex to RGB parser.
+   *
+   * @param {string} hex - Color in HEX code.
+   *
+   * @return {number[]} - Color in rgb. Component ranges from 0 - 1.
+   */
+  static hex2rgb(hex) {
+    return [
+      parseInt(hex.substring(1, 3), 16) / 255,
+      parseInt(hex.substring(3, 5), 16) / 255,
+      parseInt(hex.substring(5, 7), 16) / 255,
+    ];
+  }
+
+  /**
    * Get color value as an array.
    *
    * d@return {Array<number>} - Color values as an array.

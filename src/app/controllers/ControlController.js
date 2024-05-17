@@ -4,8 +4,8 @@
  * @author Ditra Amadia
  */
 
-import { Vector3 } from "../kuya-balap/KuyaBalap.js";
-import { ObjectModel } from "../models/index.js";
+import { Mesh, Vector3 } from "../kuya-balap/KuyaBalap.js";
+import { MaterialModel, ObjectModel } from "../models/index.js";
 import { ControlView } from "../views/index.js";
 
 /** Control controller class */
@@ -202,6 +202,21 @@ class ControlController {
   }
 
   /**
+   * Change material of selected object.
+   *
+   * @param {number} materialId - Material id.
+   */
+  static changeMaterial(materialId) {
+    const selectedObject = ObjectModel.selectedData[0];
+
+    MaterialModel.data.forEach((material) => {
+      if (material.id === materialId) {
+        selectedObject.material = material;
+      }
+    });
+  }
+
+  /**
    * Render controls.
    */
   static render() {
@@ -219,13 +234,17 @@ class ControlController {
       ControlController._updateRotation();
       ControlController._updateScale();
 
-      ControlView.render({
-        position: ControlController.position.toArray(),
-        rotation: ControlController.rotation.toArray(),
-        scale: ControlController.scale.toArray(),
-      });
+      ControlView.renderPosition(ControlController.position.toArray());
+      ControlView.renderRotation(ControlController.rotation.toArray());
+      ControlView.renderScale(ControlController.scale.toArray());
 
       if (selectedObjects.length === 1) {
+        if (selectedObjects[0] instanceof Mesh) {
+          ControlView.renderMaterial(
+            selectedObjects[0].material,
+            MaterialModel.data
+          );
+        }
       }
     }
 

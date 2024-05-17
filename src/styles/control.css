@@ -30,6 +30,10 @@
   gap: 4px;
 }
 
+#control .property .attributes .attribute-values {
+  flex-grow: 1;
+}
+
 #control .property .attributes .attribute-keys > *,
 #control .property .attributes .attribute-values > * {
   display: block;

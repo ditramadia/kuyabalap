@@ -6,7 +6,7 @@
   --surface: #0e0e0e;
   --surface-container-light: #393939;
   --surface-container: #232323;
-  --surface-container-dim: #111b13;
+  --surface-container-dim: #161616;
 }
 
 * {
@@ -32,15 +32,84 @@ body {
   font-size: 0.8rem;
 }
 
-/* Others */
+/* Input */
 input {
-  padding: 4px 4px;
+  padding: 0 4px;
   background-color: var(--surface-container-dim);
   border: none;
 
+  font-family: "Poppins", sans-serif;
   color: var(--text);
 }
 
+button {
+  width: 100%;
+  background-color: var(--surface-container-dim);
+  border: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--surface-container-light);
+}
+
+.attribute-select {
+  position: relative;
+  float: left;
+
+  width: 100%;
+  background-color: var(--surface-container-dim);
+
+  cursor: pointer;
+}
+
+.attribute-select select {
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  font-size: 0.8rem;
+  width: 100%;
+  padding: 0 4px;
+  border: none;
+  background-color: transparent;
+
+  cursor: pointer;
+
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.attribute-select select:active,
+.attribute-select select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.attribute-select select:after {
+  content: " ";
+  position: absolute;
+  top: 50%;
+  margin-top: -2px;
+  right: 8px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--surface-container-dim);
+}
+
+.attribute-select select option {
+  width: 100%;
+  background-color: var(--surface-container-dim);
+}
+
+/* Sections */
 section {
   background-color: var(--surface-container);
   border: 2px solid var(--surface);
