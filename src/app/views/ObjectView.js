@@ -6,7 +6,6 @@
 
 import { ObjectNode } from "../kuya-balap/KuyaBalap.js";
 import { ObjectListController } from "../controllers/index.js";
-import { ObjectModel } from "../models/ObjectModel.js";
 
 /** Object view class */
 class ObjectView {

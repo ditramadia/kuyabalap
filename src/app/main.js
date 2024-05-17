@@ -1,5 +1,5 @@
 import { ObjectListController } from "./controllers/index.js";
-import { ObjectView } from "./views/index.js";
+import { ObjectView, SceneView } from "./views/index.js";
 import { ObjectModel } from "./models/index.js";
 import {
   PerspectiveCamera,
@@ -11,9 +11,6 @@ import {
   WebGL,
   Mesh,
 } from "./kuya-balap/KuyaBalap.js";
-
-// Setup canvas
-const canvas = document.querySelector("#canvas");
 
 // Setup Scene
 const scene = new Scene();
@@ -53,8 +50,8 @@ scene.add(box);
 
 // Render loop
 function render() {
-  const webgl = new WebGL(canvas);
-  webgl.clearColor.set(0.133, 0.133, 0.133);
+  const webgl = new WebGL(SceneView.sceneSec);
+  webgl.clearColor.set(1, 0.133, 0.133);
   webgl.render(scene, camera);
 
   ObjectListController.renderObjectList();

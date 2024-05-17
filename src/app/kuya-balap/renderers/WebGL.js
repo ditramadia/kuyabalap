@@ -39,6 +39,15 @@ import { BufferAttribute } from "../core/BufferAttribute.js";
 /** WebGL class for rendering 3D graphics. */
 class WebGL {
   /**
+   * Scene section element
+   *
+   * @access private
+   * @type {HTMLSectionElement}
+   * @default null
+   */
+  _sceneSec = null;
+
+  /**
    * Canvas element.
    *
    * @access private
@@ -88,8 +97,9 @@ class WebGL {
    *
    * @param {HTMLCanvasElement} canvas - Canvas element.
    */
-  constructor(canvas = null) {
-    this._canvas = canvas;
+  constructor(sceneSec = null) {
+    this._sceneSec = sceneSec;
+    this._canvas = this._sceneSec.querySelector("#canvas");
 
     this._gl = this._canvas.getContext("webgl");
     if (!this._gl) {
@@ -100,26 +110,31 @@ class WebGL {
     this._gl.viewport(
       0,
       0,
-      this._canvas.clientWidth,
-      this._canvas.clientHeight
+      this._sceneSec.clientWidth,
+      this._sceneSec.clientHeight
     );
     this._adjustCanvas();
 
-    const ro = new ResizeObserver(this._adjustCanvas.bind(this));
-    ro.observe(this._canvas, { box: "content-box" });
+    // const ro = new ResizeObserver(this._adjustCanvas.bind(this));
+    // ro.observe(this._canvas, { box: "content-box" });
   }
 
-  /**
-   * Adjust the canvas size to the client size.
-   */
   _adjustCanvas() {
     const canvas = this._canvas;
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-      this._gl.viewport(0, 0, width, height);
+    const displayWidth = this._sceneSec.clientWidth;
+    const displayHeight = this._sceneSec.clientHeight;
+    console.log(displayWidth);
+    console.log(displayHeight);
+
+    const needResize =
+      canvas.width !== displayWidth || canvas.height !== displayHeight;
+
+    if (needResize) {
+      canvas.width = displayWidth;
+      canvas.style.width = `${displayWidth}px`;
+      canvas.height = displayHeight;
+      canvas.style.height = `${displayHeight}px`;
+      this._gl.viewport(0, 0, canvas.width, canvas.height);
     }
   }
 
