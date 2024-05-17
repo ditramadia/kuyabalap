@@ -535,6 +535,31 @@ class Matrix4 {
       0,
     ]);
   }
+
+  static oblique(top, bottom, left, right, near, far, theta, scale =1){
+    theta = theta * Math.PI / 180;
+    return Matrix4.premul(
+      Matrix4.ortho(top, bottom, left, right, near, far),
+      new Matrix4([
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -Math.cos(theta) * scale,
+        Math.sin(theta) * scale,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+      ])
+    )
+  }
 }
 
 export { Matrix4 };

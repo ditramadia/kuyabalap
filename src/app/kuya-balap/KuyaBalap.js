@@ -1,6 +1,7 @@
 // Cameras
 export { OrthographicCamera } from "./cameras/OrthographicCamera.js";
 export { PerspectiveCamera } from "./cameras/PerspectiveCamera.js";
+export { ObliqueCamera } from "./cameras/ObliqueCamera.js";
 
 // Core
 export { ObjectNode } from "./core/ObjectNode.js";
@@ -22,3 +23,6 @@ export { WebGL } from "./renderers/WebGL.js";
 
 // Objects
 export { Mesh } from "./objects/Mesh.js";
+
+// Control
+export {OrbitControl} from "./control/OrbitControl.js"

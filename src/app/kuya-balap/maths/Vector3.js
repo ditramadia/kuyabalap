@@ -5,9 +5,9 @@
  */
 
 import { BufferAttribute } from "../core/BufferAttribute.js";
-
+import { EventListener } from "../core/EventListener.js";
 /** Vector3 class */
-class Vector3 {
+class Vector3 extends EventListener {
   /**
    * X component of the vector.
    *
@@ -41,6 +41,7 @@ class Vector3 {
    * @param {number[]?} data - 3D vector data
    */
   constructor(data = [0, 0, 0]) {
+    super();
     if (data.length !== 3) throw new Error("Vector3 must have 3 elements.");
     this._x = data[0];
     this._y = data[1];
@@ -208,6 +209,16 @@ class Vector3 {
    */
   normalize() {
     return this.div(this.length || 1);
+  }
+
+  setVector(vector, update = true){
+    this._x = vector.x;
+    this._y = vector.y;
+    this._z = vector.z;
+    if (update) {
+      this.eventDispatcher({type: "update", target: this});
+    }
+    return this;
   }
 }
 

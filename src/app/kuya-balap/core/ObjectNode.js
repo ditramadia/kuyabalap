@@ -6,9 +6,10 @@
 
 import { Vector3 } from "../maths/Vector3.js";
 import { Matrix4 } from "../maths/Matrix4.js";
+import { EventListener } from "./EventListener.js";
 
 /** Object Node Class for an object node */
-class ObjectNode {
+class ObjectNode extends EventListener{
   /**
    * ObjectNode counter.
    *
@@ -109,6 +110,7 @@ class ObjectNode {
    * Create an object node with default values at the center of the world.
    */
   constructor() {
+    super();
     this._position = new Vector3([0, 0, 0]);
     this._rotation = new Vector3([0, 0, 0]);
     this._scale = new Vector3([1, 1, 1]);
