@@ -28,3 +28,7 @@ export { Mesh } from "./objects/Mesh.js";
 
 // Control
 export { OrbitControl } from "./control/OrbitControl.js";
+
+
+// Hollow
+export { HollowCube } from "./geometry/HollowCube.js";

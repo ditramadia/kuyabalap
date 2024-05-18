@@ -12,6 +12,7 @@ import {
   WebGL,
   Mesh,
   OrbitControl,
+  HollowCube,
 } from "./kuya-balap/KuyaBalap.js";
 
 const canvas = document.querySelector("#canvas");
@@ -40,13 +41,19 @@ ObjectModel.add(plane);
 // Add box mesh to scene
 const box = new Mesh(new BoxGeometry(50, 50, 50), basicGreen);
 box.position.set(0, 0, 0);
-scene.add(box);
-ObjectModel.add(box);
+// scene.add(box);
+// ObjectModel.add(box);
 
 // Add box2 mesh to scene
 const box2 = new Mesh(new BoxGeometry(20, 50, 20), basicBlue);
 box2.position.set(50, 0, 0);
-box.add(box2);
+// box.add(box2);
+
+const cubeHollow = new Mesh(new HollowCube(50, 50), basicWhite);
+cubeHollow.position.set(0, 0, 0);
+scene.add(cubeHollow);
+ObjectModel.add(cubeHollow);
+
 
 const cameraControl = new OrbitControl(SceneView.canvas, vCam.camera);
 ControlController.orbitController = cameraControl;
