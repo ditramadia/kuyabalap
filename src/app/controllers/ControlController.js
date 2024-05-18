@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { Mesh, Vector3 } from "../kuya-balap/KuyaBalap.js";
+import { Mesh, Vector3, VirtualCamera } from "../kuya-balap/KuyaBalap.js";
 import { MaterialModel, ObjectModel } from "../models/index.js";
 import { ControlView } from "../views/index.js";
 
@@ -44,6 +44,8 @@ class ControlController {
    * @default new Vector3()
    */
   static _scale = new Vector3();
+
+  static _orbitController;
 
   /**
    * Get position of the control.
@@ -194,7 +196,6 @@ class ControlController {
     const delta_z = scale[2] - selectedObjects[0].scale.z;
 
     selectedObjects.forEach((object) => {
-      console.log(object.scale);
       object.scale.x += delta_x;
       object.scale.y += delta_y;
       object.scale.z += delta_z;
@@ -214,6 +215,22 @@ class ControlController {
         selectedObject.material = material;
       }
     });
+  }
+
+  static get orbitController() {
+    return ControlController._orbitController;
+  }
+
+  static set orbitController(orbitController) {
+    ControlController._orbitController = orbitController;
+  }
+
+  static changeCamera(type) {
+    const camera = ObjectModel.data.find(
+      (object) => object instanceof VirtualCamera
+    );
+    camera.switch(type);
+    this.orbitController.camera = camera.camera;
   }
 
   /**
@@ -244,6 +261,9 @@ class ControlController {
             selectedObjects[0].material,
             MaterialModel.data
           );
+        }
+        if (selectedObjects[0] instanceof VirtualCamera) {
+          ControlView.renderCamera(selectedObjects[0].camera);
         }
       }
     }

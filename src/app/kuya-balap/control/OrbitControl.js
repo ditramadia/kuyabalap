@@ -1,86 +1,171 @@
-import { ObjectNode } from "../core/ObjectNode.js";
-import { Vector3 } from "../maths/Vector3.js";
+/**
+ * Definition of Orbit Control.
+ *
+ * @author Eunice Siregar
+ */
 
-function mod(n, m) {
-  return ((n % m) + m) % m;
-}
+import { ControlController } from "../../controllers/index.js";
+import { Camera } from "../cameras/Camera.js";
 
+/** Orbit control class */
 export class OrbitControl {
+  /**
+   * Canvas element.
+   *
+   * @access private
+   * @type {HTMLCanvasElement}
+   */
   _canvas;
+
+  /**
+   * Camera object.
+   *
+   * @access private
+   * @type {Camera}
+   */
   _camera;
-  target;
-  _center = new ObjectNode();
+
+  /**
+   * Flag for panning.
+   *
+   * @access private
+   * @type {boolean}
+   * @default false
+   */
   _isPanning = false;
+
+  /**
+   * Flag for moving.
+   *
+   * @access private
+   * @type {boolean}
+   * @default false
+   */
   _isMoving = false;
+
+  /**
+   * Flag for panning.
+   *
+   * @access public
+   * @type {boolean}
+   * @default true
+   */
   isPan = true;
+
+  /**
+   * Flag for rotating.
+   *
+   * @access public
+   * @type {boolean}
+   * @default true
+   */
   isZoom = true;
+
+  /**
+   * Flag for rotating.
+   *
+   * @access public
+   * @type {boolean}
+   * @default true
+   */
   isRotate = true;
 
-  constructor(canvas, camera, target = null) {
+  /**
+   * Create orbit control.
+   *
+   * @param {HTMLCanvasElement} canvas - Canvas element.
+   * @param {Camera} camera - Camera object.
+   */
+  constructor(canvas, camera) {
     this._canvas = canvas;
     this._camera = camera;
-    this.target = target;
-    this._center.name = "Camera";
     this._initialize();
   }
 
+  /**
+   * Initialize orbit control.
+   */
   _initialize() {
     if (!this._canvas) {
       console.error(`Canvas element is not defined`);
       return;
     }
-    this._center.add(this._camera);
-    this._canvas.addEventListener("mousemove", this._handleMouseMove.bind(this));
-    this._canvas.addEventListener("mousedown", this._handleMouseDown.bind(this));
+    this._canvas.addEventListener(
+      "mousemove",
+      this._handleMouseMove.bind(this)
+    );
+    this._canvas.addEventListener(
+      "mousedown",
+      this._handleMouseDown.bind(this)
+    );
     this._canvas.addEventListener("mouseup", this._handleMouseUp.bind(this));
   }
 
+  /**
+   * Get camera object.
+   *
+   * @return {Camera} - Camera object.
+   */
+  get camera() {
+    return this._camera;
+  }
+
+  /**
+   * Set camera object.
+   *
+   * @param {Camera} camera - Camera object.
+   */
+  set camera(camera) {
+    this._camera = camera;
+  }
+
+  /**
+   * Handle mouse down event.
+   *
+   * @param {MouseEvent} event - Mouse event.
+   */
   _handleMouseDown(event) {
     if (!event.shiftKey) {
       this._isMoving = true;
-    } 
-    else {
-    this._isPanning = true;
+    } else {
+      this._isPanning = true;
     }
   }
 
-  _handleMouseUp(event) {
+  /**
+   * Handle mouse up event.
+   */
+  _handleMouseUp() {
     this._isMoving = false;
     this._isPanning = false;
   }
 
+  /**
+   * Handle mouse move event.
+   *
+   * @param {MouseEvent} event - Mouse event.
+   */
   _handleMouseMove(event) {
     const deltaX = event.movementX;
     const deltaY = event.movementY;
-      if (this._isPanning && this.isPan) {
-        this._center.position.x -= deltaX;
-        this._center.position.y += deltaY;
-      }
-    else if (this._isMoving && this.isRotate) {
-      this._center.rotation.set(
-        mod(this._center.rotation.x - deltaY * (Math.PI / 180), Math.PI * 2),
-        mod(this._center.rotation.y - deltaY * (Math.PI / 180), Math.PI * 2),
+    if (this._isPanning && this.isPan) {
+      this._camera.position.x -= deltaX;
+      this._camera.position.y += deltaY;
+      ControlController.isUpdate = true;
+    } else if (this._isMoving && this.isRotate) {
+      this._camera.rotation.set(
+        this._camera.rotation.x - deltaY,
+        this._camera.rotation.y - deltaX,
         0
       );
-    } 
+      ControlController.isUpdate = true;
+    }
   }
 
+  /**
+   * Update orbit control.
+   */
   update() {
-    console.log("update");
-    // let x, y, z;
-    // console.log("pp" + this.target.position.x);
-    // console.log("ppa" + this.target.position.y);
-    // console.log("ppb" + this.target.position.z);
-
-    // x = this.target.position.x;
-    // y = this.target.position.y;
-    // z = this.target.position.z;
-    // console.log(x, y, z);
-    // console.log(this.target);
-    if (this.target) {
-      this._center.position.setVector(this.target.position);
-      console.log(this.target);
-    }
-    this._center.computeLocalMatrix();
+    this._camera.computeLocalMatrix();
   }
 }

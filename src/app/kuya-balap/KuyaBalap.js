@@ -1,13 +1,15 @@
 // Cameras
+export { Camera } from "./cameras/Camera.js";
 export { OrthographicCamera } from "./cameras/OrthographicCamera.js";
 export { PerspectiveCamera } from "./cameras/PerspectiveCamera.js";
 export { ObliqueCamera } from "./cameras/ObliqueCamera.js";
+export { VirtualCamera } from "./cameras/VirtualCamera.js";
 
 // Core
 export { ObjectNode } from "./core/ObjectNode.js";
 export { Scene } from "./core/Scene.js";
 
-// Geomtery
+// Geometery
 export { PlaneGeometry } from "./geometry/PlaneGeometry.js";
 export { BoxGeometry } from "./geometry/BoxGeometry.js";
 
@@ -25,4 +27,4 @@ export { WebGL } from "./renderers/WebGL.js";
 export { Mesh } from "./objects/Mesh.js";
 
 // Control
-export {OrbitControl} from "./control/OrbitControl.js"
+export { OrbitControl } from "./control/OrbitControl.js";

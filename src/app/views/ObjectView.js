@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { ObjectNode } from "../kuya-balap/KuyaBalap.js";
+import { Camera, ObjectNode, VirtualCamera } from "../kuya-balap/KuyaBalap.js";
 import { ObjectListController } from "../controllers/index.js";
 
 /** Object view class */
@@ -45,6 +45,7 @@ class ObjectView {
     div_newItemContainer.appendChild(div_newItem);
 
     item.children.forEach((child) => {
+      if (child instanceof VirtualCamera || child instanceof Camera) return;
       ObjectView._renderItem(div_newItemContainer, child, i + 1);
     });
   }
