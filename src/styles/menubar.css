@@ -27,3 +27,33 @@
   background-color: var(--text);
   color: var(--surface-container);
 }
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: var(--surface-container-light);
+  min-height: 16px;
+  min-width: 3px;
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: var(--text);
+  padding: 8px 12px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--text);
+  color: var(--surface-container);
+}
+
+.dropdown:hover .dropdown-content{
+  display: block;
+}
