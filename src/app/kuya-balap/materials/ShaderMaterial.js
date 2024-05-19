@@ -62,7 +62,12 @@ class ShaderMaterial {
    * @param {string} vertexShader - Vertex shader source code.
    * @param {string} fragmentShader - Fragment shader source code.
    * @param {string} uniforms - Uniforms of the shader material.
-   * @param {Color} uniforms.color - Color of the material.
+   * @param {Color?} uniforms.color - Color of the material.
+   * @param {Color?} uniforms.ambient - Ambient color of the material.
+   * @param {Color?} uniforms.diffuse - Diffuse color of the material.
+   * @param {Color?} uniforms.specular - Specular color of the material.
+   * @param {number?} uniforms.shininess - Shininess of the material.
+   * @param {Vector3?} uniforms.lightPosition - Position of the light.
    */
   constructor(name, vertexShader, fragmentShader, uniforms) {
     this._name = name;
@@ -175,7 +180,6 @@ class ShaderMaterial {
   /**
    * Compare the shader material with another material.
    *
-   * @method @public
    * @param {ShaderMaterial} material - Material to compare.
    * @return {boolean} - True if the materials are equal, false otherwise.
    */

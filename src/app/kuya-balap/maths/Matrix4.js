@@ -536,8 +536,8 @@ class Matrix4 {
     ]);
   }
 
-  static oblique(top, bottom, left, right, near, far, theta, scale =1){
-    theta = theta * Math.PI / 180;
+  static oblique(top, bottom, left, right, near, far, theta, scale = 1) {
+    theta = (theta * Math.PI) / 180;
     return Matrix4.premul(
       Matrix4.ortho(top, bottom, left, right, near, far),
       new Matrix4([
@@ -558,7 +558,7 @@ class Matrix4 {
         0,
         1,
       ])
-    )
+    );
   }
 }
 

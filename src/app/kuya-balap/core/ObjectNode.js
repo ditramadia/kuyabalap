@@ -6,10 +6,9 @@
 
 import { Vector3 } from "../maths/Vector3.js";
 import { Matrix4 } from "../maths/Matrix4.js";
-import { EventListener } from "./EventListener.js";
 
 /** Object Node Class for an object node */
-class ObjectNode extends EventListener {
+class ObjectNode {
   /**
    * ObjectNode counter.
    *
@@ -110,7 +109,6 @@ class ObjectNode extends EventListener {
    * Create an object node with default values at the center of the world.
    */
   constructor() {
-    super();
     this._position = new Vector3([0, 0, 0]);
     this._rotation = new Vector3([0, 0, 0]);
     this._scale = new Vector3([1, 1, 1]);
@@ -248,23 +246,23 @@ class ObjectNode extends EventListener {
    * Compute world matrix of the object node.
    */
   computeWorldMatrix(updateParent = true, updateChildren = true) {
-    if (updateParent && this.parent) {
-      this.parent.computeWorldMatrix(true, false);
+    if (updateParent && this._parent) {
+      this._parent.computeWorldMatrix(true, false);
     }
 
     this.computeLocalMatrix();
 
-    if (this.parent) {
+    if (this._parent) {
+      if (this._parent === this) console.log(this);
       this._worldMatrix = Matrix4.premul(
-        this.parent.worldMatrix,
+        this._parent.worldMatrix,
         this._localMatrix
       );
     } else {
       this._worldMatrix = this._localMatrix.copy();
     }
-
     if (updateChildren) {
-      this.children.forEach((child) => {
+      this._children.forEach((child) => {
         child.computeWorldMatrix(false, true);
       });
     }
@@ -274,31 +272,24 @@ class ObjectNode extends EventListener {
    * Add a child object node.
    *
    * @param {ObjectNode} objectNode - Child object node.
-   * @return {ObjectNode} - Object node with child added.
    */
   add(objectNode) {
-    if (this.parent !== this) {
-      this.remove();
-    }
-    this._parent = this;
+    objectNode.parent = this;
     this._children.push(objectNode);
-    return this;
   }
 
   /**
    * Remove a child object node.
    *
    * @param {ObjectNode} objectNode - Child object node.
-   * @return {ObjectNode} - Object node with child removed.
    */
   remove(objectNode) {
     this.children.forEach((child, index) => {
       if (child === objectNode) {
-        this._parent = undefined;
+        child._parent = undefined;
         this._children.splice(index, 1);
       }
     });
-    return this;
   }
 
   /**
