@@ -1,5 +1,3 @@
-// HollowCylinder.js
-
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { BufferAttribute } from "../core/BufferAttribute.js";
 
