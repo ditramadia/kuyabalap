@@ -4,67 +4,62 @@ import { BufferGeometry } from '../core/BufferGeometry.js';
 import { BufferAttribute } from "../core/BufferAttribute.js";
 
 export class HollowCylinder extends BufferGeometry {
-  constructor(radius = 1, length = 1, thickness = 1, segments = 32) {
+  constructor(radius = 1, length = 1, thickness = 0.2, segments = 32) {
     super();
     const positions = [];
+    const halfLength = length / 2;
+    const innerRadius = radius - thickness;
 
-    const generateCylinder = (positions, radius, length, thickness, segments) => {
-      const halfLength = length / 2;
-      const innerRadius = radius - thickness;
-      
-      for (let i = 0; i < segments; i++) {
-        const theta1 = (i / segments) * Math.PI * 2;
-        const theta2 = ((i + 1) / segments) * Math.PI * 2;
+    for (let i = 0; i < segments; i++) {
+      const theta1 = (i / segments) * Math.PI * 2;
+      const theta2 = ((i + 1) / segments) * Math.PI * 2;
 
-        const z1Outer = radius * Math.cos(theta1);
-        const y1Outer = radius * Math.sin(theta1);
-        const z2Outer = radius * Math.cos(theta2);
-        const y2Outer = radius * Math.sin(theta2);
+      const x1Outer = radius * Math.cos(theta1);
+      const z1Outer = radius * Math.sin(theta1);
+      const x2Outer = radius * Math.cos(theta2);
+      const z2Outer = radius * Math.sin(theta2);
 
-        const z1Inner = innerRadius * Math.cos(theta1);
-        const y1Inner = innerRadius * Math.sin(theta1);
-        const z2Inner = innerRadius * Math.cos(theta2);
-        const y2Inner = innerRadius * Math.sin(theta2);
+      const x1Inner = innerRadius * Math.cos(theta1);
+      const z1Inner = innerRadius * Math.sin(theta1);
+      const x2Inner = innerRadius * Math.cos(theta2);
+      const z2Inner = innerRadius * Math.sin(theta2);
 
-        // outer side faces
-        positions.push(halfLength, y1Outer, z1Outer);
-        positions.push(halfLength, y2Outer, z2Outer);
-        positions.push(-halfLength, y2Outer, z2Outer);
+      // Outer surface
+      positions.push(x1Outer, halfLength, z1Outer);
+      positions.push(x2Outer, halfLength, z2Outer);
+      positions.push(x2Outer, -halfLength, z2Outer);
 
-        positions.push(-halfLength, y2Outer, z2Outer);
-        positions.push(-halfLength, y1Outer, z1Outer);
-        positions.push(halfLength, y1Outer, z1Outer);
+      positions.push(x2Outer, -halfLength, z2Outer);
+      positions.push(x1Outer, -halfLength, z1Outer);
+      positions.push(x1Outer, halfLength, z1Outer);
 
-        // inner side faces
-        positions.push(halfLength, y1Inner, z1Inner);
-        positions.push(-halfLength, y1Inner, z1Inner);
-        positions.push(-halfLength, y2Inner, z2Inner);
+      // Inner surface
+      positions.push(x1Inner, halfLength, z1Inner);
+      positions.push(x1Inner, -halfLength, z1Inner);
+      positions.push(x2Inner, -halfLength, z2Inner);
 
-        positions.push(-halfLength, y2Inner, z2Inner);
-        positions.push(halfLength, y2Inner, z2Inner);
-        positions.push(halfLength, y1Inner, z1Inner);
+      positions.push(x2Inner, -halfLength, z2Inner);
+      positions.push(x2Inner, halfLength, z2Inner);
+      positions.push(x1Inner, halfLength, z1Inner);
 
-        // front faces
-        positions.push(halfLength, y1Outer, z1Outer);
-        positions.push(halfLength, y1Inner, z1Inner);
-        positions.push(halfLength, y2Inner, z2Inner);
+      // Top surface
+      positions.push(x1Outer, halfLength, z1Outer);
+      positions.push(x1Inner, halfLength, z1Inner);
+      positions.push(x2Inner, halfLength, z2Inner);
 
-        positions.push(halfLength, y2Inner, z2Inner);
-        positions.push(halfLength, y2Outer, z2Outer);
-        positions.push(halfLength, y1Outer, z1Outer);
+      positions.push(x2Inner, halfLength, z2Inner);
+      positions.push(x2Outer, halfLength, z2Outer);
+      positions.push(x1Outer, halfLength, z1Outer);
 
-        // back faces
-        positions.push(-halfLength, y1Outer, z1Outer);
-        positions.push(-halfLength, y2Outer, z2Outer);
-        positions.push(-halfLength, y2Inner, z2Inner);
+      // Bottom surface
+      positions.push(x1Outer, -halfLength, z1Outer);
+      positions.push(x2Outer, -halfLength, z2Outer);
+      positions.push(x2Inner, -halfLength, z2Inner);
 
-        positions.push(-halfLength, y2Inner, z2Inner);
-        positions.push(-halfLength, y1Inner, z1Inner);
-        positions.push(-halfLength, y1Outer, z1Outer);
-      }
-    };
-
-    generateCylinder(positions, radius, length, thickness, segments);
+      positions.push(x2Inner, -halfLength, z2Inner);
+      positions.push(x1Inner, -halfLength, z1Inner);
+      positions.push(x1Outer, -halfLength, z1Outer);
+    }
 
     const vertices = new Float32Array(positions);
     this.setAttribute("position", new BufferAttribute(vertices, 3));
