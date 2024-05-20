@@ -4,7 +4,12 @@
  * @author Ditra Amadia
  */
 
-import { BasicMaterial, Color } from "../kuya-balap/KuyaBalap.js";
+import {
+  BasicMaterial,
+  PhongMaterial,
+  Color,
+  Vector3,
+} from "../kuya-balap/KuyaBalap.js";
 
 /** Material model class. */
 class MaterialModel {
@@ -33,6 +38,14 @@ class MaterialModel {
     new BasicMaterial({
       name: "Basic Blue",
       color: Color.BLUE(),
+    }),
+    new PhongMaterial({
+      name: "Phong White",
+      ambient: Color.WHITE(),
+      diffuse: Color.WHITE(),
+      specular: Color.WHITE(),
+      shininess: 64,
+      lightPosition: new Vector3([400, 400, 300]),
     }),
   ];
 

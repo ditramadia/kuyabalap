@@ -15,6 +15,7 @@ export { BoxGeometry } from "./geometry/BoxGeometry.js";
 
 // Materials
 export { BasicMaterial } from "./materials/BasicMaterial.js";
+export { PhongMaterial } from "./materials/PhongMaterial.js";
 
 // Maths
 export { Color } from "./maths/Color.js";
