@@ -15,6 +15,7 @@ export { BoxGeometry } from "./geometry/BoxGeometry.js";
 
 // Materials
 export { BasicMaterial } from "./materials/BasicMaterial.js";
+export { PhongMaterial } from "./materials/PhongMaterial.js";
 
 // Maths
 export { Color } from "./maths/Color.js";
@@ -32,3 +33,4 @@ export { OrbitControl } from "./control/OrbitControl.js";
 
 // Hollow
 export { HollowCube } from "./geometry/HollowCube.js";
+export { HollowCylinder } from "./geometry/HollowCylinder.js";

@@ -60,6 +60,7 @@ class Vector3 extends EventListener {
     this._x = x;
     this._y = y;
     this._z = z;
+
     return this;
   }
 
@@ -211,12 +212,12 @@ class Vector3 extends EventListener {
     return this.div(this.length || 1);
   }
 
-  setVector(vector, update = true){
+  setVector(vector, update = true) {
     this._x = vector.x;
     this._y = vector.y;
     this._z = vector.z;
     if (update) {
-      this.eventDispatcher({type: "update", target: this});
+      this.eventDispatcher({ type: "update", target: this });
     }
     return this;
   }

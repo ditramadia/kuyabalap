@@ -16,14 +16,6 @@ import basicFragShaderSrc from "../renderers/shaders/basicFrag.glsl.js";
  */
 class BasicMaterial extends ShaderMaterial {
   /**
-   * Type of the material.
-   *
-   * @access private
-   * @type {string}
-   */
-  _type = "BasicMaterial";
-
-  /**
    * Color of the material.
    *
    * @access private
@@ -44,6 +36,7 @@ class BasicMaterial extends ShaderMaterial {
       color: color || Color.WHITE(),
     });
     this._color = this.uniforms["color"];
+    this._type = "BasicMaterial";
   }
 
   /**
