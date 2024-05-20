@@ -26,7 +26,7 @@ export class HollowCylinder extends BufferGeometry {
         const z2Inner = innerRadius * Math.cos(theta2);
         const y2Inner = innerRadius * Math.sin(theta2);
 
-        // Create vertices for the outer side faces
+        // outer side faces
         positions.push(halfLength, y1Outer, z1Outer);
         positions.push(halfLength, y2Outer, z2Outer);
         positions.push(-halfLength, y2Outer, z2Outer);
@@ -35,7 +35,7 @@ export class HollowCylinder extends BufferGeometry {
         positions.push(-halfLength, y1Outer, z1Outer);
         positions.push(halfLength, y1Outer, z1Outer);
 
-        // Create vertices for the inner side faces
+        // inner side faces
         positions.push(halfLength, y1Inner, z1Inner);
         positions.push(-halfLength, y1Inner, z1Inner);
         positions.push(-halfLength, y2Inner, z2Inner);
@@ -44,7 +44,7 @@ export class HollowCylinder extends BufferGeometry {
         positions.push(halfLength, y2Inner, z2Inner);
         positions.push(halfLength, y1Inner, z1Inner);
 
-        // Create vertices for the front faces
+        // front faces
         positions.push(halfLength, y1Outer, z1Outer);
         positions.push(halfLength, y1Inner, z1Inner);
         positions.push(halfLength, y2Inner, z2Inner);
@@ -53,7 +53,7 @@ export class HollowCylinder extends BufferGeometry {
         positions.push(halfLength, y2Outer, z2Outer);
         positions.push(halfLength, y1Outer, z1Outer);
 
-        // Create vertices for the back faces
+        // back faces
         positions.push(-halfLength, y1Outer, z1Outer);
         positions.push(-halfLength, y2Outer, z2Outer);
         positions.push(-halfLength, y2Inner, z2Inner);
