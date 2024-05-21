@@ -367,6 +367,11 @@ class WebGL {
   _renderObject(object, uniforms) {
     if (!object.visible) return;
 
+    // Perspective camera.
+    // if (object.id === 3) {
+    //   console.log(object);
+    // }
+
     object.computeWorldMatrix(false, true);
 
     if (object instanceof Mesh && object.geometry.attributes.position) {

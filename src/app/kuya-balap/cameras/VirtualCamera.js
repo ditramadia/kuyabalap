@@ -44,7 +44,7 @@ class VirtualCamera extends ObjectNode {
       0.01,
       9999
     );
-    perspectiveCamera.position.set(0, 0, 700);
+    perspectiveCamera.position.set(0, 0, 500);
 
     const orthographicCamera = new OrthographicCamera(
       canvas.clientHeight,

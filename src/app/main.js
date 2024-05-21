@@ -17,9 +17,10 @@ import {
 const canvas = document.querySelector("#canvas");
 
 const basicWhite = MaterialModel._data[0];
+const basicRed = MaterialModel._data[2];
 const basicGreen = MaterialModel._data[3];
 const basicBlue = MaterialModel._data[4];
-const phongWhite = MaterialModel._data[5];
+const phongTest = MaterialModel._data[6];
 
 // Setup Scene
 const scene = new Scene();
@@ -32,25 +33,37 @@ ObjectModel.add(vCam);
 
 // Setup light
 const light = new Mesh(new BoxGeometry(10, 10, 10), basicWhite);
-light.position.set(400, 400, 300);
+light.position.set(400, 400, 400);
 scene.add(light);
 ObjectModel.add(light);
 
+// Axis components
+// X
+const xAxis = new Mesh(new BoxGeometry(10, 10, 10), basicRed);
+xAxis.position.set(30, 0, 0);
+scene.add(xAxis);
+const yAxis = new Mesh(new BoxGeometry(10, 10, 10), basicGreen);
+yAxis.position.set(0, 30, 0);
+scene.add(yAxis);
+const zAxis = new Mesh(new BoxGeometry(10, 10, 10), basicBlue);
+zAxis.position.set(0, 0, 30);
+scene.add(zAxis);
+
 // Add plane mesh to scene
-const plane = new Mesh(new PlaneGeometry(1000, 1000), phongWhite);
+const plane = new Mesh(new PlaneGeometry(1000, 1000), basicWhite);
 plane.position.set(0, -100, 0);
 plane.scale.z = -1;
 scene.add(plane);
 ObjectModel.add(plane);
 
 // Add box mesh to scene
-const box = new Mesh(new BoxGeometry(50, 50, 50), basicWhite);
-box.position.set(1, 0, 0);
+const box = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
+box.position.set(0, 0, 0);
 scene.add(box);
 ObjectModel.add(box);
 
 // Add box2 mesh to scene
-const box2 = new Mesh(new BoxGeometry(50, 50, 50), phongWhite);
+const box2 = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
 box2.position.set(60, 0, 0);
 box.add(box2);
 

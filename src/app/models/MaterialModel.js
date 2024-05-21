@@ -40,12 +40,20 @@ class MaterialModel {
       color: Color.BLUE(),
     }),
     new PhongMaterial({
+      name: "Phong Test",
+      ambient: Color.RED(),
+      diffuse: Color.GREEN(),
+      specular: Color.BLUE(),
+      shininess: 32,
+      lightPosition: new Vector3([400, 400, 400]),
+    }),
+    new PhongMaterial({
       name: "Phong White",
-      ambient: Color.WHITE(),
-      diffuse: Color.WHITE(),
-      specular: Color.WHITE(),
-      shininess: 64,
-      lightPosition: new Vector3([400, 400, 300]),
+      ambient: Color.RED(),
+      diffuse: Color.GREEN(),
+      specular: Color.BLUE(),
+      shininess: 32,
+      lightPosition: new Vector3([400, 400, 400]),
     }),
   ];
 
