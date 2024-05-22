@@ -23,11 +23,21 @@
   <!-- Menubar -->
   <section id="menubar">
     <ul>
-      <li class="menubar-button text-body">
-        File
+      <li id="file-menu" class="menubar-button text-body">
+        <div>File</div>
+        <ul class="dropdown">
+          <li id="open-project" class="dropdown-button text-body">Open Project</li>
+          <li id="save-project" class="dropdown-button text-body">Save Project</li>
+        </ul>
       </li>
-      <li class="menubar-button text-body">
-        Help
+      <li id="model-menu" class="menubar-button text-body">
+        <div>Model</div>
+        <ul class="dropdown">
+          <li id="import-model" class="dropdown-button text-body">Import model</li>
+        </ul>
+      </li>
+      <li id="help-menu" class="menubar-button text-body">
+        <div>Help</div>
       </li>
     </ul>
   </section>

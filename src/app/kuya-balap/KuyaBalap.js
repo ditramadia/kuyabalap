@@ -26,6 +26,8 @@ export { WebGL } from "./renderers/WebGL.js";
 
 // Objects
 export { Mesh } from "./objects/Mesh.js";
+export { Rig } from "./objects/Rig.js";
+export { Skeleton } from "./objects/Skeleton.js";
 
 // Control
 export { OrbitControl } from "./control/OrbitControl.js";

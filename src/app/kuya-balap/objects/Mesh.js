@@ -6,7 +6,12 @@
 
 import { ObjectNode } from "../core/ObjectNode.js";
 import { BufferGeometry } from "../core/BufferGeometry.js";
+import { BoxGeometry } from "../geometry/BoxGeometry.js";
+import { Color } from "../maths/Color.js";
+import { Vector3 } from "../maths/Vector3.js";
 import { ShaderMaterial } from "../materials/ShaderMaterial.js";
+import { PhongMaterial } from "../materials/PhongMaterial.js";
+import { Rig } from "./Rig.js";
 
 /**
  * Mesh class for representing 3D objects.
@@ -42,9 +47,21 @@ class Mesh extends ObjectNode {
    * Create a mesh with geometry and material.
    *
    * @param {BufferGeometry} geometry - Geometry of the mesh.
-   * @param {ShaderMaterial} material - Material of the mesh.
+   * @param {ShaderMaterial?} material - Material of the mesh.
    */
-  constructor(geometry, material) {
+  constructor(
+    geometry,
+    material = new PhongMaterial(
+      new PhongMaterial({
+        name: "Phong Default",
+        ambient: new Color(0.77, 0.77, 0.77),
+        diffuse: new Color(0.77, 0.77, 0.77),
+        specular: new Color(0.77, 0.77, 0.77),
+        shininess: 16,
+        lightPosition: new Vector3([400, 400, 400]),
+      })
+    )
+  ) {
     super();
 
     this._name = `Object${Mesh._meshCounter}`;
@@ -87,6 +104,60 @@ class Mesh extends ObjectNode {
    */
   set material(value) {
     this._material = value;
+  }
+
+  /**
+   * Build the mesh from the json.
+   *
+   * @param {Object} json - The json to build the mesh.
+   * @return {Mesh} The mesh built from the json.
+   */
+  static build(json) {
+    let newMesh = new Mesh(
+      new BoxGeometry(
+        json.dimensions[0],
+        json.dimensions[1],
+        json.dimensions[2]
+      )
+    );
+    newMesh.name = json.name;
+
+    if (json.transforms) {
+      if (json.transforms.position) {
+        newMesh.position.set(
+          json.transforms.position[0],
+          json.transforms.position[1],
+          json.transforms.position[2]
+        );
+      }
+      if (json.transforms.rotation) {
+        newMesh.rotation.set(
+          json.transforms.rotation[0],
+          json.transforms.rotation[1],
+          json.transforms.rotation[2]
+        );
+      }
+      if (json.transforms.scale) {
+        newMesh.scale.set(
+          json.transforms.scale[0],
+          json.transforms.scale[1],
+          json.transforms.scale[2]
+        );
+      }
+    }
+
+    for (let key in json.children) {
+      let obj;
+      if (json.children[key].type === "Mesh") {
+        obj = Mesh.build(json.children[key]);
+      } else {
+        obj = Rig.build(json.children[key]);
+      }
+
+      newMesh.add(obj);
+    }
+
+    return newMesh;
   }
 }
 

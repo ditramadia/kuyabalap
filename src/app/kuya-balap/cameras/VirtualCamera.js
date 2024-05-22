@@ -44,27 +44,27 @@ class VirtualCamera extends ObjectNode {
       0.01,
       9999
     );
-    perspectiveCamera.position.set(0, 0, 500);
+    perspectiveCamera.position.set(0, 300, 1000);
 
     const orthographicCamera = new OrthographicCamera(
-      canvas.clientHeight,
-      -canvas.clientHeight,
-      -canvas.clientWidth,
-      canvas.clientWidth,
+      canvas.clientHeight * 2,
+      -canvas.clientHeight * 2,
+      -canvas.clientWidth * 2,
+      canvas.clientWidth * 2,
       0.01,
       9999
     );
-    orthographicCamera.position.set(0, 0, 700);
+    orthographicCamera.position.set(0, 300, 1000);
 
     const obliqueCamera = new ObliqueCamera(
-      canvas.clientHeight,
-      -canvas.clientHeight,
-      -canvas.clientWidth,
-      canvas.clientWidth,
+      canvas.clientHeight * 2,
+      -canvas.clientHeight * 2,
+      -canvas.clientWidth * 2,
+      canvas.clientWidth * 2,
       -1000,
       1000
     );
-    obliqueCamera.position.set(100, -80, 100);
+    obliqueCamera.position.set(100, 100, 100);
 
     this._cameras = [perspectiveCamera, orthographicCamera, obliqueCamera];
 
