@@ -1,0 +1,98 @@
+{
+  "name": "Human",
+  "fileType": "model",
+  "content": {
+    "Body": {
+      "name": "Body",
+      "type": "Mesh",
+      "dimensions": [80, 120, 40],
+      "children": {
+        "HeadJoint": {
+          "name": "Head joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [0, 60, 0]
+          },
+          "children": {
+            "Head": {
+              "name": "Head",
+              "type": "Mesh",
+              "dimensions": [80, 80, 80],
+              "transforms": {
+                "position": [0, 40, 0]
+              }
+            }
+          }
+        },
+        "LeftArmJoint": {
+          "name": "Left arm joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [60, 40, 0]
+          },
+          "children": {
+            "LeftArm": {
+              "name": "Left arm",
+              "type": "Mesh",
+              "dimensions": [40, 120, 40],
+              "transforms": {
+                "position": [0, -40, 0]
+              }
+            }
+          }
+        },
+        "RightArmJoint": {
+          "name": "Right arm joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-60, 40, 0]
+          },
+          "children": {
+            "RightArm": {
+              "name": "Right arm",
+              "type": "Mesh",
+              "dimensions": [40, 120, 40],
+              "transforms": {
+                "position": [0, -40, 0]
+              }
+            }
+          }
+        },
+        "LeftLegJoint": {
+          "name": "Left leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [20, -80, 0]
+          },
+          "children": {
+            "LeftLeg": {
+              "name": "Left leg",
+              "type": "Mesh",
+              "dimensions": [40, 120, 40],
+              "transforms": {
+                "position": [0, -40, 0]
+              }
+            }
+          }
+        },
+        "RightLegJoint": {
+          "name": "Right leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-20, -80, 0]
+          },
+          "children": {
+            "RightLeg": {
+              "name": "Right leg",
+              "type": "Mesh",
+              "dimensions": [40, 120, 40],
+              "transforms": {
+                "position": [0, -40, 0]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

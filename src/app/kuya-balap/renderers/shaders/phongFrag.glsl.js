@@ -14,12 +14,14 @@ varying vec3 v_normal, v_pos;
 void main() {
     vec3 N = normalize(v_normal);
     vec3 L = normalize(normalize(u_lightPosition) - v_pos);
-    vec3 H = normalize(L + normalize(u_cameraPosition));
+    vec3 V = normalize(u_cameraPosition - v_pos);
+
+    vec3 R = reflect(L, N);
 
     float kDiff = max(dot(L, N), 0.0);
     vec3 diffuse = kDiff * u_diffuse.rgb;
 
-    float kSpec = pow(max(dot(N, H), 0.0), u_shininess);
+    float kSpec = pow(max(dot(R, V), 0.0), u_shininess);
     vec3 specular = kSpec * u_specular.rgb;
 
     gl_FragColor = v_color * vec4(

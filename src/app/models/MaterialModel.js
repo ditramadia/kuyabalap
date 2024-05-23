@@ -20,6 +20,10 @@ class MaterialModel {
    */
   static _data = [
     new BasicMaterial({
+      name: "Basic Default",
+      color: new Color(0.77, 0.77, 0.77, 1),
+    }),
+    new BasicMaterial({
       name: "Basic White",
       color: Color.WHITE(),
     }),
@@ -40,12 +44,12 @@ class MaterialModel {
       color: Color.BLUE(),
     }),
     new PhongMaterial({
-      name: "Phong White",
-      ambient: Color.WHITE(),
-      diffuse: Color.WHITE(),
-      specular: Color.WHITE(),
-      shininess: 64,
-      lightPosition: new Vector3([400, 400, 300]),
+      name: "Phong Default",
+      ambient: new Color(0.77, 0.77, 0.77),
+      diffuse: new Color(0.77, 0.77, 0.77),
+      specular: new Color(0.77, 0.77, 0.77),
+      shininess: 16,
+      lightPosition: new Vector3([400, 400, 400]),
     }),
   ];
 

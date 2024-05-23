@@ -12,7 +12,7 @@ class Matrix4 {
    * 4x4 matrix data.
    *
    * @access private
-   * @type {T[]}
+   * @type {any[]}
    */
   _data;
 
@@ -513,6 +513,7 @@ class Matrix4 {
    * @return {Matrix4} - Perspective projection matrix.
    */
   static pers(fov, aspect, near, far) {
+    // const f = Math.tan(0.5 * Math.PI * (1 - fov / 180));
     const f = Math.tan(0.5 * Math.PI * (1 - fov / 180));
     const nf = 1 / (near - far);
 

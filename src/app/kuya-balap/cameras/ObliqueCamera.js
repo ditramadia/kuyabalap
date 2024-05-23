@@ -29,9 +29,8 @@ export class ObliqueCamera extends Camera {
    * @param {number} near - Near value of the camera.
    * @param {number} far - Far value of the camera.
    * @param {number} theta - Theta value of the camera.
-   * @param {number} phi - Phi value of the camera.
    */
-  constructor(top, bottom, left, right, near, far, theta = 45) {
+  constructor(top, bottom, left, right, near, far, theta = -45) {
     super();
     this._top = top;
     this._bottom = bottom;

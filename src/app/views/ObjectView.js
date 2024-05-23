@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { Camera, ObjectNode, VirtualCamera } from "../kuya-balap/KuyaBalap.js";
+import { ObjectNode, Camera, Rig } from "../kuya-balap/KuyaBalap.js";
 import { ObjectListController } from "../controllers/index.js";
 
 /** Object view class */
@@ -33,19 +33,21 @@ class ObjectView {
    * @param {number} i - Object level in the tree.
    */
   static _renderItem(parentDiv, item, i) {
-    const div_newItemContainer = document.createElement("div");
-    div_newItemContainer.className = "object-item-container";
-    parentDiv.appendChild(div_newItemContainer);
+    let div_newItemContainer = parentDiv;
+    if (!(item instanceof Camera) && !(item instanceof Rig)) {
+      div_newItemContainer = document.createElement("div");
+      div_newItemContainer.className = "object-item-container";
+      parentDiv.appendChild(div_newItemContainer);
 
-    const div_newItem = document.createElement("div");
-    div_newItem.className = "object-item text-body";
-    div_newItem.setAttribute("key", item._id.toString());
-    div_newItem.style.paddingLeft = `${(i * 12 + 4).toString()}px`;
-    div_newItem.innerHTML = item.name;
-    div_newItemContainer.appendChild(div_newItem);
+      const div_newItem = document.createElement("div");
+      div_newItem.className = "object-item text-body";
+      div_newItem.setAttribute("key", item._id.toString());
+      div_newItem.style.paddingLeft = `${(i * 12 + 4).toString()}px`;
+      div_newItem.innerHTML = item.name;
+      div_newItemContainer.appendChild(div_newItem);
+    }
 
     item.children.forEach((child) => {
-      if (child instanceof VirtualCamera || child instanceof Camera) return;
       ObjectView._renderItem(div_newItemContainer, child, i + 1);
     });
   }
@@ -111,9 +113,6 @@ class ObjectView {
       );
       if (objectItemDiv) {
         objectItemDiv.classList.add("selected");
-        object.children.forEach(() => {
-          ObjectView._updateSelectedObject(object.children);
-        });
       }
     });
   }

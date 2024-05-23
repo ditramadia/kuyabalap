@@ -1,0 +1,278 @@
+{
+  "name": "Villager",
+  "fileType": "model",
+  "content": {
+    "Body": {
+      "name": "Body",
+      "type": "Mesh",
+      "dimensions": [
+        80,
+        180,
+        60
+      ],
+      "transforms": {
+        "position": [0, 160, 0]
+      },
+      "children": {
+        "HeadJoint": {
+          "name": "Head joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [
+              0,
+              90,
+              0
+            ]
+          },
+          "children": {
+            "Head": {
+              "name": "Head",
+              "type": "Mesh",
+              "dimensions": [
+                80,
+                100,
+                80
+              ],
+              "transforms": {
+                "position": [
+                  0,
+                  50,
+                  0
+                ]
+              },
+              "children": {
+                "NoseJoint": {
+                  "name": "Nose joint",
+                  "type": "Rig",
+                  "transforms": {
+                    "position": [
+                      0,
+                      -30,
+                      40
+                    ]
+                  },
+                  "children": {
+                    "Nose": {
+                      "name": "Head",
+                      "type": "Mesh",
+                      "dimensions": [
+                        20,
+                        40,
+                        20
+                      ],
+                      "transforms": {
+                        "position": [
+                          0,
+                          -10,
+                          10
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "LeftHandJoint": {
+          "name": "Left hand joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [
+              60,
+              70,
+              0
+            ]
+          },
+          "children": {
+            "LeftHand": {
+              "name": "Left hand",
+              "type": "Mesh",
+              "dimensions": [
+                40,
+                80,
+                40
+              ],
+              "transforms": {
+                "position": [
+                  0,
+                  -20,
+                  0
+                ],
+                "rotation": [
+                  -52,
+                  0,
+                  0
+                ]
+              },
+              "children": {
+                "LeftLowerHandJoint": {
+                  "name": "Left lower hand joint",
+                  "type": "Rig",
+                  "transforms": {
+                    "position": [
+                      0,
+                      -20,
+                      0
+                    ]
+                  },
+                  "children": {
+                    "LeftLowerHand": {
+                      "name": "Left lower hand",
+                      "type": "Mesh",
+                      "dimensions": [
+                        40,
+                        80,
+                        40
+                      ],
+                      "transforms": {
+                        "position": [
+                          0,
+                          -30,
+                          0
+                        ],
+                        "rotation": [
+                          0,
+                          0,
+                          -90
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RightHandJoint": {
+          "name": "Right hand joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [
+              -60,
+              70,
+              0
+            ]
+          },
+          "children": {
+            "RightHand": {
+              "name": "Right hand joint",
+              "type": "Mesh",
+              "dimensions": [
+                40,
+                80,
+                40
+              ],
+              "transforms": {
+                "position": [
+                  0,
+                  -20,
+                  0
+                ],
+                "rotation": [
+                  -52,
+                  0,
+                  0
+                ]
+              },
+              "children": {
+                "RightLowerHandJoint": {
+                  "name": "Right lower hand joint",
+                  "type": "Rig",
+                  "transforms": {
+                    "position": [
+                      0,
+                      -20,
+                      0
+                    ]
+                  },
+                  "children": {
+                    "RightLowerHand": {
+                      "name": "Right lower hand",
+                      "type": "Mesh",
+                      "dimensions": [
+                        40,
+                        80,
+                        40
+                      ],
+                      "transforms": {
+                        "position": [
+                          0,
+                          -30,
+                          0
+                        ],
+                        "rotation": [
+                          0,
+                          0,
+                          90
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "LeftLegJoint": {
+          "name": "Left leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [
+              20,
+              -110,
+              0
+            ]
+          },
+          "children": {
+            "LeftLeg": {
+              "name": "Left leg",
+              "type": "Mesh",
+              "dimensions": [
+                40,
+                60,
+                40
+              ],
+              "transforms": {
+                "position": [
+                  0,
+                  -10,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        "RightLegJoint": {
+          "name": "Right leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [
+              -20,
+              -110,
+              0
+            ]
+          },
+          "children": {
+            "RightLeg": {
+              "name": "Right leg",
+              "type": "Mesh",
+              "dimensions": [
+                40,
+                60,
+                40
+              ],
+              "transforms": {
+                "position": [
+                  0,
+                  -10,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

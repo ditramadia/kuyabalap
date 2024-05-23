@@ -98,7 +98,7 @@ class BufferGeometry {
     const pA = new Vector3();
     const pB = new Vector3();
     const pC = new Vector3();
-    for (let i = 0; i < position.length; i += 9) {
+    for (let i = 0; i < position.length; i += 3) {
       pA.setBufferAttribute(position, i);
       pB.setBufferAttribute(position, i + 1);
       pC.setBufferAttribute(position, i + 2);
