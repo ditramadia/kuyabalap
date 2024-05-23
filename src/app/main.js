@@ -18,7 +18,7 @@ import {
 } from "./kuya-balap/KuyaBalap.js";
 
 const canvas = document.querySelector("#canvas");
-const save = document.getElementById('save-btn');
+const save = document.getElementById('save-project');
 
 const basicDefault = MaterialModel._data[0];
 const basicWhite = MaterialModel._data[1];
