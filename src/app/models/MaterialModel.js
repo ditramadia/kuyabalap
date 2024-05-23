@@ -66,6 +66,11 @@ class MaterialModel {
   static add(object) {
     MaterialModel._data.push(object);
   }
+  
+  toJSON(){
+    return MaterialModel._data.map((material) => material.toJSON());
+  }
+
 }
 
 export { MaterialModel };

@@ -15,6 +15,8 @@ import {
 } from "./kuya-balap/KuyaBalap.js";
 
 const canvas = document.querySelector("#canvas");
+const save = document.getElementById('save-btn');
+
 
 const basicWhite = MaterialModel._data[0];
 const basicGreen = MaterialModel._data[3];
@@ -23,6 +25,18 @@ const phongWhite = MaterialModel._data[5];
 
 // Setup Scene
 const scene = new Scene();
+save.addEventListener('click', () => {
+  console.log('Save button clicked');
+    const code = JSON.stringify(scene.toJSON(), null, 2);
+    const blob = new Blob([code], { type: 'text/javascript' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'save.js';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+);
 
 // Setup camera
 const vCam = new VirtualCamera(canvas);

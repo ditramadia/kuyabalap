@@ -54,6 +54,17 @@ class BasicMaterial extends ShaderMaterial {
   get color() {
     return this._color;
   }
+
+  /**
+   * Save the material to JSON.
+   */
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      color: this.color.toJSON(),
+    };
+  }
+
 }
 
 export { BasicMaterial };

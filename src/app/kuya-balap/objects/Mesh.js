@@ -88,6 +88,17 @@ class Mesh extends ObjectNode {
   set material(value) {
     this._material = value;
   }
+
+  /**
+   * Save the mesh to JSON.
+   */
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      geometry: this._geometry.toJSON(),
+      material: this._material.toJSON(),
+    };
+  }
 }
 
 export { Mesh };

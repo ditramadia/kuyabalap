@@ -267,6 +267,20 @@ class BufferAttribute {
     }
     return data;
   }
+
+  /**
+   * Save buffer attribute to JSON.
+   */
+  toJSON() {
+    return {
+      data: Array.from(this._data),
+      size: this._size,
+      dtype: this._dtype,
+      normalize: this._normalize,
+      stride: this._stride,
+      offset: this._offset,
+    };
+  }
 }
 
 export { BufferAttribute };

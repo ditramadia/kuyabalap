@@ -54,6 +54,17 @@ class Scene extends ObjectNode {
   set background(value) {
     this._background = value;
   }
+
+  /**
+   * Save the scene to JSON.
+   */
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      background: this._background.toJSON(),
+      children: this.children.map((child) => child.toJSON()),
+    };
+  }
 }
 
 export { Scene };

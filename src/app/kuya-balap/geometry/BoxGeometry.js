@@ -169,6 +169,17 @@ class BoxGeometry extends BufferGeometry {
     this.setAttribute("position", new BufferAttribute(vertices, 3));
     this.calculateNormals();
   }
+
+  /**
+   * Save the box geometry to JSON.
+   */
+  toJSON() {
+    return {
+      width: this.width,
+      height: this.height,
+      depth: this.depth,
+    };
+  }
 }
 
 export { BoxGeometry };

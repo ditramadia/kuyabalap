@@ -114,6 +114,17 @@ class BufferGeometry {
     }
     this.setAttribute("normal", normal);
   }
+
+  /**
+   * Save buffer geometry to JSON.
+   */
+  toJSON() {
+    const attributes = {};
+    for (const [key, value] of this._attributes) {
+      attributes[key] = value.toJSON();
+    }
+    return { attributes };
+  }
 }
 
 export { BufferGeometry };

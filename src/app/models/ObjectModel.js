@@ -96,6 +96,13 @@ class ObjectModel {
       if (object.children) ObjectModel.deselect(object.children, id);
     });
   }
+
+  toJSON(){
+    return {
+      data: this.data,
+      selectedData: this.selectedData
+    }
+  }
 }
 
 export { ObjectModel };

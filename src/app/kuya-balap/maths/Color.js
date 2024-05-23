@@ -186,6 +186,15 @@ class Color {
   static BLUE() {
     return new Color(0, 0, 1);
   }
+
+  toJSON(){
+    return {
+      r: this._r,
+      g: this._g,
+      b: this._b,
+      a: this._a
+    };
+  }
 }
 
 export { Color };

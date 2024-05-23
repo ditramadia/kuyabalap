@@ -303,6 +303,24 @@ class ObjectNode {
     }
     return this;
   }
+
+  /**
+   * Save the object node to JSON.
+   *
+   * @return {Object} - JSON object of the object node.
+   */
+  toJSON() {
+    return {
+      id: this._id,
+      name: this._name,
+      position: this._position.toJSON(),
+      rotation: this._rotation.toJSON(),
+      scale: this._scale.toJSON(),
+      parent: this._parent ? this._parent.id : undefined,
+      children: this._children.map((child) => child.id),
+    };
+  }
+
 }
 
 export { ObjectNode };

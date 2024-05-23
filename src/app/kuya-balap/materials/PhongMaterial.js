@@ -118,6 +118,19 @@ class PhongMaterial extends ShaderMaterial {
   get lightPosition() {
     return this.uniforms["lightPosition"];
   }
+   /**
+     * Save the material to JSON.
+     */
+   toJSON(){
+    return {
+        ...super.toJSON(),
+        ambient: this.ambient.toJSON(),
+        diffuse: this.diffuse.toJSON(),
+        specular: this.specular.toJSON(),
+        shininess: this.shininess,
+    };
+}
+
 }
 
 export { PhongMaterial };

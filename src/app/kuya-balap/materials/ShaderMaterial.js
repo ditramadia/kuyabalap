@@ -186,6 +186,21 @@ class ShaderMaterial {
   equals(material) {
     return this._type === material.type;
   }
+
+   /**
+   * Save the material to JSON.
+   */
+   toJSON() {
+    return {
+      id: this.id,
+      name: this.name,
+      type: this.type,
+      uniforms: this.uniforms,
+    };
+
+    
+  }
+
 }
 
 export { ShaderMaterial };
