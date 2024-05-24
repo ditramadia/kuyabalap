@@ -15,6 +15,7 @@ import {
   Rig,
   Skeleton,
   OrbitControl,
+  HollowPyramid
 } from "./kuya-balap/KuyaBalap.js";
 
 const canvas = document.querySelector("#canvas");
@@ -39,154 +40,159 @@ ObjectModel.add(vCam);
 // =========== SCENE 1 ===========
 
 // Setup light
-// const light = new Mesh(new BoxGeometry(10, 10, 10), basicWhite);
-// light.position.set(400, 400, 400);
-// scene.add(light);
-// ObjectModel.add(light);
+const light = new Mesh(new BoxGeometry(10, 10, 10), basicWhite);
+light.position.set(400, 400, 400);
+scene.add(light);
+ObjectModel.add(light);
 
 // Axis components
-// const xAxis = new Mesh(new BoxGeometry(10, 10, 10), basicRed);
-// xAxis.position.set(30, 0, 0);
-// scene.add(xAxis);
-// const yAxis = new Mesh(new BoxGeometry(10, 10, 10), basicGreen);
-// yAxis.position.set(0, 30, 0);
-// scene.add(yAxis);
-// const zAxis = new Mesh(new BoxGeometry(10, 10, 10), basicBlue);
-// zAxis.position.set(0, 0, 30);
-// scene.add(zAxis);
+const xAxis = new Mesh(new BoxGeometry(10, 10, 10), basicRed);
+xAxis.position.set(30, 0, 0);
+scene.add(xAxis);
+const yAxis = new Mesh(new BoxGeometry(10, 10, 10), basicGreen);
+yAxis.position.set(0, 30, 0);
+scene.add(yAxis);
+const zAxis = new Mesh(new BoxGeometry(10, 10, 10), basicBlue);
+zAxis.position.set(0, 0, 30);
+scene.add(zAxis);
 
 // Add plane mesh to scene
-// const plane = new Mesh(new PlaneGeometry(1000, 1000), basicDefault);
-// plane.name = "Plane";
-// plane.position.set(0, 0, 0);
-// plane.scale.z = -1;
-// scene.add(plane);
-// ObjectModel.add(plane);
+const plane = new Mesh(new PlaneGeometry(1000, 1000), basicDefault);
+plane.name = "Plane";
+plane.position.set(0, 0, 0);
+plane.scale.z = -1;
+scene.add(plane);
+ObjectModel.add(plane);
 
 // Add box mesh to scene
-// const box = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
-// box.position.set(0, 0, 0);
-// scene.add(box);
-// ObjectModel.add(box);
+const box = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
+box.position.set(0, 0, 0);
+scene.add(box);
+ObjectModel.add(box);
 
 // Add box2 mesh to scene
-// const box2 = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
-// box2.position.set(60, 0, 0);
-// box.add(box2);
+const box2 = new Mesh(new BoxGeometry(50, 50, 50), phongTest);
+box2.position.set(60, 0, 0);
+box.add(box2);
 
 // =========== SCENE 2 ===========
 
 // Skeleton
-// const villager = new Skeleton();
-// villager.name = "Villager";
-// villager.position.set(0, 160, 0);
-// scene.add(villager);
-// ObjectModel.add(villager);
+const villager = new Skeleton();
+villager.name = "Villager";
+villager.position.set(0, 160, 0);
+scene.add(villager);
+ObjectModel.add(villager);
 
-// // Body
-// const body = new Mesh(new BoxGeometry(80, 180, 60), phongWhite);
-// body.name = "Body";
-// villager.add(body);
+// Body
+const body = new Mesh(new BoxGeometry(80, 180, 60), phongWhite);
+body.name = "Body";
+villager.add(body);
 
-// // Head joint
-// const headJoint = new Rig();
-// headJoint.name = "HeadJoint";
-// headJoint.position.set(0, 90, 0);
-// body.add(headJoint);
+// Head joint
+const headJoint = new Rig();
+headJoint.name = "HeadJoint";
+headJoint.position.set(0, 90, 0);
+body.add(headJoint);
 
-// // Head
-// const head = new Mesh(new BoxGeometry(80, 100, 80), phongWhite);
-// head.name = "Head";
-// head.position.set(0, 50, 0);
-// headJoint.add(head);
+// Head
+const head = new Mesh(new BoxGeometry(80, 100, 80), phongWhite);
+head.name = "Head";
+head.position.set(0, 50, 0);
+headJoint.add(head);
 
-// // Nose Joint
-// const noseJoint = new Rig();
-// noseJoint.name = "NoseJoint";
-// noseJoint.position.set(0, -30, 40);
-// head.add(noseJoint);
+// Nose Joint
+const noseJoint = new Rig();
+noseJoint.name = "NoseJoint";
+noseJoint.position.set(0, -30, 40);
+head.add(noseJoint);
 
-// // Nose
-// const nose = new Mesh(new BoxGeometry(20, 40, 20), phongWhite);
-// nose.name = "Nose";
-// nose.position.set(0, -10, 10);
-// noseJoint.add(nose);
+// Nose
+const nose = new Mesh(new BoxGeometry(20, 40, 20), phongWhite);
+nose.name = "Nose";
+nose.position.set(0, -10, 10);
+noseJoint.add(nose);
 
-// // Left hand joint
-// const leftHandJoint = new Rig();
-// leftHandJoint.name = "LeftHandJoint";
-// leftHandJoint.position.set(60, 70, 0);
-// body.add(leftHandJoint);
+// Left hand joint
+const leftHandJoint = new Rig();
+leftHandJoint.name = "LeftHandJoint";
+leftHandJoint.position.set(60, 70, 0);
+body.add(leftHandJoint);
 
-// // Left hand
-// const leftHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
-// leftHand.name = "LeftHand";
-// leftHand.position.set(0, -20, 0);
-// leftHand.rotation.set(-52, 0, 0);
-// leftHandJoint.add(leftHand);
+// Left hand
+const leftHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
+leftHand.name = "LeftHand";
+leftHand.position.set(0, -20, 0);
+leftHand.rotation.set(-52, 0, 0);
+leftHandJoint.add(leftHand);
 
-// // Left lower hand joint
-// const leftLowerHandJoint = new Rig();
-// leftLowerHandJoint.name = "LeftLowerHandJoint";
-// leftLowerHandJoint.position.set(0, -20, 0);
-// leftHand.add(leftLowerHandJoint);
+// Left lower hand joint
+const leftLowerHandJoint = new Rig();
+leftLowerHandJoint.name = "LeftLowerHandJoint";
+leftLowerHandJoint.position.set(0, -20, 0);
+leftHand.add(leftLowerHandJoint);
 
-// // Left lower hand
-// const leftLowerHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
-// leftLowerHand.name = "LeftLowerHand";
-// leftLowerHand.position.set(0, -30, 0);
-// leftLowerHand.rotation.set(0, 0, -90);
-// leftLowerHandJoint.add(leftLowerHand);
+// Left lower hand
+const leftLowerHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
+leftLowerHand.name = "LeftLowerHand";
+leftLowerHand.position.set(0, -30, 0);
+leftLowerHand.rotation.set(0, 0, -90);
+leftLowerHandJoint.add(leftLowerHand);
 
-// // Right hand joint
-// const rightHandJoint = new Rig();
-// rightHandJoint.name = "RightHandJoint";
-// rightHandJoint.position.set(-60, 70, 0);
-// body.add(rightHandJoint);
+// Right hand joint
+const rightHandJoint = new Rig();
+rightHandJoint.name = "RightHandJoint";
+rightHandJoint.position.set(-60, 70, 0);
+body.add(rightHandJoint);
 
-// // Right hand
-// const rightHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
-// rightHand.name = "RightHand";
-// rightHand.position.set(0, -20, 0);
-// rightHand.rotation.set(-52, 0, 0);
-// rightHandJoint.add(rightHand);
+// Right hand
+const rightHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
+rightHand.name = "RightHand";
+rightHand.position.set(0, -20, 0);
+rightHand.rotation.set(-52, 0, 0);
+rightHandJoint.add(rightHand);
 
-// // Right lower hand joint
-// const rightLowerHandJoint = new Rig();
-// rightLowerHandJoint.name = "RightLowerHandJoint";
-// rightLowerHandJoint.position.set(0, -20, 0);
-// rightHand.add(rightLowerHandJoint);
+// Right lower hand joint
+const rightLowerHandJoint = new Rig();
+rightLowerHandJoint.name = "RightLowerHandJoint";
+rightLowerHandJoint.position.set(0, -20, 0);
+rightHand.add(rightLowerHandJoint);
 
-// // Right lower hand
-// const rightLowerHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
-// rightLowerHand.name = "RightLowerHand";
-// rightLowerHand.position.set(0, -30, 0);
-// rightLowerHand.rotation.set(0, 0, 90);
-// rightLowerHandJoint.add(rightLowerHand);
+// Right lower hand
+const rightLowerHand = new Mesh(new BoxGeometry(40, 80, 40), phongWhite);
+rightLowerHand.name = "RightLowerHand";
+rightLowerHand.position.set(0, -30, 0);
+rightLowerHand.rotation.set(0, 0, 90);
+rightLowerHandJoint.add(rightLowerHand);
 
-// // Left leg joint
-// const leftLegJoint = new Rig();
-// leftLegJoint.name = "LeftLegJoint";
-// leftLegJoint.position.set(20, -110, 0);
-// body.add(leftLegJoint);
+// Left leg joint
+const leftLegJoint = new Rig();
+leftLegJoint.name = "LeftLegJoint";
+leftLegJoint.position.set(20, -110, 0);
+body.add(leftLegJoint);
 
-// // Left leg
-// const leftLeg = new Mesh(new BoxGeometry(40, 60, 40), phongWhite);
-// leftLeg.name = "LeftLeg";
-// leftLeg.position.set(0, -10, 0);
-// leftLegJoint.add(leftLeg);
+// Left leg
+const leftLeg = new Mesh(new BoxGeometry(40, 60, 40), phongWhite);
+leftLeg.name = "LeftLeg";
+leftLeg.position.set(0, -10, 0);
+leftLegJoint.add(leftLeg);
 
-// // Right leg joint
-// const rightLegJoint = new Rig();
-// rightLegJoint.name = "RightLegJoint";
-// rightLegJoint.position.set(-20, -110, 0);
-// body.add(rightLegJoint);
+// Right leg joint
+const rightLegJoint = new Rig();
+rightLegJoint.name = "RightLegJoint";
+rightLegJoint.position.set(-20, -110, 0);
+body.add(rightLegJoint);
 
-// // Right leg
-// const rightLeg = new Mesh(new BoxGeometry(40, 60, 40), phongWhite);
-// rightLeg.name = "RightLeg";
-// rightLeg.position.set(0, -10, 0);
-// rightLegJoint.add(rightLeg);
+// Right leg
+const rightLeg = new Mesh(new BoxGeometry(40, 60, 40), phongWhite);
+rightLeg.name = "RightLeg";
+rightLeg.position.set(0, -10, 0);
+rightLegJoint.add(rightLeg);
+
+const hollowPyramid = new Mesh(new HollowPyramid(50, 100, 10, 32), phongWhite);
+hollowPyramid.position.set(0, 0, 0);
+scene.add(hollowPyramid);
+ObjectModel.add(hollowPyramid);
 
 // Orbit control
 const cameraControl = new OrbitControl(SceneView.canvas, vCam.camera);
