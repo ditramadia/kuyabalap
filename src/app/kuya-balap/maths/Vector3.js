@@ -221,6 +221,7 @@ class Vector3 extends EventListener {
     }
     return this;
   }
+
   toJSON() {
     return {
       x: this._x,
@@ -229,6 +230,9 @@ class Vector3 extends EventListener {
     };
   }
 
+  static fromJSON(json) {
+    return new Vector3([json.x, json.y, json.z]);
+  }
 }
 
 export { Vector3 };

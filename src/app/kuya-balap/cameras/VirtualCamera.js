@@ -103,6 +103,7 @@ class VirtualCamera extends ObjectNode {
     else if (type === "orthographic") this._camera = this._cameras[1];
     else if (type === "oblique") this._camera = this._cameras[2];
   }
+
 }
 
 export { VirtualCamera };

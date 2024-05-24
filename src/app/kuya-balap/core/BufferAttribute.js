@@ -281,6 +281,18 @@ class BufferAttribute {
       offset: this._offset,
     };
   }
+
+  /**
+   * Load buffer attribute from JSON.
+   */
+  fromJSON(json) {
+    this._data = new Float32Array(json.data);
+    this._size = json.size;
+    this._dtype = json.dtype;
+    this._normalize = json.normalize;
+    this._stride = json.stride;
+    this._offset = json.offset;
+  }
 }
 
 export { BufferAttribute };

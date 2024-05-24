@@ -65,6 +65,18 @@ class BasicMaterial extends ShaderMaterial {
     };
   }
 
+  /**
+   * Load the material from JSON.
+   * @param {Object} json - JSON representation of the material.
+   * @return {BasicMaterial} - A new basic material.
+   */
+  static fromJSON(json) {
+    return new BasicMaterial({
+      name: json.name,
+      color: Color.fromJSON(json.color),
+    });
+  }
+
 }
 
 export { BasicMaterial };

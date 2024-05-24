@@ -195,6 +195,15 @@ class Color {
       a: this._a
     };
   }
+
+  /**
+   * Create a Color instance from JSON.
+   * @param {Object} json - JSON representation of the color.
+   * @return {Color} - A new Color instance.
+   */
+  static fromJSON(json) {
+    return new Color(json.r, json.g, json.b, json.a);
+  }
 }
 
 export { Color };

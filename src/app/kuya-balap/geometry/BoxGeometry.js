@@ -170,15 +170,30 @@ class BoxGeometry extends BufferGeometry {
     this.calculateNormals();
   }
 
+  get type() {
+    return "BoxGeometry";
+  }
+
   /**
    * Save the box geometry to JSON.
    */
   toJSON() {
     return {
+      type : this.type,
       width: this.width,
       height: this.height,
       depth: this.depth,
     };
+  }
+
+  /**
+   * Load the box geometry from JSON.
+   *
+   * @param {Object} json - JSON object.
+   * @return {BoxGeometry} Box geometry object.
+   */
+  static fromJSON(json) {
+    return new BoxGeometry(json.width, json.height, json.depth);
   }
 }
 

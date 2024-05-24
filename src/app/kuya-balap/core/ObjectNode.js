@@ -6,6 +6,7 @@
 
 import { Vector3 } from "../maths/Vector3.js";
 import { Matrix4 } from "../maths/Matrix4.js";
+import { DeserializeObject } from "../../utils/Deserializer.js";
 
 /** Object Node Class for an object node */
 class ObjectNode {
@@ -157,6 +158,15 @@ class ObjectNode {
     return this._position;
   }
 
+  set position(value) {
+    if (value instanceof Vector3) {
+      this._position = value;
+    } else {
+      throw new Error("Invalid value for position. Must be an instance of Vector3.");
+    }
+  }
+
+
   /**
    * Get rotation of the object node.
    *
@@ -164,6 +174,14 @@ class ObjectNode {
    */
   get rotation() {
     return this._rotation;
+  }
+
+  set rotation(value) {
+    if (value instanceof Vector3) {
+      this._rotation = value;
+    } else {
+      throw new Error("Invalid value for rotation. Must be an instance of Vector3.");
+    }
   }
 
   /**
@@ -175,10 +193,19 @@ class ObjectNode {
     return this._scale;
   }
 
+  set scale(value) {
+    if (value instanceof Vector3) {
+      this._scale = value;
+    } else {
+      throw new Error("Invalid value for scale. Must be an instance of Vector3.");
+    }
+  }
+
+
   /**
    * Get local matrix of the object node.
    *
-   * @return {Matrix4 - Local matrix of the object node.
+   * @return {Matrix4} - Local matrix of the object node.
    */
   get localMatrix() {
     return this._localMatrix;
@@ -274,8 +301,10 @@ class ObjectNode {
    * @param {ObjectNode} objectNode - Child object node.
    */
   add(objectNode) {
-    objectNode.parent = this;
-    this._children.push(objectNode);
+    if (objectNode) {
+      objectNode.parent = this;
+      this._children.push(objectNode);
+    }
   }
 
   /**
@@ -304,6 +333,10 @@ class ObjectNode {
     return this;
   }
 
+  get type() {
+    return "ObjectNode";
+  }
+
   /**
    * Save the object node to JSON.
    *
@@ -313,6 +346,7 @@ class ObjectNode {
     return {
       id: this._id,
       name: this._name,
+      type: this.type,
       position: this._position.toJSON(),
       rotation: this._rotation.toJSON(),
       scale: this._scale.toJSON(),
@@ -320,6 +354,24 @@ class ObjectNode {
       children: this._children.map((child) => child.id),
     };
   }
+
+  static fromJSON(json) {
+    const node = new ObjectNode();
+    node._id = json.id;
+    node._name = json.name;
+    node._position = Vector3.fromJSON(json.position);
+    node._rotation = Vector3.fromJSON(json.rotation);
+    node._scale = Vector3.fromJSON(json.scale);
+
+    if (json.children && Array.isArray(json.children)) {
+      node._children = json.children.map(childJson => DeserializeObject(childJson));
+    } else {
+      node._children = [];
+    }
+
+    return node;
+  }
+
 
 }
 

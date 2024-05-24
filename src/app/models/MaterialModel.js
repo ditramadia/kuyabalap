@@ -75,6 +75,26 @@ class MaterialModel {
     return MaterialModel._data.map((material) => material.toJSON());
   }
 
+  static fromJSON(json) {
+    MaterialModel._data = json.map((material) => {
+      if (material.type === "BasicMaterial") {
+        return new BasicMaterial({
+          name: material.name,
+          color: Color.fromJSON(material.color),
+        });
+      } else if (material.type === "PhongMaterial") {
+        return new PhongMaterial({
+          name: material.name,
+          ambient: Color.fromJSON(material.ambient),
+          diffuse: Color.fromJSON(material.diffuse),
+          specular: Color.fromJSON(material.specular),
+          shininess: material.shininess,
+          lightPosition: Vector3.fromJSON(material.lightPosition),
+        });
+      }
+    });
+  }
+
 }
 
 export { MaterialModel };
