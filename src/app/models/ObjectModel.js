@@ -96,6 +96,22 @@ class ObjectModel {
       if (object.children) ObjectModel.deselect(object.children, id);
     });
   }
+
+  static clear() {
+    ObjectModel._data = [];
+    ObjectModel._selectedData = [];
+  }
+
+  static refresh() {
+    ObjectModel._selectedData = [];
+  }
+
+  toJSON(){
+    return {
+      data: this.data,
+      selectedData: this.selectedData
+    }
+  }
 }
 
 export { ObjectModel };

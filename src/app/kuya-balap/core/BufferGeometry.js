@@ -114,6 +114,40 @@ class BufferGeometry {
     }
     this.setAttribute("normal", normal);
   }
+
+  get type() {
+    return "BufferGeometry";
+  }
+
+  /**
+   * Save buffer geometry to JSON.
+   */
+  toJSON() {
+    const data = {
+      type : this.type,
+      attributes : {}
+    }
+    for (const [key, value] of this._attributes) {
+      data.attributes[key] = value.toJSON();
+    }
+    return data;
+  }
+
+  /**
+   * Load buffer geometry from JSON.
+   *
+   * @param {Object} json - JSON object.
+   * @return {BufferGeometry} - Buffer geometry object.
+   */
+  static fromJSON(json) {
+    const geometry = new BufferGeometry();
+    for (const [key, value] of json.attributes) {
+      geometry.setAttribute(key, BufferAttribute.fromJSON(value));
+    }
+    return geometry;
+  }
+
+
 }
 
 export { BufferGeometry };

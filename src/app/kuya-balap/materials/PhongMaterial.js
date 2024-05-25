@@ -110,6 +110,10 @@ class PhongMaterial extends ShaderMaterial {
     return this.uniforms["shininess"];
   }
 
+  get type() {
+    return "PhongMaterial";
+  }
+
   /**
    * Get the position of the light.
    *
@@ -118,6 +122,37 @@ class PhongMaterial extends ShaderMaterial {
   get lightPosition() {
     return this.uniforms["lightPosition"];
   }
+   /**
+     * Save the material to JSON.
+     */
+   toJSON(){
+    return {
+        ...super.toJSON(),
+        ambient: this.ambient.toJSON(),
+        diffuse: this.diffuse.toJSON(),
+        specular: this.specular.toJSON(),
+        shininess: this.shininess,
+        lightPosition: this.lightPosition.toJSON(),
+    };
+}
+
+/**
+ * Load the material from JSON.
+ * @param {Object} json - JSON representation of the material.
+ * @return {PhongMaterial} - A new phong material.
+ */
+static fromJSON(json) {
+    const material =  new PhongMaterial({
+        name: json.name,
+        ambient: Color.fromJSON(json.ambient),
+        diffuse: Color.fromJSON(json.diffuse),
+        specular: Color.fromJSON(json.specular),
+        shininess: json.shininess,
+        lightPosition: Vector3.fromJSON(json.lightPosition),
+    });
+    return material;
+  }
+
 }
 
 export { PhongMaterial };

@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { Scene } from "../kuya-balap/KuyaBalap";
+import { Scene } from "../kuya-balap/KuyaBalap.js";
 
 /** Scene Controller */
 class SceneController {

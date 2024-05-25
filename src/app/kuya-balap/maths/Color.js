@@ -186,6 +186,24 @@ class Color {
   static BLUE() {
     return new Color(0, 0, 1);
   }
+
+  toJSON(){
+    return {
+      r: this._r,
+      g: this._g,
+      b: this._b,
+      a: this._a
+    };
+  }
+
+  /**
+   * Create a Color instance from JSON.
+   * @param {Object} json - JSON representation of the color.
+   * @return {Color} - A new Color instance.
+   */
+  static fromJSON(json) {
+    return new Color(json.r, json.g, json.b, json.a);
+  }
 }
 
 export { Color };

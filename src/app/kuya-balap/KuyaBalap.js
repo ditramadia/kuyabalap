@@ -31,3 +31,8 @@ export { Skeleton } from "./objects/Skeleton.js";
 
 // Control
 export { OrbitControl } from "./control/OrbitControl.js";
+
+
+// Hollow
+export { HollowCube } from "./geometry/HollowCube.js";
+export { HollowCylinder } from "./geometry/HollowCylinder.js";

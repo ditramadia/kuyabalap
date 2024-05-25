@@ -58,6 +58,31 @@ class PlaneGeometry extends BufferGeometry {
     this.setAttribute("position", new BufferAttribute(vertices, 3));
     this.calculateNormals();
   }
+
+  get type() {
+    return "PlaneGeometry";
+  }
+  
+  /**
+   * Save the plane geometry to JSON.
+   */
+  toJSON() {
+    return {
+      type: this.type,
+      width: this.width,
+      height: this.height,
+    };
+  }
+
+  /**
+   * Load the plane geometry from JSON.
+   *
+   * @param {Object} json - JSON object.
+   * @return {PlaneGeometry} - Plane geometry object.
+   */
+  static fromJSON(json) {
+    return new PlaneGeometry(json.width, json.height);
+  }
 }
 
 export { PlaneGeometry };

@@ -12,7 +12,8 @@ import { Vector3 } from "../maths/Vector3.js";
 import { ShaderMaterial } from "../materials/ShaderMaterial.js";
 import { PhongMaterial } from "../materials/PhongMaterial.js";
 import { Rig } from "./Rig.js";
-
+import { DeserializeGeometry, DeserializeMaterial, DeserializeObject } from "../../utils/Deserializer.js";
+import { BasicMaterial } from "../KuyaBalap.js";
 /**
  * Mesh class for representing 3D objects.
  *
@@ -68,6 +69,10 @@ class Mesh extends ObjectNode {
     this._geometry = geometry;
     this._material = material;
     Mesh._meshCounter++;
+  }
+
+  get type() {
+    return "Mesh";
   }
 
   /**
@@ -158,6 +163,38 @@ class Mesh extends ObjectNode {
     }
 
     return newMesh;
+  }
+
+  /**
+   * Save the mesh to JSON.
+   */
+  toJSON() {
+    return {
+      ...super.toJSON(),
+      geometry: this._geometry.toJSON(),
+      material: this._material.toJSON(),
+    };
+  }
+
+  /**
+   * Load the mesh from JSON.
+   */
+  static fromJSON(json) {
+    const mesh = new Mesh(
+      DeserializeGeometry(json.geometry),
+      DeserializeMaterial(json.material),
+    );
+    mesh._id = json.id;
+    mesh.name = json.name;
+    mesh.position = Vector3.fromJSON(json.position);
+    mesh.rotation = Vector3.fromJSON(json.rotation);
+    mesh.scale = Vector3.fromJSON(json.scale);
+    if (json.children && Array.isArray(json.children) && json.children.length > 0) {
+      json.children.forEach((child) => {
+        mesh.add(DeserializeObject(child));
+      });
+    }
+    return mesh;
   }
 }
 
