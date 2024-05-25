@@ -351,7 +351,7 @@ class ObjectNode {
       rotation: this._rotation.toJSON(),
       scale: this._scale.toJSON(),
       parent: this._parent ? this._parent.id : undefined,
-      children: this._children.map((child) => child.id),
+      children: this._children.map((child) => child.toJSON()),
     };
   }
 

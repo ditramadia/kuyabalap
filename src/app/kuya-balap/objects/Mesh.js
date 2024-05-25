@@ -12,7 +12,7 @@ import { Vector3 } from "../maths/Vector3.js";
 import { ShaderMaterial } from "../materials/ShaderMaterial.js";
 import { PhongMaterial } from "../materials/PhongMaterial.js";
 import { Rig } from "./Rig.js";
-import { DeserializeGeometry, DeserializeMaterial } from "../../utils/Deserializer.js";
+import { DeserializeGeometry, DeserializeMaterial, DeserializeObject } from "../../utils/Deserializer.js";
 import { BasicMaterial } from "../KuyaBalap.js";
 /**
  * Mesh class for representing 3D objects.
@@ -189,7 +189,12 @@ class Mesh extends ObjectNode {
     mesh.position = Vector3.fromJSON(json.position);
     mesh.rotation = Vector3.fromJSON(json.rotation);
     mesh.scale = Vector3.fromJSON(json.scale);
-    mesh._parent = json.parent;
+    if (json.children && Array.isArray(json.children) && json.children.length > 0) {
+      console.log(json.children);
+      json.children.forEach((child) => {
+        mesh.add(DeserializeObject(child));
+      });
+    }
     return mesh;
   }
 }
