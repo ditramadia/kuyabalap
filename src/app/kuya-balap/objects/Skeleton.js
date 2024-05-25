@@ -4,6 +4,7 @@
  * @author Ditra Amadia
  */
 
+import { DeserializeObject } from "../../utils/Deserializer.js";
 import { ObjectNode } from "../core/ObjectNode.js";
 import { Mesh } from "./Mesh.js";
 import { Rig } from "./Rig.js";
@@ -34,6 +35,26 @@ class Skeleton extends ObjectNode {
     }
 
     return newSkeleton;
+  }
+
+  toJSON() {
+    return {
+      name: this.name,
+      type: "Skeleton",
+      content: this.children.map((child) => child.toJSON()),
+    };
+  }
+
+  static fromJSON(json) {
+    const skeleton = new Skeleton();
+    skeleton.name = json.name;
+
+    if (json.content && Array.isArray(json.content)) {
+      json.content.forEach((child) => {
+        skeleton.add(DeserializeObject(child));
+      });
+    }
+    return skeleton;
   }
 }
 

@@ -2,8 +2,20 @@ import { BufferGeometry } from '../core/BufferGeometry.js';
 import { BufferAttribute } from "../core/BufferAttribute.js";
 
 export class HollowPyramid extends BufferGeometry {
-    constructor(radius = 1, height = 1, thickness = 0.2, segments = 32) {
+    /**
+     * 
+     * @param {number} radius 
+     * @param {number} height 
+     * @param {number} thickness 
+     * @param {number} segments 
+     */
+
+    constructor(radius = 1, height = 1, thickness = 1, segments = 32) {
         super();
+        this.radius = radius;
+        this.height = height;
+        this.thickness = thickness;
+        this.segments = segments;
         const positions = [];
         const innerRadius = radius - thickness;
         const angleIncrement = (2 * Math.PI) / segments;
@@ -40,5 +52,23 @@ export class HollowPyramid extends BufferGeometry {
 
         this.setAttribute("position", new BufferAttribute(new Float32Array(positions), 3));
         this.calculateNormals();
+    }
+
+    get type() {
+        return "HollowPyramid";
+    }
+
+    toJSON() {
+      return {
+        type: this.type,
+        radius: this.radius,
+        height: this.height,
+        thickness: this.thickness,
+        segments: this.segments
+      }
+    }
+
+    static fromJSON(json) {
+      return new HollowPyramid(json.radius, json.height, json.thickness, json.segments);
     }
 }

@@ -186,6 +186,36 @@ class ShaderMaterial {
   equals(material) {
     return this._type === material.type;
   }
+
+  get type() {
+    return "ShaderMaterial";
+  }
+
+   /**
+   * Save the material to JSON.
+   */
+   toJSON() {
+    return {
+      id: this.id,
+      name: this.name,
+      type: this.type,
+      uniforms: this.uniforms,
+    };
+
+    
+  }
+
+  /**
+   * Load the material from JSON.
+   *
+   * @param {Object} json - JSON object to load.
+   * @return {ShaderMaterial} - Shader material loaded from JSON.
+   */
+  fromJSON(json) {
+    const { name, vertexShader, fragmentShader, uniforms } = json;
+    return new ShaderMaterial(name, vertexShader, fragmentShader, uniforms);
+  }
+
 }
 
 export { ShaderMaterial };
