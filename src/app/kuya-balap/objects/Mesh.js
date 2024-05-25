@@ -190,7 +190,6 @@ class Mesh extends ObjectNode {
     mesh.rotation = Vector3.fromJSON(json.rotation);
     mesh.scale = Vector3.fromJSON(json.scale);
     if (json.children && Array.isArray(json.children) && json.children.length > 0) {
-      console.log(json.children);
       json.children.forEach((child) => {
         mesh.add(DeserializeObject(child));
       });

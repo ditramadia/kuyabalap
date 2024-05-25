@@ -66,18 +66,14 @@ load.addEventListener('click', () => {
     reader.onload = (event) => {
       const code = event.target.result;
       const data = JSON.parse(code);
-      console.log(scene);
       scene = Scene.fromJSON(data);
       scene.add(vCam);
-      // remove all object model
       ObjectModel.clear();
-      // add scene childs to object model
       scene.children.forEach((child) => {
         ObjectModel.add(child);
       });
       ObjectModel.refresh();
       ObjectListController.refresh();
-      console.log(scene);
     };
   };
 }
