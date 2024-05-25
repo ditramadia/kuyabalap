@@ -1,0 +1,98 @@
+{
+  "name": "Creeper",
+  "fileType": "model",
+  "content": {
+    "Body": {
+      "name": "Body",
+      "type": "Mesh",
+      "dimensions": [80, 120, 40],
+      "children": {
+        "HeadJoint": {
+          "name": "HeadJoint",
+          "type": "Rig",
+          "transforms": {
+            "position": [0, 60, 0]
+          },
+          "children": {
+            "Head": {
+              "name": "Head",
+              "type": "Mesh",
+              "dimensions": [80, 80, 80],
+              "transforms": {
+                "position": [0, 40, 0]
+              }
+            }
+          }
+        },
+        "LeftFrontLegJoint": {
+          "name": "Left front leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [20, -80, 40]
+          },
+          "children": {
+            "LeftFrontLeg": {
+              "name": "Left front leg",
+              "type": "Mesh",
+              "dimensions": [40, 60, 40],
+              "transforms": {
+                "position": [0, -10, 0]
+              }
+            }
+          }
+        },
+        "RightFrontLegJoint": {
+          "name": "Right front leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-20, -80, 40]
+          },
+          "children": {
+            "RightFrontLeg": {
+              "name": "Right front leg",
+              "type": "Mesh",
+              "dimensions": [40, 60, 40],
+              "transforms": {
+                "position": [0, -10, 0]
+              }
+            }
+          }
+        },
+        "LeftRearLegJoint": {
+          "name": "Left rear leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [20, -80, -40]
+          },
+          "children": {
+            "LeftRearLeg": {
+              "name": "Left rear leg",
+              "type": "Mesh",
+              "dimensions": [40, 60, 40],
+              "transforms": {
+                "position": [0, -10, 0]
+              }
+            }
+          }
+        },
+        "RightRearLegJoint": {
+          "name": "Right rear leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-20, -80, -40]
+          },
+          "children": {
+            "RightRearLeg": {
+              "name": "Right rear leg",
+              "type": "Mesh",
+              "dimensions": [40, 60, 40],
+              "transforms": {
+                "position": [0, -10, 0]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+#control {
+  width: 252px;
+}
+
+#control .property {
+  padding: 4px 12px;
+  margin: 4px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid var(--surface-container-light);
+}
+
+#control .property .property-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+#control .property .attributes {
+  width: 100%;
+
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+#control .property .attributes .attribute-keys,
+#control .property .attributes .attribute-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#control .property .attributes .attribute-values {
+  flex-grow: 1;
+}
+
+#control .property .attributes .attribute-keys > *,
+#control .property .attributes .attribute-values > * {
+  display: block;
+  height: 24px;
+}
+
+#control .property .attributes .attribute-values .attribute-input {
+  width: 50px;
+}

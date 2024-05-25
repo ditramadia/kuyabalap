@@ -1,0 +1,191 @@
+{
+  "name": "Spider",
+  "fileType": "model",
+  "content": {
+    "Body": {
+      "name": "Body",
+      "type": "Mesh",
+      "dimensions": [60, 60, 60],
+      "children": {
+        "HeadJoint": {
+          "name": "Head joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [0, 0, 30]
+          },
+          "children": {
+            "Head": {
+              "name": "Head",
+              "type": "Mesh",
+              "dimensions": [80, 80, 80],
+              "transforms": {
+                "position": [0, 0, 40]
+              }
+            }
+          }
+        },
+        "AbdomenJoint": {
+          "name": "Abdomen joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [0, 0, -30]
+          },
+          "children": {
+            "Abdomen": {
+              "name": "Abdomen",
+              "type": "Mesh",
+              "dimensions": [100, 80, 120],
+              "transforms": {
+                "position": [0, 0, -60]
+              }
+            }
+          }
+        },
+        "LeftFirstLegJoint": {
+          "name": "Left first leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [40, 0, 15]
+          },
+          "children": {
+            "LeftFirstLeg": {
+              "name": "Left first leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [70, 0, 0],
+                "rotation": [0, -42, -30]
+              }
+            }
+          }
+        },
+        "LeftSecondLegJoint": {
+          "name": "Left second leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [40, 0, 5]
+          },
+          "children": {
+            "LeftSecondLeg": {
+              "name": "Left second leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [70, 0, 0],
+                "rotation": [0, -14, -30]
+              }
+            }
+          }
+        },
+        "LeftThirdLegJoint": {
+          "name": "Left third leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [40, 0, -5]
+          },
+          "children": {
+            "LeftThirdLeg": {
+              "name": "Left first leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [70, 0, 0],
+                "rotation": [0, 14, -30]
+              }
+            }
+          }
+        },
+        "LeftFourthLegJoint": {
+          "name": "Left fourth leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [40, 0, -15]
+          },
+          "children": {
+            "LeftFourthLeg": {
+              "name": "Left fourth leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [70, 0, 0],
+                "rotation": [0, 42, -30]
+              }
+            }
+          }
+        },
+        "RightFirstLegJoint": {
+          "name": "Right first leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-40, 0, 15]
+          },
+          "children": {
+            "name": "Right first leg",
+            "RightFirstLeg": {
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [-70, 0, 0],
+                "rotation": [0, 42, 30]
+              }
+            }
+          }
+        },
+        "RightSecondLegJoint": {
+          "name": "Right second leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-40, 0, 5]
+          },
+          "children": {
+            "RightSecondLeg": {
+              "name": "Right second leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [-70, 0, 0],
+                "rotation": [0, 14, 30]
+              }
+            }
+          }
+        },
+        "RightThirdLegJoint": {
+          "name": "Right third leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-40, 0, -5]
+          },
+          "children": {
+            "RightThirdLeg": {
+              "name": "Right third leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [-70, 0, 0],
+                "rotation": [0, -14, 30]
+              }
+            }
+          }
+        },
+        "RightFourthLegJoint": {
+          "name": "Right fourth leg joint",
+          "type": "Rig",
+          "transforms": {
+            "position": [-40, 0, -15]
+          },
+          "children": {
+            "RightFourthLeg": {
+              "name": "Right fourth leg",
+              "type": "Mesh",
+              "dimensions": [160, 20, 20],
+              "transforms": {
+                "position": [-70, 0, 0],
+                "rotation": [0, -42, 30]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

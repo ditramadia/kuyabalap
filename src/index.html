@@ -1,204 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="global.css" />
-    <title>Document</title>
-  </head>
-  <body>
-    <div id="container-big">
-      <div id="navbar">
-        <div>
-          <button class="transparent-button">
-            <img src="../img/help.png" alt="Help" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/save.png" alt="Save" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/load.png" alt="Load" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/reset.png" alt="Reset" />
-          </button>
-        </div>
-        <div>
-          <button class="transparent-button">
-            <img src="../img/first.png" alt="First" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/prev.png" alt="Prev" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/start.png" alt="Start" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/next.png" alt="Next" />
-          </button>
-          <button class="transparent-button">
-            <img src="../img/last.png" alt="Last" />
-          </button>
-        </div>
-      </div>
-      <div id="container">
-        <div id="left">
-          <div id="left-up">
-            <div id="list-object">
-                <h2>Object</h2>
-                <div id="hollow">
-                    <h3>Hollow</h3>
-                    <select name="hollow-type">
-                        <option value="value1">Value 1</option>
-                        <option value="value2">Value 2</option>
-                        <option value="value3">Value 3</option>
-                        <option value="value4">Value 4</option>
 
-                      </select>
-                </div>
-                <div id="articulated">
-                    <h3>Articulated</h3>
-                    <select name="articulated-type">
-                        <option value="value1">Value 1</option>
-                        <option value="value2">Value 2</option>
-                        <option value="value3">Value 3</option>
-                        <option value="value4">Value 4</option>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles/global.css" />
+  <link rel="stylesheet" href="./styles/menubar.css" />
+  <link rel="stylesheet" href="./styles/toolbar.css" />
+  <link rel="stylesheet" href="./styles/object-list.css" />
+  <link rel="stylesheet" href="./styles/scene.css" />
+  <link rel="stylesheet" href="./styles/control.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+  <link rel="stylesheet" href="./styles/modal.css" />
+  <title>Kuya Balap</title>
+</head>
 
-                      </select>
-                </div>
-            </div>
-            <canvas id="canvas"> Canvas </canvas>
-          </div>
-          <div id="left-down" >
-            <div id="component-tree">Tree</div>
-            <div id="keyframe">Keyframe</div>
-          </div>
-        </div>
-        <div id="transform">
-          <div>
-            <h2 for="projection-label">Projection<br /></h2>
-            <select name="projection-type">
-              <option value="ortho">Orthographic</option>
-              <option value="oblique">Oblique</option>
-              <option value="perspective">Perspective</option>
-            </select>
-          </div>
-          <div>
-            <h2 for="transform-label">Transform<br /></h2>
-            <div id="rotate">
-              <h3 for="rotate-label">Rotate<br /></h3>
-              <label for="rotate-x-label">X</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="rotate-x"
-              /><br />
-              <label for="rotate-y-label">Y</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="rotate-y"
-              /><br />
-              <label for="rotate-z-label">Z</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="rotate-z"
-              /><br />
-            </div>
-            <div id="dilate">
-              <h3 for="dilate-label">Dilate<br /></h3>
-              <label for="dilate-x-label">X</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="dilate-x"
-              /><br />
-              <label for="dilate-y-label">Y</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="dilate-y"
-              /><br />
-              <label for="dilate-z-label">Z</label>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="dilate-z"
-              /><br />
-            </div>
-            <div id="scale">
-              <h3 for="scale-label">Scale<br /></h3>
-              <label for="scale-x-label">X</label>
-              <input
-                type="range"
-                min="0"
-                max="10"
-                step="1"
-                value="1"
-                id="scale-x"
-              /><br />
-              <label for="scale-y-label">Y</label>
-              <input
-                type="range"
-                min="0"
-                max="10"
-                step="1"
-                value="1"
-                id="scale-y"
-              /><br />
-              <label for="scale-z-label">Z</label>
-              <input
-                type="range"
-                min="0"
-                max="10"
-                step="1"
-                value="1"
-                id="scale-z"
-              /><br />
-            </div>
-            <div>
-              <h2 for="camera-label">Camera<br /></h2>
-              <h3 for="radius-label">Radius</h3>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="radius-label"
-              /><br />
-              <h3 for="angle-label">Angle</h3>
-              <input
-                type="range"
-                min="0"
-                max="360"
-                step="1"
-                value="1"
-                id="angle-label"
-              /><br />
-            </div>
-          </div>
-        </div>
+<body>
+  <!-- Modal -->
+  <div id="modal-container">
+  </div>
+
+  <!-- Menubar -->
+  <section id="menubar">
+    <ul>
+      <li id="file-menu" class="menubar-button text-body">
+        <div>File</div>
+        <ul class="dropdown">
+          <li id="open-project" class="dropdown-button text-body">Open Project</li>
+          <li id="save-project" class="dropdown-button text-body">Save Project</li>
+        </ul>
+      </li>
+      <li id="model-menu" class="menubar-button text-body">
+        <div>Model</div>
+        <ul class="dropdown">
+          <li id="import-model" class="dropdown-button text-body">Import model</li>
+        </ul>
+      </li>
+      <li id="help-menu" class="menubar-button text-body">
+        <div>Help</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Toolbar -->
+  <section id="toolbar">
+    <ul>
+      <li class="toolbar-button text-body selected">
+        Cursor
+      </li>
+    </ul>
+  </section>
+
+  <div id="section-group-1">
+    <div id="section-group-2">
+      <div id="section-group-3">
+        <!-- Object list -->
+        <section id="object-list">
+        </section>
+
+        <!-- Scene -->
+        <section id="scene">
+          <canvas id="canvas" ></canvas>
+        </section>
       </div>
+
+      <!-- Animations -->
+      <section id="animations">
+        <div class="object-anim">
+
+        </div>
+
+        <div class="anim-seq">
+
+        </div>
+      </section>
     </div>
-  </body>
+
+    <!-- Controls -->
+    <section id="control">
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./app/main.js" ></script>
+</body>
+
 </html>
