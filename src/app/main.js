@@ -34,6 +34,12 @@ const phongWhite = MaterialModel._data[6];
 var scene = new Scene();
 SceneController.scene = scene;
 
+// Setup camera
+const vCam = new VirtualCamera(canvas);
+vCam.name = "Camera";
+scene.add(vCam);
+ObjectModel.add(vCam);
+
 save.addEventListener('click', () => {
   console.log('Save button clicked');
     const code = JSON.stringify(scene.toJSON(), null, 2);
@@ -62,20 +68,22 @@ load.addEventListener('click', () => {
       const data = JSON.parse(code);
       console.log(scene);
       scene = Scene.fromJSON(data);
+      scene.add(vCam);
+      // remove all object model
+      ObjectModel.clear();
+      // add scene childs to object model
+      scene.children.forEach((child) => {
+        ObjectModel.add(child);
+      });
+      ObjectModel.refresh();
+      ObjectListController.refresh();
       console.log(scene);
-      // const vCam = new VirtualCamera(canvas);
-      // vCam.name = "Camera";
-      // scene.add(vCam);
     };
   };
 }
 );
 
-// Setup camera
-const vCam = new VirtualCamera(canvas);
-vCam.name = "Camera";
-scene.add(vCam);
-ObjectModel.add(vCam);
+
 
 // =========== SCENE 1 ===========
 

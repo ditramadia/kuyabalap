@@ -55,6 +55,10 @@ class ObjectListController {
 
     ObjectListController.isUpdate = false;
   }
+
+  static refresh() {
+    ObjectListController.isUpdate = true;
+  }
 }
 
 export { ObjectListController };

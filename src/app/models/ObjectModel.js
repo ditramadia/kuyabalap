@@ -97,6 +97,15 @@ class ObjectModel {
     });
   }
 
+  static clear() {
+    ObjectModel._data = [];
+    ObjectModel._selectedData = [];
+  }
+
+  static refresh() {
+    ObjectModel._selectedData = [];
+  }
+
   toJSON(){
     return {
       data: this.data,
