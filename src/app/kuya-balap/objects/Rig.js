@@ -4,7 +4,9 @@
  * @author Ditra Amadia
  */
 
+import { DeserializeObject } from "../../utils/Deserializer.js";
 import { ObjectNode } from "../core/ObjectNode.js";
+import { Vector3 } from "../KuyaBalap.js";
 import { Mesh } from "./Mesh.js";
 
 /** Rig */
