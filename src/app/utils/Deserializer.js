@@ -1,7 +1,7 @@
 
 // buffer geometry
 import { BufferGeometry } from "../kuya-balap/core/BufferGeometry.js";
-import { BoxGeometry } from "../kuya-balap/KuyaBalap.js";
+import { BoxGeometry, HollowPyramid } from "../kuya-balap/KuyaBalap.js";
 import { PlaneGeometry } from "../kuya-balap/KuyaBalap.js";
 import { HollowCube } from "../kuya-balap/KuyaBalap.js";
 import { HollowCylinder } from "../kuya-balap/KuyaBalap.js";
@@ -29,6 +29,8 @@ export function DeserializeGeometry(json) {
             return HollowCube.fromJSON(json);
         case "HollowCylinder":
             return HollowCylinder.fromJSON(json);
+        case "HollowPyramid":
+            return HollowPyramid.fromJSON(json);
         default:
             return null;
     }

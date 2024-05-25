@@ -16,7 +16,8 @@ import {
   Skeleton,
   OrbitControl,
   HollowCube,
-  HollowCylinder
+  HollowCylinder,
+  HollowPyramid,
 } from "./kuya-balap/KuyaBalap.js";
 
 const canvas = document.querySelector("#canvas");
@@ -101,18 +102,18 @@ load.addEventListener('click', () => {
 // scene.add(zAxis);
 
 // Add plane mesh to scene
-const plane = new Mesh(new PlaneGeometry(1000, 1000), phongWhite);
-plane.position.set(0, -100, 0);
-plane.scale.z = -1;
-scene.add(plane);
-ObjectModel.add(plane);
-
-// const plane = new Mesh(new PlaneGeometry(1000, 1000), basicDefault);
-// plane.name = "Plane";
-// plane.position.set(0, 0, 0);
+// const plane = new Mesh(new PlaneGeometry(1000, 1000), phongWhite);
+// plane.position.set(0, -100, 0);
 // plane.scale.z = -1;
 // scene.add(plane);
 // ObjectModel.add(plane);
+
+const plane = new Mesh(new PlaneGeometry(1000, 1000), basicDefault);
+plane.name = "Plane";
+plane.position.set(0, 0, 0);
+plane.scale.z = -1;
+scene.add(plane);
+ObjectModel.add(plane);
 
 // add hollow cube mesh to scene
 // const cubeHollow = new Mesh(new HollowCube(50, 50), basicWhite);
@@ -136,6 +137,12 @@ ObjectModel.add(plane);
 // const box2 = new Mesh(new BoxGeometry(50, 50, 50), phongWhite);
 // box2.position.set(60, 0, 0);
 // box.add(box2);
+
+// add hollow pyramid mesh to scene
+// const pyramidHollow = new Mesh(new HollowPyramid(50, 50, 50), basicWhite);
+// pyramidHollow.position.set(0, 0, 0);
+// scene.add(pyramidHollow);
+// ObjectModel.add(pyramidHollow);
 
 const cameraControl = new OrbitControl(SceneView.canvas, vCam.camera);
 ControlController.orbitController = cameraControl;
