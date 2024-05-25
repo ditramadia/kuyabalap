@@ -2,8 +2,17 @@ import { BufferGeometry } from '../core/BufferGeometry.js';
 import { BufferAttribute } from "../core/BufferAttribute.js";
 
 export class HollowCube extends BufferGeometry {
-  constructor(size = 1, thicksize = 0.8) {
+
+  /**
+   * 
+   * @param {number} size 
+   * @param {number} thicksize 
+   */
+
+  constructor(size = 1, thicksize = 1) {
     super();
+    this.size = size;
+    this.thicksize = thicksize;
     const smallSize = thicksize;
     const halfSmallSize = smallSize / 2;
     const positions = [];

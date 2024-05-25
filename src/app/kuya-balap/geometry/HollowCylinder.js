@@ -2,8 +2,21 @@ import { BufferGeometry } from '../core/BufferGeometry.js';
 import { BufferAttribute } from "../core/BufferAttribute.js";
 
 export class HollowCylinder extends BufferGeometry {
-  constructor(radius = 1, length = 1, thickness = 0.2, segments = 32) {
+
+  /**
+   * 
+   * @param {number} radius 
+   * @param {number} length 
+   * @param {number} thickness 
+   * @param {number} segments 
+   */
+
+  constructor(radius = 1, length = 1, thickness = 1, segments = 32) {
     super();
+    this.radius = radius;
+    this.length = length;
+    this.thickness = thickness;
+    this.segments = segments;
     const positions = [];
     const halfLength = length / 2;
     const innerRadius = radius - thickness;
