@@ -6,18 +6,11 @@
 
 import { Mesh, Vector3, VirtualCamera } from "../kuya-balap/KuyaBalap.js";
 import { MaterialModel, ObjectModel } from "../models/index.js";
-import { ControlView } from "../views/index.js";
+import { EditorView } from "../views/index.js";
+import { CameraController } from "./CameraController.js";
 
 /** Control controller class */
-class ControlController {
-  /**
-   * Flag to check if object list need to be updated.
-   *
-   * @type {boolean}
-   * @default true
-   */
-  static isUpdate = true;
-
+class EditorController {
   /**
    * Position of the control.
    *
@@ -45,7 +38,9 @@ class ControlController {
    */
   static _scale = new Vector3();
 
-  static _orbitController;
+  static init() {
+    EditorView.init(document.querySelector("#control"));
+  }
 
   /**
    * Get position of the control.
@@ -53,7 +48,7 @@ class ControlController {
    * @return {Vector3} - Position of the control.
    */
   static get position() {
-    return ControlController._position;
+    return EditorController._position;
   }
 
   /**
@@ -62,7 +57,7 @@ class ControlController {
    * @param {Vector3} position - Position of the control.
    */
   static set position(position) {
-    ControlController._position = position;
+    EditorController._position = position;
   }
 
   /**
@@ -71,7 +66,7 @@ class ControlController {
   static _updatePosition() {
     if (ObjectModel.selectedData.length > 0) {
       const firstObject = ObjectModel.selectedData[0];
-      ControlController.position = new Vector3([
+      EditorController.position = new Vector3([
         firstObject.position.x,
         firstObject.position.y,
         firstObject.position.z,
@@ -96,6 +91,9 @@ class ControlController {
       object.position.y += delta_y;
       object.position.z += delta_z;
     });
+
+    EditorController._updatePosition();
+    EditorController.render();
   }
 
   /**
@@ -104,7 +102,7 @@ class ControlController {
    * @return {Vector3} - Rotation of the control.
    */
   static get rotation() {
-    return ControlController._rotation;
+    return EditorController._rotation;
   }
 
   /**
@@ -113,7 +111,7 @@ class ControlController {
    * @param {Vector3} rotation - Rotation of the control.
    */
   static set rotation(rotation) {
-    ControlController._rotation = rotation;
+    EditorController._rotation = rotation;
   }
 
   /**
@@ -122,7 +120,7 @@ class ControlController {
   static _updateRotation() {
     if (ObjectModel.selectedData.length > 0) {
       const firstObject = ObjectModel.selectedData[0];
-      ControlController.rotation = new Vector3([
+      EditorController.rotation = new Vector3([
         firstObject.rotation.x,
         firstObject.rotation.y,
         firstObject.rotation.z,
@@ -147,6 +145,9 @@ class ControlController {
       object.rotation.y += delta_y;
       object.rotation.z += delta_z;
     });
+
+    EditorController._updateRotation();
+    EditorController.render();
   }
 
   /**
@@ -155,7 +156,7 @@ class ControlController {
    * @return {Vector3} - Scale of the control.
    */
   static get scale() {
-    return ControlController._scale;
+    return EditorController._scale;
   }
 
   /**
@@ -164,7 +165,7 @@ class ControlController {
    * @param {Vector3} scale - Scale of the control.
    */
   static set scale(scale) {
-    ControlController._scale = scale;
+    EditorController._scale = scale;
   }
 
   /**
@@ -175,7 +176,7 @@ class ControlController {
   static _updateScale() {
     if (ObjectModel.selectedData.length > 0) {
       const firstObject = ObjectModel.selectedData[0];
-      ControlController.scale = new Vector3([
+      EditorController.scale = new Vector3([
         firstObject.scale.x,
         firstObject.scale.y,
         firstObject.scale.z,
@@ -200,6 +201,9 @@ class ControlController {
       object.scale.y += delta_y;
       object.scale.z += delta_z;
     });
+
+    EditorController._updateScale();
+    EditorController.render();
   }
 
   /**
@@ -215,61 +219,62 @@ class ControlController {
         selectedObject.material = material;
       }
     });
+
+    EditorController.render();
   }
 
-  static get orbitController() {
-    return ControlController._orbitController;
-  }
-
-  static set orbitController(orbitController) {
-    ControlController._orbitController = orbitController;
-  }
-
+  /**
+   * Change camera type.
+   *
+   * @param {string} type - Camera type.
+   */
   static changeCamera(type) {
-    const camera = ObjectModel.data.find(
-      (object) => object instanceof VirtualCamera
-    );
-    camera.switch(type);
-    this.orbitController.camera = camera.camera;
+    // const camera = ObjectModel.data.find(
+    //   (object) => object instanceof VirtualCamera
+    // );
+    // camera.switch(type);
+    // this.orbitController.camera = camera.camera;
+
+    CameraController.switch(type);
+
+    EditorController.render();
   }
 
   /**
    * Render controls.
    */
   static render() {
-    if (!ControlController.isUpdate) return;
-
     const selectedObjects = ObjectModel.selectedData;
-    ControlView.reset();
+    EditorView.reset();
 
     if (selectedObjects.length === 0) {
+      // TODO: Render scene editor (scene background color)
       return;
     }
 
-    if (selectedObjects.length >= 1) {
-      ControlController._updatePosition();
-      ControlController._updateRotation();
-      ControlController._updateScale();
+    if (selectedObjects.length > 0) {
+      EditorController._updatePosition();
+      EditorController._updateRotation();
+      EditorController._updateScale();
 
-      ControlView.renderPosition(ControlController.position.toArray());
-      ControlView.renderRotation(ControlController.rotation.toArray());
-      ControlView.renderScale(ControlController.scale.toArray());
+      EditorView.renderPosition(EditorController.position.toArray());
+      EditorView.renderRotation(EditorController.rotation.toArray());
+      EditorView.renderScale(EditorController.scale.toArray());
 
       if (selectedObjects.length === 1) {
         if (selectedObjects[0] instanceof Mesh) {
-          ControlView.renderMaterial(
+          EditorView.renderMaterial(
             selectedObjects[0].material,
             MaterialModel.data
           );
         }
+
         if (selectedObjects[0] instanceof VirtualCamera) {
-          ControlView.renderCamera(selectedObjects[0].camera);
+          EditorView.renderCamera(selectedObjects[0].camera);
         }
       }
     }
-
-    ControlController.isUpdate = false;
   }
 }
 
-export { ControlController };
+export { EditorController };

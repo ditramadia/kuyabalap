@@ -85,6 +85,21 @@ class Color {
   }
 
   /**
+   * RGB to HEX parser.
+   *
+   * @param {Color} color - Color in rgb. Component ranges from 0 - 1.
+   */
+  static rgb2hex(color) {
+    const red = Math.round(color._r * 255);
+    const green = Math.round(color._g * 255);
+    const blue = Math.round(color._b * 255);
+
+    return `#${red.toString(16).padStart(2, "0")}${green
+      .toString(16)
+      .padStart(2, "0")}${blue.toString(16).padStart(2, "0")}`;
+  }
+
+  /**
    * Get color value as an array.
    *
    * d@return {Array<number>} - Color values as an array.
@@ -185,24 +200,6 @@ class Color {
    */
   static BLUE() {
     return new Color(0, 0, 1);
-  }
-
-  toJSON(){
-    return {
-      r: this._r,
-      g: this._g,
-      b: this._b,
-      a: this._a
-    };
-  }
-
-  /**
-   * Create a Color instance from JSON.
-   * @param {Object} json - JSON representation of the color.
-   * @return {Color} - A new Color instance.
-   */
-  static fromJSON(json) {
-    return new Color(json.r, json.g, json.b, json.a);
   }
 }
 

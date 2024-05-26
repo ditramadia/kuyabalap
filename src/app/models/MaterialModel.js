@@ -11,47 +11,38 @@ import {
   Vector3,
 } from "../kuya-balap/KuyaBalap.js";
 
-/** Material model class. */
+/**
+ * Material model class.
+ * This model is responsible for storing and managing materials.
+ */
 class MaterialModel {
   /**
    * Data of the material model.
    *
    * @type {BasicMaterial[]}
    */
-  static _data = [
-    new BasicMaterial({
-      name: "Basic Default",
-      color: new Color(0.77, 0.77, 0.77, 1),
-    }),
-    new BasicMaterial({
-      name: "Basic White",
-      color: Color.WHITE(),
-    }),
-    new BasicMaterial({
-      name: "Basic Black",
-      color: Color.BLACK(),
-    }),
-    new BasicMaterial({
-      name: "Basic Red",
-      color: Color.RED(),
-    }),
-    new BasicMaterial({
-      name: "Basic Green",
-      color: Color.GREEN(),
-    }),
-    new BasicMaterial({
-      name: "Basic Blue",
-      color: Color.BLUE(),
-    }),
-    new PhongMaterial({
-      name: "Phong Default",
-      ambient: new Color(0.77, 0.77, 0.77),
-      diffuse: new Color(0.77, 0.77, 0.77),
-      specular: new Color(0.77, 0.77, 0.77),
-      shininess: 16,
-      lightPosition: new Vector3([400, 400, 400]),
-    }),
-  ];
+  static _data;
+
+  /**
+   * Initialize the material model.
+   * This method should be called only once. It initializes the default materials.
+   */
+  static init() {
+    MaterialModel._data = [
+      new BasicMaterial({
+        name: "Basic Default",
+        color: new Color(0.77, 0.77, 0.77),
+      }),
+      new PhongMaterial({
+        name: "Phong Default",
+        ambient: new Color(0.77, 0.77, 0.77),
+        diffuse: new Color(0.77, 0.77, 0.77),
+        specular: new Color(0.77, 0.77, 0.77),
+        shininess: 32,
+        lightPosition: new Vector3([400, 400, 400]),
+      }),
+    ];
+  }
 
   /**
    * Get data of the material model.
@@ -63,38 +54,41 @@ class MaterialModel {
   }
 
   /**
-   * Add object to the material model.
+   * Add material.
    *
-   * @param {BasicMaterial} object - Object to be added.
+   * @param {BasicMaterial} material - Material to be added.
    */
-  static add(object) {
-    MaterialModel._data.push(object);
-  }
-  
-  toJSON(){
-    return MaterialModel._data.map((material) => material.toJSON());
+  static add(material) {
+    MaterialModel._data.push(material);
   }
 
-  static fromJSON(json) {
-    MaterialModel._data = json.map((material) => {
-      if (material.type === "BasicMaterial") {
-        return new BasicMaterial({
-          name: material.name,
-          color: Color.fromJSON(material.color),
-        });
-      } else if (material.type === "PhongMaterial") {
-        return new PhongMaterial({
-          name: material.name,
-          ambient: Color.fromJSON(material.ambient),
-          diffuse: Color.fromJSON(material.diffuse),
-          specular: Color.fromJSON(material.specular),
-          shininess: material.shininess,
-          lightPosition: Vector3.fromJSON(material.lightPosition),
-        });
+  /**
+   * Build material model from JSON.
+   *
+   * @param {Object} json - JSON object.
+   */
+  static build(json) {
+    for (let key in json) {
+      let newMaterial;
+      if (json[key].type === "Basic") {
+        newMaterial = BasicMaterial.build(json[key]);
+      } else if (json[key].type === "Phong") {
+        newMaterial = PhongMaterial.build(json[key]);
       }
-    });
+      newMaterial.name = json[key].name;
+      MaterialModel._data.push(newMaterial);
+    }
   }
 
+  static export() {
+    let json = {};
+
+    MaterialModel._data.forEach((material) => {
+      json[material.id] = material.export();
+    });
+
+    return json;
+  }
 }
 
 export { MaterialModel };

@@ -9,6 +9,13 @@ import { ModalView } from "../views/index.js";
 /** Modal controller class. */
 class ModalController {
   /**
+   * Initialize modal controller.
+   */
+  static init() {
+    ModalView.init(document.querySelector("#modal-container"));
+  }
+
+  /**
    * Open create material modal.
    */
   static openCreateMaterial() {

@@ -4,13 +4,27 @@
  * @author Ditra Amadia
  */
 
-import { DeserializeObject } from "../../utils/Deserializer.js";
 import { ObjectNode } from "../core/ObjectNode.js";
 import { Vector3 } from "../KuyaBalap.js";
 import { Mesh } from "./Mesh.js";
 
 /** Rig */
 class Rig extends ObjectNode {
+  /**
+   * Rig counter.
+   *
+   * @access private
+   * @type {number}
+   * @default 0
+   */
+  static _counter = 0;
+
+  constructor() {
+    super();
+    Rig._counter++;
+    this.name = `Rig${Rig._counter}`;
+  }
+
   /**
    * Build the rig from the json.
    *
@@ -65,21 +79,7 @@ class Rig extends ObjectNode {
     return json;
   }
 
-  static fromJSON(json) {
-    const rig = new Rig();
-    rig._id = json.id;
-    rig.name = json.name;
-    rig._position = Vector3.fromJSON(json.position);
-    rig._rotation = Vector3.fromJSON(json.rotation);
-    rig._scale = Vector3.fromJSON(json.scale);
-
-    if (json.children && Array.isArray(json.children)) {
-      json.children.forEach((child) => {
-        rig.add(DeserializeObject(child));
-      });
-    }
-    return rig;
-  }
+  static fromJSON(json) {}
 }
 
 export { Rig };

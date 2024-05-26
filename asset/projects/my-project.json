@@ -1,0 +1,57 @@
+{
+  "name": "My Project",
+  "fileType": "project",
+  "materials": {
+    "M2": {
+      "name": "Material 1",
+      "type": "Phong",
+      "options": {
+        "ambient": "#ffffff",
+        "diffuse": "#ffffff",
+        "specular": "#ffffff",
+        "shininess": 32
+      }
+    },
+    "M3": {
+      "name": "Material 2",
+      "type": "Basic",
+      "options": {
+        "color": "#ffffff"
+      }
+    }
+  },
+  "objects": {
+    "Box1": {
+      "name": "Box 1",
+      "type": "Mesh",
+      "material": "M2",
+      "dimensions": [10, 10, 10],
+      "transforms": {
+        "position": [0, 0, 0],
+        "scale": [6, 6, 6]
+      },
+      "children": {
+        "Box2": {
+          "name": "Box 2",
+          "type": "Mesh",
+          "material": "M3",
+          "dimensions": [10, 10, 10],
+          "transforms": {
+            "position": [0, 20, 0],
+            "scale": [2, 2, 2]
+          }
+        }
+      }
+    },
+    "Box3": {
+      "name": "Box 3",
+      "type": "Mesh",
+      "material": "M2",
+      "dimensions": [10, 10, 10],
+      "transforms": {
+        "position": [20, 0, 0],
+        "scale": [2, 2, 2]
+      }
+    }
+  }
+}

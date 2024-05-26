@@ -12,8 +12,6 @@ import { Vector3 } from "../maths/Vector3.js";
 import { ShaderMaterial } from "../materials/ShaderMaterial.js";
 import { PhongMaterial } from "../materials/PhongMaterial.js";
 import { Rig } from "./Rig.js";
-import { DeserializeGeometry, DeserializeMaterial, DeserializeObject } from "../../utils/Deserializer.js";
-import { BasicMaterial } from "../KuyaBalap.js";
 /**
  * Mesh class for representing 3D objects.
  *
@@ -65,7 +63,7 @@ class Mesh extends ObjectNode {
   ) {
     super();
 
-    this._name = `Object${Mesh._meshCounter}`;
+    this._name = `Mesh${Mesh._meshCounter}`;
     this._geometry = geometry;
     this._material = material;
     Mesh._meshCounter++;
@@ -165,36 +163,31 @@ class Mesh extends ObjectNode {
     return newMesh;
   }
 
-  /**
-   * Save the mesh to JSON.
-   */
-  toJSON() {
-    return {
-      ...super.toJSON(),
-      geometry: this._geometry.toJSON(),
-      material: this._material.toJSON(),
+  export() {
+    let json = {
+      name: this._name,
+      type: "Mesh",
+      material: this._material.id,
+      dimensions: [
+        this._geometry.width,
+        this._geometry.height,
+        this._geometry.depth,
+      ],
+      transforms: {
+        position: [this._position.x, this._position.y, this._position.z],
+        rotation: [this._rotation.x, this._rotation.y, this._rotation.z],
+        scale: [this._scale.x, this._scale.y, this._scale.z],
+      },
     };
-  }
 
-  /**
-   * Load the mesh from JSON.
-   */
-  static fromJSON(json) {
-    const mesh = new Mesh(
-      DeserializeGeometry(json.geometry),
-      DeserializeMaterial(json.material),
-    );
-    mesh._id = json.id;
-    mesh.name = json.name;
-    mesh.position = Vector3.fromJSON(json.position);
-    mesh.rotation = Vector3.fromJSON(json.rotation);
-    mesh.scale = Vector3.fromJSON(json.scale);
-    if (json.children && Array.isArray(json.children) && json.children.length > 0) {
-      json.children.forEach((child) => {
-        mesh.add(DeserializeObject(child));
+    if (this._children.length > 0) {
+      json.children = {};
+      this._children.forEach((child) => {
+        json.children[child.id] = child.export();
       });
     }
-    return mesh;
+
+    return json;
   }
 }
 

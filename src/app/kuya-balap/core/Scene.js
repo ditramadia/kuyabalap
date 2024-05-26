@@ -7,7 +7,6 @@
 import { Color } from "../maths/Color.js";
 import { ObjectNode } from "./ObjectNode.js";
 import { Vector3 } from "../maths/Vector3.js";
-import { DeserializeObject } from "../../utils/Deserializer.js";
 
 /** Scene class */
 class Scene extends ObjectNode {
@@ -77,24 +76,7 @@ class Scene extends ObjectNode {
    * @param {Object} json - JSON representation of the scene.
    * @return {Scene} - A new scene.
    */
-  static fromJSON(json) {
-    const scene = new Scene();
-    scene._id = json.id;
-    scene.name = json.name;
-    scene._background = Color.fromJSON(json.background);
-    scene._position = Vector3.fromJSON(json.position);
-    scene._rotation = Vector3.fromJSON(json.rotation);
-    scene._scale = Vector3.fromJSON(json.scale);
-    scene._parent = json.parent;
-
-    if (json.children && Array.isArray(json.children)) {
-      json.children.forEach((child) => {
-        scene.add(DeserializeObject(child));
-      });
-    }
-    return scene;
-  }
-
+  static fromJSON(json) {}
 }
 
 export { Scene };
