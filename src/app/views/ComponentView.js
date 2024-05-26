@@ -129,6 +129,11 @@ class ComponentView {
     ComponentView._div_addHollowPyramidBtn.addEventListener("click", () => {
       ObjectController.createHollowPyramid();
     });
+
+    ComponentView._div_addHollowPrismBtn = addButtons.addHollowPrismBtn;
+    ComponentView._div_addHollowPrismBtn.addEventListener("click", () => {
+      ObjectController.createHollowPrism();
+    });
   }
 
   /**

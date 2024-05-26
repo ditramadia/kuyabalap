@@ -15,6 +15,7 @@ import {
   HollowCylinder,
   HollowPyramid
 } from "../kuya-balap/KuyaBalap.js";
+import { HollowTringularPrism } from "../kuya-balap/geometry/HollowTriangularPrism.js";
 import { ObjectModel, MaterialModel } from "../models/index.js";
 import { ComponentController } from "./ComponentController.js";
 import { SceneController } from "./SceneController.js";
@@ -133,6 +134,17 @@ class ObjectController {
         ObjectController.add(hollowPyramid, ObjectModel.selectedData[0]);
       } else {
         ObjectController.add(hollowPyramid);
+      }
+    }
+
+    static createHollowPrism() {
+      const hollowPrism = new Mesh(new HollowTringularPrism(10, 10, 1), MaterialModel.data[1]);
+      hollowPrism.scale.set(10, 10, 10);
+
+      if (ObjectModel.selectedData.length > 0) {
+        ObjectController.add(hollowPrism, ObjectModel.selectedData[0]);
+      } else {
+        ObjectController.add(hollowPrism);
       }
     }
 

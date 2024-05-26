@@ -27,6 +27,7 @@ class ComponentController {
       addHollowCubeBtn: document.querySelector("#add-hollowcube-btn"),
       addHollowCylinderBtn: document.querySelector("#add-hollowcylinder-btn"),
       addHollowPyramidBtn: document.querySelector("#add-hollowpyramid-btn"),
+      addHollowPrismBtn: document.querySelector("#add-hollowprism-btn"),
     });
   }
 
