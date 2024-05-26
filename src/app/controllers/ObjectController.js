@@ -11,6 +11,9 @@ import {
   PlaneGeometry,
   Skeleton,
   Rig,
+  HollowCube,
+  HollowCylinder,
+  HollowPyramid
 } from "../kuya-balap/KuyaBalap.js";
 import { ObjectModel, MaterialModel } from "../models/index.js";
 import { ComponentController } from "./ComponentController.js";
@@ -90,6 +93,48 @@ class ObjectController {
       ObjectController.add(rig);
     }
   }
+
+  /**
+   * Add a hollow cube into the scene.
+   */
+  static createHollowCube() {
+    const hollowCube = new Mesh(new HollowCube(10, 10, 10), MaterialModel.data[1]);
+    hollowCube.scale.set(10, 10, 10);
+
+    if (ObjectModel.selectedData.length > 0) {
+      ObjectController.add(hollowCube, ObjectModel.selectedData[0]);
+    } else {
+      ObjectController.add(hollowCube);
+    }
+  }
+
+    /**
+     * Add a hollow cylinder into the scene.
+     */
+    static createHollowCylinder() {
+      const hollowCylinder = new Mesh(new HollowCylinder(10, 10, 1), MaterialModel.data[1]);
+      hollowCylinder.scale.set(10, 10, 10);
+
+      if (ObjectModel.selectedData.length > 0) {
+        ObjectController.add(hollowCylinder, ObjectModel.selectedData[0]);
+      } else {
+        ObjectController.add(hollowCylinder);
+      }
+    }
+
+    /**
+     * Add a hollow pyramid into the scene.
+     */
+    static createHollowPyramid() {
+      const hollowPyramid = new Mesh(new HollowPyramid(10, 10, 10), MaterialModel.data[1]);
+      hollowPyramid.scale.set(10, 10, 10);
+
+      if (ObjectModel.selectedData.length > 0) {
+        ObjectController.add(hollowPyramid, ObjectModel.selectedData[0]);
+      } else {
+        ObjectController.add(hollowPyramid);
+      }
+    }
 
   /**
    * Build an object from JSON.

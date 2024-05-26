@@ -57,6 +57,30 @@ class ComponentView {
   static _div_addRigBtn;
 
   /**
+   * Add Hollow Cube Button DOM
+   * 
+   * @access private
+   * @type {HTMLElement}
+   */
+  static _div_addHollowCubeBtn;
+
+  /**
+   * Add Hollow Cylinder Button DOM
+   * 
+   * @access private
+   * @type {HTMLElement}
+   */
+  static _div_addHollowCylinderBtn;
+
+  /**
+   * Add Hollow Pyramid Button DOM
+   * 
+   * @access private
+   * @type {HTMLElement}
+   */
+  static _div_addHollowPyramidBtn;
+
+  /**
    * Initialize object view.
    *
    * @param {HTMLObjectElement} - Object list DOM.
@@ -86,6 +110,24 @@ class ComponentView {
     ComponentView._div_addRigBtn = addButtons.addRigBtn;
     ComponentView._div_addRigBtn.addEventListener("click", () => {
       ObjectController.createRig();
+    });
+
+    // Create event listener for add hollow cube button
+    ComponentView._div_addHollowCubeBtn = addButtons.addHollowCubeBtn;
+    ComponentView._div_addHollowCubeBtn.addEventListener("click", () => {
+      ObjectController.createHollowCube();
+    });
+
+    // Create event listener for add hollow cylinder button
+    ComponentView._div_addHollowCylinderBtn = addButtons.addHollowCylinderBtn;
+    ComponentView._div_addHollowCylinderBtn.addEventListener("click", () => {
+      ObjectController.createHollowCylinder();
+    });
+
+    // Create event listener for add hollow pyramid button
+    ComponentView._div_addHollowPyramidBtn = addButtons.addHollowPyramidBtn;
+    ComponentView._div_addHollowPyramidBtn.addEventListener("click", () => {
+      ObjectController.createHollowPyramid();
     });
   }
 

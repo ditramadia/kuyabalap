@@ -24,6 +24,9 @@ class ComponentController {
       addPlaneBtn: document.querySelector("#add-plane-btn"),
       addSkeletonBtn: document.querySelector("#add-skeleton-btn"),
       addRigBtn: document.querySelector("#add-rig-btn"),
+      addHollowCubeBtn: document.querySelector("#add-hollowcube-btn"),
+      addHollowCylinderBtn: document.querySelector("#add-hollowcylinder-btn"),
+      addHollowPyramidBtn: document.querySelector("#add-hollowpyramid-btn"),
     });
   }
 
