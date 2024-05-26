@@ -1,0 +1,732 @@
+{
+    "name": "Human",
+    "fileType": "animation",
+    "frame": [
+      {
+        "name": "Frame 1",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 0, 0]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 60, 0]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 40, 0]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [60, 40, 0]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -40, 0]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-60, 40, 0]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -40, 0]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [20, -80, 0]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -40, 0]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-20, -80, 0]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -40, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 2",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 1, 0],
+              "rotation": [0, 100, 0.1]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 60, 0]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 40, 0]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [60, 40, 0],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -40, 0],
+              "rotation": [0, 0, -0.5]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-60, 40, 0],
+              "rotation": [0, 0, -0.5]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -40, 0],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [20, -80, 0],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -40, 0],
+              "rotation": [0, 0, -0.5]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-20, -80, 0],
+              "rotation": [0, 0, -0.5]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -40, 0],
+              "rotation": [0, 0, 0.5]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 3",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [1, 0, 0],
+              "rotation": [0, 5, 0.1]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 61, 0],
+              "rotation": [0, 0, 0.1]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 41, 0],
+              "rotation": [0, 0, 0.1]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [61, 41, 0],
+              "rotation": [0, 0, 0.6]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [0, 0, -0.6]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-59, 41, 0],
+              "rotation": [0, 0, -0.6]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [0, 0, 0.6]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [21, -79, 0],
+              "rotation": [0, 0, 0.6]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [0, 0, -0.6]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-19, -79, 0],
+              "rotation": [0, 0, -0.6]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [0, 0, 0.6]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 4",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [2, 0, 0],
+              "rotation": [0, 10, 0.2]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 62, 0],
+              "rotation": [0, 0, 0.2]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 42, 0],
+              "rotation": [0, 0, 0.2]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [62, 42, 0],
+              "rotation": [0, 0, 0.7]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [0, 0, -0.7]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-58, 42, 0],
+              "rotation": [0, 0, -0.7]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [0, 0, 0.7]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [22, -78, 0],
+              "rotation": [0, 0, 0.7]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [0, 0, -0.7]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-18, -78, 0],
+              "rotation": [0, 0, -0.7]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [0, 0, 0.7]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 5",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [3, 0, 1],
+              "rotation": [0, 15, 0.3]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 63, 1],
+              "rotation": [0, 0, 0.3]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 43, 1],
+              "rotation": [0, 0, 0.3]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [63, 43, 1],
+              "rotation": [0, 0, 0.8]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -37, 1],
+              "rotation": [0, 0, -0.8]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-57, 41, 1],
+              "rotation": [1, 0, -0.8]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -37, 1],
+              "rotation": [1, 0, 0.8]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [23, -77, 0],
+              "rotation": [1, 0, 0.8]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -37, 0],
+              "rotation": [1, 0, -0.8]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-17, -77, 0],
+              "rotation": [1, 0, -0.8]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [1, 0, 0.8]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 6",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [4, 0, 2],
+              "rotation": [0, 10, 0.4]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 64, 2],
+              "rotation": [0, 0, 0.4]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 44, 2],
+              "rotation": [0, 0, 0.4]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [64, 44, 2],
+              "rotation": [0, 0, 0.9]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -36, 2],
+              "rotation": [0, 0, -0.9]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-56, 42, 2],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -36, 2],
+              "rotation": [2, 0, 0.9]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [24, -78, 0],
+              "rotation": [2, 0, 0.9]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -36, 0],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-18, -78, 0],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [1, 0, 0.9]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 7",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [5, 0, 3],
+              "rotation": [0, 5, 0.5]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 65, 3],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 45, 3],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [65, 45, 3],
+              "rotation": [0, 0, 1]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -35, 3],
+              "rotation": [0, 0, -1]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-55, 43, 3],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -35, 3],
+              "rotation": [3, 0, 1]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [25, -77, 0],
+              "rotation": [3, 0, 1]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -35, 0],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-17, -77, 0],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [2, 0, 1]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 8",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [6, 0, 3],
+              "rotation": [0, 0, 0.4]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 64, 2],
+              "rotation": [0, 0, 0.4]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 44, 2],
+              "rotation": [0, 0, 0.4]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [64, 44, 2],
+              "rotation": [0, 0, 0.9]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -36, 2],
+              "rotation": [0, 0, -0.9]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-56, 42, 2],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -36, 2],
+              "rotation": [2, 0, 0.9]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [24, -78, 0],
+              "rotation": [2, 0, 0.9]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -36, 0],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-18, -78, 0],
+              "rotation": [2, 0, -0.9]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -39, 0],
+              "rotation": [1, 0, 0.9]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 9",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [7, 0, 4],
+              "rotation": [0, 5, 0.5]
+            }
+          },
+          "HeadJoint": {
+            "name": "Head joint",
+            "transforms": {
+              "position": [0, 65, 3],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "Head": {
+            "name": "Head",
+            "transforms": {
+              "position": [0, 45, 3],
+              "rotation": [0, 0, 0.5]
+            }
+          },
+          "LeftArmJoint": {
+            "name": "Left arm joint",
+            "transforms": {
+              "position": [65, 45, 3],
+              "rotation": [0, 0, 1]
+            }
+          },
+          "LeftArm": {
+            "name": "Left arm",
+            "transforms": {
+              "position": [0, -35, 3],
+              "rotation": [0, 0, -1]
+            }
+          },
+          "RightArmJoint": {
+            "name": "Right arm joint",
+            "transforms": {
+              "position": [-55, 43, 3],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightArm": {
+            "name": "Right arm",
+            "transforms": {
+              "position": [0, -35, 3],
+              "rotation": [3, 0, 1]
+            }
+          },
+          "LeftLegJoint": {
+            "name": "Left leg joint",
+            "transforms": {
+              "position": [25, -77, 0],
+              "rotation": [3, 0, 1]
+            }
+          },
+          "LeftLeg": {
+            "name": "Left leg",
+            "transforms": {
+              "position": [0, -35, 0],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightLegJoint": {
+            "name": "Right leg joint",
+            "transforms": {
+              "position": [-17, -77, 0],
+              "rotation": [3, 0, -1]
+            }
+          },
+          "RightLeg": {
+            "name": "Right leg",
+            "transforms": {
+              "position": [0, -38, 0],
+              "rotation": [2, 0, 1]
+            }
+          }
+        }
+      }
+      
+    ]
+  }
