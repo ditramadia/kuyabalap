@@ -37,7 +37,6 @@ class ModelController {
     input.addEventListener("change", (e) => {
       const file = e.target.files[0];
 
-      // TODO: Check if the file is a json file
       if (!file || file.type !== "application/json") return;
 
       const reader = new FileReader();

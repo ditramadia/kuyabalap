@@ -6,7 +6,6 @@
 
 import { Vector3 } from "../maths/Vector3.js";
 import { Matrix4 } from "../maths/Matrix4.js";
-import { DeserializeObject } from "../../utils/Deserializer.js";
 
 /** Object Node Class for an object node */
 class ObjectNode {
@@ -170,10 +169,11 @@ class ObjectNode {
     if (value instanceof Vector3) {
       this._position = value;
     } else {
-      throw new Error("Invalid value for position. Must be an instance of Vector3.");
+      throw new Error(
+        "Invalid value for position. Must be an instance of Vector3."
+      );
     }
   }
-
 
   /**
    * Get rotation of the object node.
@@ -188,7 +188,9 @@ class ObjectNode {
     if (value instanceof Vector3) {
       this._rotation = value;
     } else {
-      throw new Error("Invalid value for rotation. Must be an instance of Vector3.");
+      throw new Error(
+        "Invalid value for rotation. Must be an instance of Vector3."
+      );
     }
   }
 
@@ -205,10 +207,11 @@ class ObjectNode {
     if (value instanceof Vector3) {
       this._scale = value;
     } else {
-      throw new Error("Invalid value for scale. Must be an instance of Vector3.");
+      throw new Error(
+        "Invalid value for scale. Must be an instance of Vector3."
+      );
     }
   }
-
 
   /**
    * Get local matrix of the object node.
@@ -362,24 +365,7 @@ class ObjectNode {
     };
   }
 
-  static fromJSON(json) {
-    const node = new ObjectNode();
-    node._id = json.id;
-    node._name = json.name;
-    node._position = Vector3.fromJSON(json.position);
-    node._rotation = Vector3.fromJSON(json.rotation);
-    node._scale = Vector3.fromJSON(json.scale);
-
-    if (json.children && Array.isArray(json.children)) {
-      node._children = json.children.map(childJson => DeserializeObject(childJson));
-    } else {
-      node._children = [];
-    }
-
-    return node;
-  }
-
-
+  static fromJSON(json) {}
 }
 
 export { ObjectNode };

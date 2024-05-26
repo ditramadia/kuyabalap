@@ -90,6 +90,26 @@ class ObjectController {
       ObjectController.add(rig);
     }
   }
+
+  /**
+   * Build an object from JSON.
+   *
+   * @param {Object} json - JSON representation of the object.
+   */
+  static build(json) {
+    let object;
+
+    if (json.type === "Mesh") {
+      object = Mesh.build(json);
+    }
+    ObjectController.add(object);
+  }
+
+  static export(object) {
+    const json = object.export();
+
+    return json;
+  }
 }
 
 export { ObjectController };

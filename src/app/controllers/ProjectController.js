@@ -10,7 +10,6 @@ import { CameraController } from "./CameraController.js";
 import { ComponentController } from "./ComponentController.js";
 import { EditorController } from "./EditorController.js";
 import { ModalController } from "./ModalController.js";
-import { ModelController } from "./ModelController.js";
 import { MenubarView } from "../views/MenubarView.js";
 
 /**
@@ -78,8 +77,74 @@ class ProjectController {
    * @param {string} newName - The new project name.
    */
   static set name(newName) {
-    this._name = newName;
+    ProjectController._name = newName;
     document.title = this._name;
+  }
+
+  static _build(json) {
+    ProjectController.name = json.name;
+
+    const materials = json.materials;
+    const objects = json.objects;
+
+    MaterialModel.build(materials);
+    ObjectModel.build(objects);
+  }
+
+  static _export() {
+    const json = {
+      name: ProjectController.name,
+      fileType: "project",
+    };
+
+    json["materials"] = MaterialModel.export();
+    json["objects"] = ObjectModel.export();
+
+    return json;
+  }
+
+  static import() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json";
+
+    input.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+
+      if (!file || file.type !== "application/json") return;
+
+      const reader = new FileReader();
+
+      reader.onload = (e) => {
+        const json = JSON.parse(e.target.result);
+
+        if (json.fileType !== "project") return;
+
+        // TODO: Clear project before importing.
+        ProjectController._build(json);
+      };
+
+      reader.onerror = (e) => {
+        console.error("Failed to read file", e);
+      };
+
+      reader.readAsText(file);
+    });
+
+    input.click();
+  }
+
+  static export() {
+    const json = ProjectController._export();
+    const jsonData = JSON.stringify(json);
+
+    const blob = new Blob([jsonData], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${ProjectController.name}.json`;
+    a.click();
   }
 }
 

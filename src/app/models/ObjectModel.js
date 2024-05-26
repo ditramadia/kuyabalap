@@ -4,7 +4,8 @@
  * @author Ditra Amadia
  */
 
-import { ObjectNode } from "../kuya-balap/KuyaBalap.js";
+import { ObjectController } from "../controllers/ObjectController.js";
+import { Mesh, ObjectNode } from "../kuya-balap/KuyaBalap.js";
 
 /**
  * Object model class.
@@ -116,8 +117,37 @@ class ObjectModel {
     });
   }
 
+  /**
+   * Reset list of objects.
+   */
   static resetSelected() {
     ObjectModel._selectedData = [];
+  }
+
+  /**
+   * Build object from json.
+   *
+   * @param {Object} json - JSON representation of the object.
+   */
+  static build(json) {
+    for (let key in json) {
+      ObjectController.build(json[key]);
+    }
+  }
+
+  /**
+   * Export object to json.
+   */
+  static export() {
+    let json = {};
+
+    ObjectModel._data.forEach((object) => {
+      if (object instanceof Mesh) {
+        json[object.id] = ObjectController.export(object);
+      }
+    });
+
+    return json;
   }
 }
 

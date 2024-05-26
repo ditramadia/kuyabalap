@@ -122,37 +122,41 @@ class PhongMaterial extends ShaderMaterial {
   get lightPosition() {
     return this.uniforms["lightPosition"];
   }
-   /**
-     * Save the material to JSON.
-     */
-   toJSON(){
-    return {
-        ...super.toJSON(),
-        ambient: this.ambient.toJSON(),
-        diffuse: this.diffuse.toJSON(),
-        specular: this.specular.toJSON(),
-        shininess: this.shininess,
-        lightPosition: this.lightPosition.toJSON(),
-    };
-}
 
-/**
- * Load the material from JSON.
- * @param {Object} json - JSON representation of the material.
- * @return {PhongMaterial} - A new phong material.
- */
-static fromJSON(json) {
-    const material =  new PhongMaterial({
-        name: json.name,
-        ambient: Color.fromJSON(json.ambient),
-        diffuse: Color.fromJSON(json.diffuse),
-        specular: Color.fromJSON(json.specular),
-        shininess: json.shininess,
-        lightPosition: Vector3.fromJSON(json.lightPosition),
+  /**
+   * Build new phong material from json.
+   *
+   * @param {Object} json - JSON representation of the phong material.
+   * @return {PhongMaterial} - New phong material.
+   */
+  static build(json) {
+    return new PhongMaterial({
+      name: json.name,
+      ambient: new Color(...Color.hex2rgb(json.options.ambient)),
+      diffuse: new Color(...Color.hex2rgb(json.options.diffuse)),
+      specular: new Color(...Color.hex2rgb(json.options.specular)),
+      shininess: json.options.shininess,
+      lightPosition: new Vector3([400, 400, 400]),
     });
-    return material;
   }
 
+  /**
+   * Export phong material to json.
+   *
+   * @return {Object} - The json of the phong material.
+   */
+  export() {
+    return {
+      name: this._name,
+      type: "Phong",
+      options: {
+        ambient: Color.rgb2hex(this._ambient),
+        diffuse: Color.rgb2hex(this._diffuse),
+        specular: Color.rgb2hex(this._specular),
+        shininess: this._shininess,
+      },
+    };
+  }
 }
 
 export { PhongMaterial };

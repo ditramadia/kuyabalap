@@ -28,7 +28,7 @@ class MaterialModel {
    * This method should be called only once. It initializes the default materials.
    */
   static init() {
-    this._data = [
+    MaterialModel._data = [
       new BasicMaterial({
         name: "Basic Default",
         color: new Color(0.77, 0.77, 0.77),
@@ -38,7 +38,7 @@ class MaterialModel {
         ambient: new Color(0.77, 0.77, 0.77),
         diffuse: new Color(0.77, 0.77, 0.77),
         specular: new Color(0.77, 0.77, 0.77),
-        shininess: 16,
+        shininess: 32,
         lightPosition: new Vector3([400, 400, 400]),
       }),
     ];
@@ -61,31 +61,34 @@ class MaterialModel {
   static add(material) {
     MaterialModel._data.push(material);
   }
-  
-  toJSON(){
-    return MaterialModel._data.map((material) => material.toJSON());
-  }
 
-  static fromJSON(json) {
-    MaterialModel._data = json.map((material) => {
-      if (material.type === "BasicMaterial") {
-        return new BasicMaterial({
-          name: material.name,
-          color: Color.fromJSON(material.color),
-        });
-      } else if (material.type === "PhongMaterial") {
-        return new PhongMaterial({
-          name: material.name,
-          ambient: Color.fromJSON(material.ambient),
-          diffuse: Color.fromJSON(material.diffuse),
-          specular: Color.fromJSON(material.specular),
-          shininess: material.shininess,
-          lightPosition: Vector3.fromJSON(material.lightPosition),
-        });
+  /**
+   * Build material model from JSON.
+   *
+   * @param {Object} json - JSON object.
+   */
+  static build(json) {
+    for (let key in json) {
+      let newMaterial;
+      if (json[key].type === "Basic") {
+        newMaterial = BasicMaterial.build(json[key]);
+      } else if (json[key].type === "Phong") {
+        newMaterial = PhongMaterial.build(json[key]);
       }
-    });
+      newMaterial.name = json[key].name;
+      MaterialModel._data.push(newMaterial);
+    }
   }
 
+  static export() {
+    let json = {};
+
+    MaterialModel._data.forEach((material) => {
+      json[material.id] = material.export();
+    });
+
+    return json;
+  }
 }
 
 export { MaterialModel };

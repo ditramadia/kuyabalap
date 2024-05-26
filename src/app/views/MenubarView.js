@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { ModelController } from "../controllers/index.js";
+import { ModelController, ProjectController } from "../controllers/index.js";
 
 /** Menutbar View */
 class MenubarView {
@@ -24,13 +24,29 @@ class MenubarView {
   static init(dom) {
     this._section_menuBar = dom;
 
+    this._initFileMenu();
     this._initModelMenu();
   }
 
   /**
+   * Initialize the file menu.
+   */
+  static _initFileMenu() {
+    const _li_openProject =
+      this._section_menuBar.querySelector("#open-project");
+    _li_openProject.addEventListener("click", () => {
+      ProjectController.import();
+    });
+
+    const _li_saveProject =
+      this._section_menuBar.querySelector("#save-project");
+    _li_saveProject.addEventListener("click", () => {
+      ProjectController.export();
+    });
+  }
+
+  /**
    * Initialize the model menu.
-   *
-   * @access private
    */
   static _initModelMenu() {
     const _li_importModel =
