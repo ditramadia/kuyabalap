@@ -1,0 +1,173 @@
+{
+    "name": "Creeper",
+    "fileType": "animation",
+    "frame": [
+      {
+        "name": "Frame 1",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 0, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 2",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 10, 0],
+              "rotation": [0, 10, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 3",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 20, 0],
+              "rotation": [0, 20, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 4",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 30, 0],
+              "rotation": [0, 30, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 5",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 40, 0],
+              "rotation": [0, 40, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 6",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 50, 0],
+              "rotation": [0, 40, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 7",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 60, 0],
+              "rotation": [0, 30, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 8",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 70, 0],
+              "rotation": [0, 20, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 9",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, 10, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 10",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, -10, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 11",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, -20, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 12",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, -30, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 13",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, -40, 0]
+            }
+          }
+        }
+      },
+      {
+        "name": "Frame 14",
+        "content": {
+          "Body": {
+            "name": "Body",
+            "transforms": {
+              "position": [0, 80, 0],
+              "rotation": [0, -50, 0]
+            }
+          }
+        }
+      }
+    ]
+  }

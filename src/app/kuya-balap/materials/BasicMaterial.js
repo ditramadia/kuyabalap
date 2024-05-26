@@ -56,27 +56,32 @@ class BasicMaterial extends ShaderMaterial {
   }
 
   /**
-   * Save the material to JSON.
+   * Build basic material from json.
+   *
+   * @param {Object} json - The json to build the basic material.
+   * @return {BasicMaterial} New basic material.
    */
-  toJSON() {
-    return {
-      ...super.toJSON(),
-      color: this.color.toJSON(),
-    };
-  }
-
-  /**
-   * Load the material from JSON.
-   * @param {Object} json - JSON representation of the material.
-   * @return {BasicMaterial} - A new basic material.
-   */
-  static fromJSON(json) {
+  static build(json) {
     return new BasicMaterial({
       name: json.name,
-      color: Color.fromJSON(json.color),
+      color: new Color(...Color.hex2rgb(json.options.color)),
     });
   }
 
+  /**
+   * Export basic material to json.
+   *
+   * @return {Object} - The json of the basic material.
+   */
+  export() {
+    return {
+      name: this._name,
+      type: "Basic",
+      options: {
+        color: Color.rgb2hex(this._color),
+      },
+    };
+  }
 }
 
 export { BasicMaterial };

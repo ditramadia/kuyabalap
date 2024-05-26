@@ -4,7 +4,7 @@
  * @author Ditra Amadia
  */
 
-import { ControlController, ModalController } from "../controllers/index.js";
+import { EditorController, ModalController } from "../controllers/index.js";
 import {
   PerspectiveCamera,
   OrthographicCamera,
@@ -12,7 +12,7 @@ import {
 } from "../kuya-balap/KuyaBalap.js";
 
 /** Control view class */
-class ControlView {
+class EditorView {
   /**
    * Section control DOM.
    *
@@ -27,14 +27,14 @@ class ControlView {
    * @param {HTMLSectionElement} dom - Section control DOM.
    */
   static init(dom) {
-    ControlView._section_control = dom;
+    EditorView._section_control = dom;
   }
 
   /**
    * Reset control view.
    */
   static reset() {
-    ControlView._section_control.innerHTML = "";
+    EditorView._section_control.innerHTML = "";
   }
 
   /**
@@ -62,7 +62,7 @@ class ControlView {
       `;
 
     newDiv.querySelector("#pos-x-input").addEventListener("change", (e) => {
-      ControlController.transformPosition([
+      EditorController.transformPosition([
         parseInt(e.target.value),
         parseInt(position[1]),
         parseInt(position[2]),
@@ -70,7 +70,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#pos-y-input").addEventListener("change", (e) => {
-      ControlController.transformPosition([
+      EditorController.transformPosition([
         parseInt(position[0]),
         parseInt(e.target.value),
         parseInt(position[2]),
@@ -78,7 +78,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#pos-z-input").addEventListener("change", (e) => {
-      ControlController.transformPosition([
+      EditorController.transformPosition([
         parseInt(position[0]),
         parseInt(position[1]),
         parseInt(e.target.value),
@@ -113,7 +113,7 @@ class ControlView {
       `;
 
     newDiv.querySelector("#rot-x-input").addEventListener("change", (e) => {
-      ControlController.transformRotation([
+      EditorController.transformRotation([
         parseInt(e.target.value),
         parseInt(rotation[1]),
         parseInt(rotation[2]),
@@ -121,7 +121,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#rot-y-input").addEventListener("change", (e) => {
-      ControlController.transformRotation([
+      EditorController.transformRotation([
         parseInt(rotation[0]),
         parseInt(e.target.value),
         parseInt(rotation[2]),
@@ -129,7 +129,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#rot-z-input").addEventListener("change", (e) => {
-      ControlController.transformRotation([
+      EditorController.transformRotation([
         parseInt(rotation[0]),
         parseInt(rotation[1]),
         parseInt(e.target.value),
@@ -164,7 +164,7 @@ class ControlView {
       `;
 
     newDiv.querySelector("#sca-x-input").addEventListener("change", (e) => {
-      ControlController.transformScale([
+      EditorController.transformScale([
         parseInt(e.target.value),
         parseInt(scale[1]),
         parseInt(scale[2]),
@@ -172,7 +172,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#sca-y-input").addEventListener("change", (e) => {
-      ControlController.transformScale([
+      EditorController.transformScale([
         parseInt(scale[0]),
         parseInt(e.target.value),
         parseInt(scale[2]),
@@ -180,7 +180,7 @@ class ControlView {
     });
 
     newDiv.querySelector("#sca-z-input").addEventListener("change", (e) => {
-      ControlController.transformScale([
+      EditorController.transformScale([
         parseInt(scale[0]),
         parseInt(scale[1]),
         parseInt(e.target.value),
@@ -220,7 +220,7 @@ class ControlView {
       `;
 
     newDiv.querySelector("#type-input").addEventListener("change", (e) => {
-      ControlController.changeMaterial(e.target.value);
+      EditorController.changeMaterial(e.target.value);
     });
 
     newDiv.querySelector("#add-material-btn").addEventListener("click", () => {
@@ -263,11 +263,11 @@ class ControlView {
     `;
 
     newDiv.querySelector("#type-input").addEventListener("change", (e) => {
-      ControlController.changeCamera(e.target.value);
+      EditorController.changeCamera(e.target.value);
     });
 
     this._section_control.appendChild(newDiv);
   }
 }
 
-export { ControlView };
+export { EditorView };
