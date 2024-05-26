@@ -126,7 +126,7 @@ class ObjectController {
      * Add a hollow pyramid into the scene.
      */
     static createHollowPyramid() {
-      const hollowPyramid = new Mesh(new HollowPyramid(10, 10, 10), MaterialModel.data[1]);
+      const hollowPyramid = new Mesh(new HollowPyramid(10, 10, 1), MaterialModel.data[1]);
       hollowPyramid.scale.set(10, 10, 10);
 
       if (ObjectModel.selectedData.length > 0) {
