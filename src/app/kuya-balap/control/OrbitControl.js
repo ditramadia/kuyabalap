@@ -4,7 +4,7 @@
  * @author Eunice Siregar
  */
 
-import { ControlController } from "../../controllers/index.js";
+import { EditorController } from "../../controllers/index.js";
 import { Camera } from "../cameras/Camera.js";
 
 /** Orbit control class */
@@ -151,14 +151,14 @@ export class OrbitControl {
     if (this._isPanning && this.isPan) {
       this._camera.position.x -= deltaX;
       this._camera.position.y += deltaY;
-      ControlController.isUpdate = true;
+      EditorController.isUpdate = true;
     } else if (this._isMoving && this.isRotate) {
       this._camera.rotation.set(
         this._camera.rotation.x - deltaY,
         this._camera.rotation.y - deltaX,
         0
       );
-      ControlController.isUpdate = true;
+      EditorController.isUpdate = true;
     }
   }
 

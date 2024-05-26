@@ -43,36 +43,41 @@
   </section>
 
   <!-- Toolbar -->
-  <section id="toolbar">
+  <!-- <section id="toolbar">
     <ul>
       <li class="toolbar-button text-body selected">
         Cursor
       </li>
     </ul>
-  </section>
+  </section> -->
 
   <div id="section-group-1">
-    <div id="section-group-2">
-      <div id="section-group-3">
-        <!-- Object list -->
-        <section id="object-list">
-        </section>
-
-        <!-- Scene -->
-        <section id="scene">
-          <canvas id="canvas" ></canvas>
-        </section>
-      </div>
-
-      <!-- Animations -->
-      <section id="animations">
-        <div class="object-anim">
-
+    <div id="section-group-3">
+      <!-- Object list -->
+      <section id="object-list">
+        <div id="new-object-button-container">
+          <div id="add-box-btn" class="new-object-button text-body">
+            Box
+          </div>
+          <div id="add-plane-btn" class="new-object-button text-body">
+            Plane
+          </div>
+          <div id="add-skeleton-btn" class="new-object-button text-body">
+            Skeleton
+          </div>
+          <div id="add-rig-btn" class="new-object-button text-body">
+            Rig
+          </div>
         </div>
 
-        <div class="anim-seq">
+        <div id="object-tree">
 
         </div>
+      </section>
+
+      <!-- Scene -->
+      <section id="scene">
+        <canvas id="canvas" />
       </section>
     </div>
 
@@ -82,7 +87,7 @@
   </div>
 
   <!-- Scripts -->
-  <script type="module" src="./app/main.js" ></script>
+  <script type="module" src="./app/main.js"></script>
 </body>
 
 </html>

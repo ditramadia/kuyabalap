@@ -11,47 +11,38 @@ import {
   Vector3,
 } from "../kuya-balap/KuyaBalap.js";
 
-/** Material model class. */
+/**
+ * Material model class.
+ * This model is responsible for storing and managing materials.
+ */
 class MaterialModel {
   /**
    * Data of the material model.
    *
    * @type {BasicMaterial[]}
    */
-  static _data = [
-    new BasicMaterial({
-      name: "Basic Default",
-      color: new Color(0.77, 0.77, 0.77, 1),
-    }),
-    new BasicMaterial({
-      name: "Basic White",
-      color: Color.WHITE(),
-    }),
-    new BasicMaterial({
-      name: "Basic Black",
-      color: Color.BLACK(),
-    }),
-    new BasicMaterial({
-      name: "Basic Red",
-      color: Color.RED(),
-    }),
-    new BasicMaterial({
-      name: "Basic Green",
-      color: Color.GREEN(),
-    }),
-    new BasicMaterial({
-      name: "Basic Blue",
-      color: Color.BLUE(),
-    }),
-    new PhongMaterial({
-      name: "Phong Default",
-      ambient: new Color(0.77, 0.77, 0.77),
-      diffuse: new Color(0.77, 0.77, 0.77),
-      specular: new Color(0.77, 0.77, 0.77),
-      shininess: 16,
-      lightPosition: new Vector3([400, 400, 400]),
-    }),
-  ];
+  static _data;
+
+  /**
+   * Initialize the material model.
+   * This method should be called only once. It initializes the default materials.
+   */
+  static init() {
+    this._data = [
+      new BasicMaterial({
+        name: "Basic Default",
+        color: new Color(0.77, 0.77, 0.77),
+      }),
+      new PhongMaterial({
+        name: "Phong Default",
+        ambient: new Color(0.77, 0.77, 0.77),
+        diffuse: new Color(0.77, 0.77, 0.77),
+        specular: new Color(0.77, 0.77, 0.77),
+        shininess: 16,
+        lightPosition: new Vector3([400, 400, 400]),
+      }),
+    ];
+  }
 
   /**
    * Get data of the material model.
@@ -63,12 +54,12 @@ class MaterialModel {
   }
 
   /**
-   * Add object to the material model.
+   * Add material.
    *
-   * @param {BasicMaterial} object - Object to be added.
+   * @param {BasicMaterial} material - Material to be added.
    */
-  static add(object) {
-    MaterialModel._data.push(object);
+  static add(material) {
+    MaterialModel._data.push(material);
   }
   
   toJSON(){

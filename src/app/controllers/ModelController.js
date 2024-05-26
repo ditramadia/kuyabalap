@@ -7,7 +7,8 @@
 import { ObjectModel } from "../models/index.js";
 import { SceneController } from "./SceneController.js";
 import { Skeleton } from "../kuya-balap/KuyaBalap.js";
-import { ObjectListController } from "./ObjectListController.js";
+import { ComponentController } from "./ComponentController.js";
+import { MenubarView } from "../views/MenubarView.js";
 
 /** Model Controller */
 class ModelController {
@@ -21,7 +22,8 @@ class ModelController {
     importedModel.name = json.name;
     SceneController.scene.add(importedModel);
     ObjectModel.add(importedModel);
-    ObjectListController.isUpdate = true;
+
+    ComponentController.render();
   }
 
   /**

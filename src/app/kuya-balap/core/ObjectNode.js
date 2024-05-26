@@ -36,6 +36,14 @@ class ObjectNode {
   _name = `ObjectNode${this._id}`;
 
   /**
+   * Type of the object.
+   *
+   * @access private
+   * @type {string}
+   */
+  _type;
+
+  /**
    * Position of the object node in 3D space.
    *
    * @access protected
@@ -280,7 +288,6 @@ class ObjectNode {
     this.computeLocalMatrix();
 
     if (this._parent) {
-      if (this._parent === this) console.log(this);
       this._worldMatrix = Matrix4.premul(
         this._parent.worldMatrix,
         this._localMatrix

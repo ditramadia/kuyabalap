@@ -65,7 +65,7 @@ class Mesh extends ObjectNode {
   ) {
     super();
 
-    this._name = `Object${Mesh._meshCounter}`;
+    this._name = `Mesh${Mesh._meshCounter}`;
     this._geometry = geometry;
     this._material = material;
     Mesh._meshCounter++;

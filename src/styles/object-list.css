@@ -9,8 +9,28 @@
   cursor: pointer;
 }
 
-#object-list .object-item:hover,
-#object-list .object-item.selected {
+#object-list #new-object-button-container {
+  display: flex;
+  justify-content: flex-end;
+
+  cursor: pointer;
+}
+
+#object-list #new-object-button-container .new-object-button {
+  padding: 0 8px;
+
+  color: var(--text);
+}
+
+#object-list #object-tree {
+  height: calc(100vh - 56px);
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+#object-list #new-object-button-container .new-object-button:hover,
+#object-list #object-tree .object-item:hover,
+#object-list #object-tree .object-item.selected {
   background-color: var(--text);
   color: var(--surface-container);
 }

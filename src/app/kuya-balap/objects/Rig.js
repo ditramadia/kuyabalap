@@ -12,6 +12,21 @@ import { Mesh } from "./Mesh.js";
 /** Rig */
 class Rig extends ObjectNode {
   /**
+   * Rig counter.
+   *
+   * @access private
+   * @type {number}
+   * @default 0
+   */
+  static _counter = 0;
+
+  constructor() {
+    super();
+    Rig._counter++;
+    this.name = `Rig${Rig._counter}`;
+  }
+
+  /**
    * Build the rig from the json.
    *
    * @param {Object} json - The json to build the rig.

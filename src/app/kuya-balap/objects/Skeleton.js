@@ -9,8 +9,27 @@ import { ObjectNode } from "../core/ObjectNode.js";
 import { Mesh } from "./Mesh.js";
 import { Rig } from "./Rig.js";
 
+// TODO: Change Skeleton class into Group class
 /** Skeleton class */
 class Skeleton extends ObjectNode {
+  /**
+   * Skeleton counter.
+   *
+   * @access private
+   * @type {number}
+   * @default 0
+   */
+  static _counter = 0;
+
+  /**
+   * Create a skeleton.
+   */
+  constructor() {
+    super();
+    Skeleton._counter++;
+    this.name = `Skeleton${Skeleton._counter}`;
+  }
+
   /**
    * Build the skeleton from the json.
    *
@@ -26,7 +45,6 @@ class Skeleton extends ObjectNode {
       let obj;
       if (content[key].type === "Mesh") {
         obj = Mesh.build(content[key]);
-        console.log(obj);
       } else {
         obj = Rig.build(content[key]);
       }

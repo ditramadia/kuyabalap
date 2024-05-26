@@ -6,7 +6,10 @@
 
 import { ObjectNode } from "../kuya-balap/KuyaBalap.js";
 
-/** Object model class. */
+/**
+ * Object model class.
+ * This model is responsible for storing and managing objects within the scene, excluding the scene object.
+ */
 class ObjectModel {
   /**
    * List of objects.
@@ -25,6 +28,15 @@ class ObjectModel {
    * @default []
    */
   static _selectedData = [];
+
+  /**
+   * Initialize the object model.
+   * This method should be called only once. It initializes an empty list of objects.
+   */
+  static init() {
+    this._data = [];
+    this._selectedData = [];
+  }
 
   /**
    * Get the list of objects.
@@ -74,43 +86,38 @@ class ObjectModel {
   /**
    * Add object to list of selected objects.
    *
-   * @param {ObjectNode[]} data - The list of objects.
    * @param {string} id - The id of the selected object.
    */
-  static select(data, id) {
-    data.forEach((object) => {
-      if (object.id.toString() === id) ObjectModel._selectedData.push(object);
-      if (object.children) ObjectModel.select(object.children, id);
+  static select(id) {
+    ObjectModel._data.forEach((object) => {
+      if (object.id.toString() === id.toString()) {
+        ObjectModel._selectedData.push(object);
+      }
+
+      if (object.children.length > 0) {
+        object.children.forEach((child) => {
+          if (child.id.toString() === id.toString()) {
+            ObjectModel._selectedData.push(child);
+          }
+        });
+      }
     });
   }
 
   /**
    * Remove object from list of deselected objects.
    *
-   * @param {ObjectNode[]} data - The list of objects.
    * @param {string} id - The id of the deselected object.
    */
-  static deselect(data, id) {
-    data.forEach((object, idx) => {
-      if (object.id.toString() === id) data.splice(idx, 1);
-      if (object.children) ObjectModel.deselect(object.children, id);
+  static deselect(id) {
+    ObjectModel._selectedData.forEach((object, idx) => {
+      if (object.id.toString() === id.toString())
+        ObjectModel._selectedData.splice(idx, 1);
     });
   }
 
-  static clear() {
-    ObjectModel._data = [];
+  static resetSelected() {
     ObjectModel._selectedData = [];
-  }
-
-  static refresh() {
-    ObjectModel._selectedData = [];
-  }
-
-  toJSON(){
-    return {
-      data: this.data,
-      selectedData: this.selectedData
-    }
   }
 }
 
